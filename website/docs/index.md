@@ -14,6 +14,7 @@ description: Query, deploy and manage Vercel projects, deployments, domains, env
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
