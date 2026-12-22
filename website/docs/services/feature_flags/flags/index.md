@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the flags resource in the vercel feature_flags service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -119,6 +119,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="seed" /></td>
     <td><code>number</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="seen_in_production" /></td>
+    <td><code>boolean</code></td>
+    <td> (false, true) (wire: seenInProduction)</td>
 </tr>
 <tr>
     <td><CopyableCode code="slug" /></td>
@@ -354,6 +359,7 @@ metadata,
 permanent,
 revision,
 seed,
+seen_in_production,
 slug,
 state,
 tags,
@@ -410,10 +416,10 @@ Create a new feature flag for a project. The flag must have a unique slug within
 
 ```sql
 INSERT INTO vercel.feature_flags.flags (
+environments,
 slug,
 kind,
 variants,
-environments,
 seed,
 description,
 state,
@@ -424,10 +430,10 @@ project_id_or_name,
 team_id
 )
 SELECT 
+'{{ environments }}' /* required */,
 '{{ slug }}' /* required */,
 '{{ kind }}' /* required */,
 '{{ variants }}',
-'{{ environments }}' /* required */,
 {{ seed }},
 '{{ description }}',
 '{{ state }}',
@@ -450,6 +456,7 @@ maintainer_ids,
 permanent,
 revision,
 seed,
+seen_in_production,
 slug,
 state,
 tags,
@@ -467,6 +474,53 @@ variants
     - name: project_id_or_name
       value: "{{ project_id_or_name }}"
       description: Required parameter for the flags resource.
+    - name: environments
+      value:
+        production:
+          active: {{ active }}
+          reuse:
+            active: {{ active }}
+            environment: "{{ environment }}"
+          targets: "{{ targets }}"
+          pausedOutcome:
+            type: "{{ type }}"
+            variantId: "{{ variantId }}"
+          rules:
+            - id: "{{ id }}"
+              conditions: "{{ conditions }}"
+              outcome: "{{ outcome }}"
+          fallthrough: "{{ fallthrough }}"
+          revision: {{ revision }}
+        preview:
+          active: {{ active }}
+          reuse:
+            active: {{ active }}
+            environment: "{{ environment }}"
+          targets: "{{ targets }}"
+          pausedOutcome:
+            type: "{{ type }}"
+            variantId: "{{ variantId }}"
+          rules:
+            - id: "{{ id }}"
+              conditions: "{{ conditions }}"
+              outcome: "{{ outcome }}"
+          fallthrough: "{{ fallthrough }}"
+          revision: {{ revision }}
+        development:
+          active: {{ active }}
+          reuse:
+            active: {{ active }}
+            environment: "{{ environment }}"
+          targets: "{{ targets }}"
+          pausedOutcome:
+            type: "{{ type }}"
+            variantId: "{{ variantId }}"
+          rules:
+            - id: "{{ id }}"
+              conditions: "{{ conditions }}"
+              outcome: "{{ outcome }}"
+          fallthrough: "{{ fallthrough }}"
+          revision: {{ revision }}
     - name: slug
       value: "{{ slug }}"
       description: |
@@ -484,10 +538,6 @@ variants
           label: "{{ label }}"
           description: "{{ description }}"
           value: "{{ value }}"
-    - name: environments
-      value: "{{ environments }}"
-      description: |
-        The configuration for the flag in different environments
     - name: seed
       value: {{ seed }}
       description: |
@@ -566,10 +616,10 @@ description,
 environments,
 kind,
 maintainer_ids,
-metadata,
 permanent,
 revision,
 seed,
+seen_in_production,
 slug,
 state,
 tags,

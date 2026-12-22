@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the domains resource in the vercel projects service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -215,7 +215,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id_or_name"><code>id_or_name</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code.</td>
+    <td>Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `409` status code.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -243,7 +243,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id_or_name"><code>id_or_name</code></a>, <a href="#parameter-domain"><code>domain</code></a></td>
     <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge.</td>
+    <td>Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http:​//` and one for `https:​//`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.</td>
 </tr>
 </tbody>
 </table>
@@ -427,7 +427,7 @@ AND slug = '{{ slug }}'
 >
 <TabItem value="add">
 
-Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code.
+Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `409` status code.
 
 ```sql
 INSERT INTO vercel.projects.domains (
@@ -604,7 +604,7 @@ EXEC vercel.projects.domains.move
 </TabItem>
 <TabItem value="verify">
 
-Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge.
+Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.
 
 ```sql
 EXEC vercel.projects.domains.verify 

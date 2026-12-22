@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the permissions resource in the vercel vcr service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -143,12 +143,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
     <td><code>string</code></td>
-    <td>Project ID. Missing or empty values return HTTP 400.</td>
+    <td>Project ID or name (slug) within the authenticated team. IDs take precedence over names. Missing or empty values return HTTP 400.</td>
 </tr>
 <tr id="parameter-project_id">
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td>Project ID. Missing or empty values return HTTP 400. (wire: projectId)</td>
+    <td>Project ID or name (slug) within the authenticated team. IDs take precedence over names. Missing or empty values return HTTP 400. (wire: projectId)</td>
 </tr>
 <tr id="parameter-cursor">
     <td><CopyableCode code="cursor" /></td>

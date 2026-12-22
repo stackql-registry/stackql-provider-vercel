@@ -10,18 +10,6 @@ access_groups.yaml,/v1/access-groups/{accessGroupIdOrName}/projects,createAccess
 access_groups.yaml,/v1/access-groups/{accessGroupIdOrName}/projects/{projectId},readAccessGroupProject,read_access_group_project,get,,access-groups,access_groups,access_group_projects,get,select,,Reads an access group project
 access_groups.yaml,/v1/access-groups/{accessGroupIdOrName}/projects/{projectId},updateAccessGroupProject,update_access_group_project,patch,,access-groups,access_groups,access_group_projects,update,update,,Update an access group project
 access_groups.yaml,/v1/access-groups/{accessGroupIdOrName}/projects/{projectId},deleteAccessGroupProject,delete_access_group_project,delete,,access-groups,access_groups,access_group_projects,delete,delete,,Delete an access group project
-ai_gateway.yaml,/v1/ai-gateway/virtual-model-configs,createAiGatewayVirtualModelConfig,create_ai_gateway_virtual_model_config,post,AiGatewayVirtualModelConfig,api-ai-gateway,api_ai_gateway,virtual_model_configs,create,insert,,Create virtual model config
-ai_gateway.yaml,/v1/ai-gateway/virtual-model-configs,getAiGatewayVirtualModelConfig,get_ai_gateway_virtual_model_config,get,,api-ai-gateway,api_ai_gateway,virtual_model_configs,get_by_query,exec,,Get virtual model config
-ai_gateway.yaml,/v1/ai-gateway/virtual-model-configs,updateAiGatewayVirtualModelConfig,update_ai_gateway_virtual_model_config,patch,AiGatewayVirtualModelConfig,api-ai-gateway,api_ai_gateway,virtual_model_configs,update,update,,Update virtual model config
-ai_gateway.yaml,/v1/ai-gateway/virtual-model-configs,deleteAiGatewayVirtualModelConfig,delete_ai_gateway_virtual_model_config,delete,,api-ai-gateway,api_ai_gateway,virtual_model_configs,delete,delete,,Delete virtual model config
-ai_gateway.yaml,/v1/ai-gateway/virtual-model-configs/list,listAiGatewayVirtualModelConfigs,list_ai_gateway_virtual_model_configs,get,AiGatewayVirtualModelConfigList,api-ai-gateway,api_ai_gateway,virtual_model_configs,list,select,$.virtualModelConfigs,List virtual model configs
-ai_gateway.yaml,/v1/ai-gateway/virtual-model-configs/{vmcSlug},getAiGatewayVirtualModelConfigBySlug,get_ai_gateway_virtual_model_config_by_slug,get,AiGatewayVirtualModelConfig,api-ai-gateway,api_ai_gateway,virtual_model_configs,get_by_slug,select,,Get virtual model config
-ai_gateway.yaml,/v1/ai-gateway/virtual-model-configs/{vmcSlug},updateAiGatewayVirtualModelConfigBySlug,update_ai_gateway_virtual_model_config_by_slug,patch,AiGatewayVirtualModelConfig,api-ai-gateway,api_ai_gateway,virtual_model_configs,update_by_slug,update,,Update virtual model config
-ai_gateway.yaml,/v1/ai-gateway/virtual-model-configs/{vmcSlug},deleteAiGatewayVirtualModelConfigBySlug,delete_ai_gateway_virtual_model_config_by_slug,delete,,api-ai-gateway,api_ai_gateway,virtual_model_configs,delete_by_slug,delete,,Delete virtual model config
-ai_gateway.yaml,/v1/ai-gateway/rules,createAiGatewayRule,create_ai_gateway_rule,post,AiGatewayRule,ai-gateway,ai_gateway,rules,create,insert,,Create rule
-ai_gateway.yaml,/v1/ai-gateway/rules,listAiGatewayRules,list_ai_gateway_rules,get,AiGatewayRuleList,ai-gateway,ai_gateway,rules,list,select,$.rules,List rules
-ai_gateway.yaml,/v1/ai-gateway/rules,updateAiGatewayRule,update_ai_gateway_rule,patch,AiGatewayRule,ai-gateway,ai_gateway,rules,update,update,,Update rule
-ai_gateway.yaml,/v1/ai-gateway/rules,deleteAiGatewayRule,delete_ai_gateway_rule,delete,,ai-gateway,ai_gateway,rules,delete,delete,,Delete rule
 aliases.yaml,/v2/deployments/{id}/aliases,listDeploymentAliases,list_deployment_aliases,get,,aliases,aliases,deployment_aliases,list,select,$.aliases,List Deployment Aliases
 aliases.yaml,/v2/deployments/{id}/aliases,assignAlias,assign_alias,post,,aliases,aliases,deployment_aliases,assign,insert,,Assign an Alias
 aliases.yaml,/v4/aliases,listAliases,list_aliases,get,,aliases,aliases,aliases,list,select,$.aliases,List aliases
@@ -34,13 +22,11 @@ artifacts.yaml,/v8/artifacts/{hash},uploadArtifact,upload_artifact,put,,artifact
 artifacts.yaml,/v8/artifacts/{hash},downloadArtifact,download_artifact,get,,artifacts,artifacts,artifacts,download,exec,,Download a cache artifact
 artifacts.yaml,/v8/artifacts,artifactQuery,artifact_query,post,,artifacts,artifacts,artifacts,query,exec,,Query information about an artifact
 artifacts.yaml,/v8/artifacts,deleteAllArtifacts,delete_all_artifacts,delete,,artifacts,artifacts,artifacts,delete_all,delete,,Delete all cache artifacts
-authentication.yaml,/api-keys,createApiKeys,create_api_keys,post,,,,api_keys,create,insert,,
 authentication.yaml,/v6/user/tokens,listAuthTokens,list_auth_tokens,get,,authentication,authentication,tokens,list,select,$.tokens,List Auth Tokens
 authentication.yaml,/v3/user/tokens,createAuthToken,create_auth_token,post,,authentication,authentication,tokens,create,insert,,Create an Auth Token
 authentication.yaml,/v5/user/tokens/{tokenId},getAuthToken,get_auth_token,get,,authentication,authentication,tokens,get,select,$.token,Get Auth Token Metadata
 authentication.yaml,/v3/user/tokens/{tokenId},deleteAuthToken,delete_auth_token,delete,,authentication,authentication,tokens,delete,delete,,Delete an authentication token
 billing.yaml,/v1/billing/charges,listBillingCharges,list_billing_charges,get,,billing,billing,charges,list,select,,List FOCUS billing charges
-billing.yaml,/v1/billing/contract-commitments,listContractCommitments,list_contract_commitments,get,,billing,billing,contract_commitments,list,select,,List FOCUS contract commitments
 billing.yaml,/v1/billing/buy,buyCredits,buy_credits,post,,billing,billing,credits,buy,exec,,Purchase credits
 bulk_redirects.yaml,/v1/bulk-redirects,stageRedirects,stage_redirects,put,,bulk-redirects,bulk_redirects,redirects,stage,replace,,Stages new redirects for a project.
 bulk_redirects.yaml,/v1/bulk-redirects,getRedirects,get_redirects,get,,bulk-redirects,bulk_redirects,redirects,list,select,$.redirects,Gets project-level redirects.
@@ -64,11 +50,11 @@ checks.yaml,/v2/deployments/{deploymentId}/check-runs,listDeploymentCheckRuns,li
 checks.yaml,/v2/deployments/{deploymentId}/check-runs,createDeploymentCheckRun,create_deployment_check_run,post,,checks-v2,checks_v2,check_runs,create,insert,,Create a check run
 checks.yaml,/v2/deployments/{deploymentId}/check-runs/{checkRunId},getDeploymentCheckRun,get_deployment_check_run,get,,checks-v2,checks_v2,check_runs,get,select,,Get a check run
 checks.yaml,/v2/deployments/{deploymentId}/check-runs/{checkRunId},updateDeploymentCheckRun,update_deployment_check_run,patch,,checks-v2,checks_v2,check_runs,update,update,,Update a check run
-checks.yaml,/v1/deployments/{deploymentId}/checks,createCheck,create_check,post,,checks,checks,deployment_checks,create,insert,,Creates a new Check
-checks.yaml,/v1/deployments/{deploymentId}/checks,getAllChecks,get_all_checks,get,,checks,checks,deployment_checks,list,select,$.checks,Retrieve a list of all checks
-checks.yaml,/v1/deployments/{deploymentId}/checks/{checkId},getCheck,get_check,get,,checks,checks,deployment_checks,get,select,,Get a single check
-checks.yaml,/v1/deployments/{deploymentId}/checks/{checkId},updateCheck,update_check,patch,,checks,checks,deployment_checks,update,update,,Update a check
-checks.yaml,/v1/deployments/{deploymentId}/checks/{checkId}/rerequest,rerequestCheck,rerequest_check,post,,checks,checks,deployment_checks,rerequest,exec,,Rerequest a check
+checks.yaml,/v1/deployments/{deploymentId}/checks,createCheck,create_check,post,,checks,checks,deployment_checks,create,insert,,Deprecated: . Creates a new Check
+checks.yaml,/v1/deployments/{deploymentId}/checks,getAllChecks,get_all_checks,get,,checks,checks,deployment_checks,list,select,$.checks,Deprecated: . Retrieve a list of all checks
+checks.yaml,/v1/deployments/{deploymentId}/checks/{checkId},getCheck,get_check,get,,checks,checks,deployment_checks,get,select,,Deprecated: . Get a single check
+checks.yaml,/v1/deployments/{deploymentId}/checks/{checkId},updateCheck,update_check,patch,,checks,checks,deployment_checks,update,update,,Deprecated: . Update a check
+checks.yaml,/v1/deployments/{deploymentId}/checks/{checkId}/rerequest,rerequestCheck,rerequest_check,post,,checks,checks,deployment_checks,rerequest,exec,,Deprecated: . Rerequest a check
 connect.yaml,/v2/connect/connectors,listConnectors,list_connectors,get,ConnectConnectorList,connect,connect,connectors,list,select,$.connectors,List connectors
 connect.yaml,/v1/connect/connectors/{connector},getConnector,get_connector,get,ConnectConnector,connect,connect,connectors,get,select,,Get a connector
 connect.yaml,/v1/connect/connectors/{connector},deleteConnector,delete_connector,delete,,connect,connect,connectors,delete,delete,,Delete a connector
@@ -148,7 +134,7 @@ edge_config.yaml,/v1/global-config/{edgeConfigId}/schema,deleteEdgeConfigSchema,
 edge_config.yaml,/v1/global-config/{edgeConfigId}/item/{edgeConfigItemKey},getEdgeConfigItem,get_edge_config_item,get,GlobalConfigItem,global-config,global_config,items,get,select,,Get a Global Config item
 edge_config.yaml,/v1/global-config/{edgeConfigId}/tokens,getEdgeConfigTokens,get_edge_config_tokens,get,GlobalConfigToken,global-config,global_config,tokens,list,select,,Get all tokens of a Global Config
 edge_config.yaml,/v1/global-config/{edgeConfigId}/tokens,deleteEdgeConfigTokens,delete_edge_config_tokens,delete,,global-config,global_config,tokens,delete,delete,,Delete one or more Global Config tokens
-edge_config.yaml,/v1/global-config/{edgeConfigId}/token/{token},getEdgeConfigToken,get_edge_config_token,get,GlobalConfigToken,global-config,global_config,tokens,get,select,,Get Global Config token meta data
+edge_config.yaml,/v1/global-config/{edgeConfigId}/token/{token},getEdgeConfigToken,get_edge_config_token,get,GlobalConfigToken,global-config,global_config,tokens,get,select,,Deprecated: Use `GET /v1/global-config/:edgeConfigId/token` with the `x-vercel-global-config-token` header instead. Get Global Config token metadata
 edge_config.yaml,/v1/global-config/{edgeConfigId}/token,createEdgeConfigToken,create_edge_config_token,post,,global-config,global_config,tokens,create,insert,,Create a Global Config token
 edge_config.yaml,/v1/global-config/{edgeConfigId}/backups/{edgeConfigBackupVersionId},getEdgeConfigBackup,get_edge_config_backup,get,,global-config,global_config,backups,get,select,,Get Global Config backup
 edge_config.yaml,/v1/global-config/{edgeConfigId}/backups/{edgeConfigBackupVersionId}/restore,restoreEdgeConfigBackup,restore_edge_config_backup,post,,global-config,global_config,backups,restore,exec,,Restore Global Config backup
@@ -257,9 +243,9 @@ networking.yaml,/v1/networking/privatelink/endpoints/{endpointId},updatePrivateL
 networking.yaml,/v1/projects/{idOrName}/shared-connect-links,updateStaticIps,update_static_ips,patch,,networking|static-ips,networking|static_ips,static_ips,update,update,,Configures Static IPs for a project
 observability.yaml,/v1/observability/manage/configuration/projects,getObservabilityConfigurationProjects,get_observability_configuration_projects,get,,observability,observability,configuration_projects,list,select,$.disabledProjects,Lists disabled Observability Plus projects
 observability.yaml,/v1/observability/manage/configuration/projects/{projectIdOrName},updateObservabilityConfigurationProject,update_observability_configuration_project,put,,observability,observability,configuration_projects,update,update,,Updates a disabled Observability Plus project setting
-observability.yaml,/v2/observability/query,createObservabilityQuery,create_observability_query,post,,,,queries,run,exec,,
-observability.yaml,/v2/observability/schema,getObservabilitySchema,get_observability_schema,get,,,,schema,list,select,,
-observability.yaml,/v2/observability/schema/{metricId},getObservabilitySchemaByMetricId,get_observability_schema_by_metric_id,get,,,,schema,get,select,,
+observability.yaml,/v2/observability/query,createObservabilityQuery,create_observability_query,post,,observability,observability,queries,run,exec,,Deprecated: Use POST /v1/observability/metrics instead. Query observability metrics
+observability.yaml,/v2/observability/schema,getObservabilitySchema,get_observability_schema,get,,observability,observability,schema,list,select,,Deprecated: Use GET /v1/observability/metrics/schema instead. List observability metrics schema
+observability.yaml,/v2/observability/schema/{metricId},getObservabilitySchemaByMetricId,get_observability_schema_by_metric_id,get,,observability,observability,schema,get,select,,Deprecated: Use GET /v1/observability/metrics/schema instead. Get observability metric schema detail
 projects.yaml,/v10/projects,getProjects,get_projects,get,,projects,projects,projects,list,select,$.projects,Retrieve a list of projects
 projects.yaml,/v1/projects/traces,getProjectTrace,get_project_trace,get,,projects,projects,traces,get,select,$.trace,Get a project trace by request ID
 projects.yaml,/v11/projects,createProject,create_project,post,,projects,projects,projects,create,insert,,Create a new project
@@ -313,9 +299,8 @@ rolling_release.yaml,/v1/projects/{idOrName}/rolling-release/start,startRollingR
 rolling_release.yaml,/v1/projects/{idOrName}/rolling-release/complete,completeRollingRelease,complete_rolling_release,post,,rolling-release,rolling_release,rolling_releases,complete,exec,,Complete the rolling release for the project
 sandboxes.yaml,/v2/sandboxes,listNamedSandboxes,list_named_sandboxes,get,,sandboxes,sandboxes,sandboxes,list,select,$.sandboxes,List sandboxes
 sandboxes.yaml,/v2/sandboxes,createSandboxesV2,create_sandboxes_v2,post,,sandboxes,sandboxes,sandboxes,create_v2,exec,,Create a named sandbox
-sandboxes.yaml,/v2/sandboxes/drives,listDrives,list_drives,get,,sandboxes,sandboxes,drives,list,select,$.drives,List drives
-sandboxes.yaml,/v2/sandboxes/drives/{name},getOrCreateDrive,get_or_create_drive,post,,sandboxes,sandboxes,drives,get_or_create,insert,,Get or create a drive
-sandboxes.yaml,/v2/sandboxes/drives/{name},deleteDrive,delete_drive,delete,,sandboxes,sandboxes,drives,delete,delete,,Delete a drive
+sandboxes.yaml,/v2/sandboxes/drives,listDrives,list_drives,get,,sandboxes,sandboxes,drives,list,select,$.drives,"Deprecated: Use GET /v1/drives. Requires the read:drive app scope instead of read:sandbox, and drive:list instead of vercelRun:read. List drives"
+sandboxes.yaml,/v2/sandboxes/drives/{name},getOrCreateDrive,get_or_create_drive,post,,sandboxes,sandboxes,drives,get_or_create,insert,,"Deprecated: Use POST /v1/drives/:name. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:create instead of vercelRun:create. Emits drive-created activity events instead of sandbox-drive-created. Get or create a drive"
 sandboxes.yaml,/v2/sandboxes/snapshots,listSessionSnapshots,list_session_snapshots,get,,sandboxes,sandboxes,snapshots,list,select,$.snapshots,List snapshots
 sandboxes.yaml,/v2/sandboxes/snapshots/{snapshotId},getSessionSnapshot,get_session_snapshot,get,,sandboxes,sandboxes,snapshots,get,select,$.snapshot,Get a snapshot
 sandboxes.yaml,/v2/sandboxes/snapshots/{snapshotId},deleteSessionSnapshot,delete_session_snapshot,delete,,sandboxes,sandboxes,snapshots,delete,delete,,Delete a snapshot
@@ -412,3 +397,152 @@ web_analytics.yaml,/v1/query/web-analytics/visits/aggregate,aggregatePageviews,a
 web_analytics.yaml,/v1/query/web-analytics/events/aggregate,aggregateEvents,aggregate_events,get,,web-analytics,web_analytics,event_aggregates,list,select,$.data,Aggregates custom events
 web_analytics.yaml,/v1/query/web-analytics/visits/count,countPageviews,count_pageviews,get,,web-analytics,web_analytics,pageview_counts,list,select,$.data,Counts page views
 web_analytics.yaml,/v1/query/web-analytics/events/count,countEvents,count_events,get,,web-analytics,web_analytics,event_counts,list,select,$.data,Counts custom events
+ai_gateway.yaml,/ai-gateway/byok-credentials,createAiGatewayByokCredential,create_ai_gateway_byok_credential,post,,ai-gateway,ai_gateway,byok_credentials,create,insert,,Create a BYOK credential
+ai_gateway.yaml,/ai-gateway/byok-credentials/list,listAiGatewayByokCredentials,list_ai_gateway_byok_credentials,get,,ai-gateway,ai_gateway,byok_credentials,list,select,$.credentials,List BYOK credentials
+ai_gateway.yaml,/ai-gateway/byok-credentials/{credentialId},getAiGatewayByokCredential,get_ai_gateway_byok_credential,get,,ai-gateway,ai_gateway,byok_credentials,get,select,,Get a BYOK credential
+ai_gateway.yaml,/ai-gateway/byok-credentials/{credentialId},updateAiGatewayByokCredential,update_ai_gateway_byok_credential,patch,,ai-gateway,ai_gateway,byok_credentials,update,update,,Update a BYOK credential
+ai_gateway.yaml,/ai-gateway/byok-credentials/{credentialId},deleteAiGatewayByokCredential,delete_ai_gateway_byok_credential,delete,,ai-gateway,ai_gateway,byok_credentials,delete,delete,,Delete a BYOK credential
+ai_gateway.yaml,/ai-gateway/virtual-model-configs,createAiGatewayVirtualModelConfig,create_ai_gateway_virtual_model_config,post,AiGatewayVirtualModelConfig,ai-gateway,ai_gateway,virtual_model_configs,create,insert,,Create virtual model config
+ai_gateway.yaml,/ai-gateway/virtual-model-configs,getAiGatewayVirtualModelConfig,get_ai_gateway_virtual_model_config,get,,ai-gateway,ai_gateway,virtual_model_configs,get_by_query,exec,,Get virtual model config
+ai_gateway.yaml,/ai-gateway/virtual-model-configs,updateAiGatewayVirtualModelConfig,update_ai_gateway_virtual_model_config,patch,AiGatewayVirtualModelConfig,ai-gateway,ai_gateway,virtual_model_configs,update,update,,Update virtual model config
+ai_gateway.yaml,/ai-gateway/virtual-model-configs,deleteAiGatewayVirtualModelConfig,delete_ai_gateway_virtual_model_config,delete,,ai-gateway,ai_gateway,virtual_model_configs,delete,delete,,Delete virtual model config
+ai_gateway.yaml,/ai-gateway/virtual-model-configs/list,listAiGatewayVirtualModelConfigs,list_ai_gateway_virtual_model_configs,get,AiGatewayVirtualModelConfigList,ai-gateway,ai_gateway,virtual_model_configs,list,select,$.virtualModelConfigs,List virtual model configs
+ai_gateway.yaml,/ai-gateway/virtual-model-configs/{vmcSlug},getAiGatewayVirtualModelConfigBySlug,get_ai_gateway_virtual_model_config_by_slug,get,AiGatewayVirtualModelConfig,ai-gateway,ai_gateway,virtual_model_configs,get_by_slug,select,,Get virtual model config
+ai_gateway.yaml,/ai-gateway/virtual-model-configs/{vmcSlug},updateAiGatewayVirtualModelConfigBySlug,update_ai_gateway_virtual_model_config_by_slug,patch,AiGatewayVirtualModelConfig,ai-gateway,ai_gateway,virtual_model_configs,update_by_slug,update,,Update virtual model config
+ai_gateway.yaml,/ai-gateway/virtual-model-configs/{vmcSlug},deleteAiGatewayVirtualModelConfigBySlug,delete_ai_gateway_virtual_model_config_by_slug,delete,,ai-gateway,ai_gateway,virtual_model_configs,delete_by_slug,delete,,Delete virtual model config
+ai_gateway.yaml,/v1/ai-gateway/routers,listAiGatewayRouters,list_ai_gateway_routers,get,AiGatewayRouterList,ai-gateway,ai_gateway,routers,list,select,$.routers,List AI Gateway routers
+ai_gateway.yaml,/ai-gateway/rules,createAiGatewayRule,create_ai_gateway_rule,post,AiGatewayRule,ai-gateway,ai_gateway,rules,create,insert,,Create rule
+ai_gateway.yaml,/ai-gateway/rules,listAiGatewayRules,list_ai_gateway_rules,get,AiGatewayRuleList,ai-gateway,ai_gateway,rules,list,select,$.rules,List rules
+ai_gateway.yaml,/ai-gateway/rules,updateAiGatewayRule,update_ai_gateway_rule,patch,AiGatewayRule,ai-gateway,ai_gateway,rules,update,update,,Update rule
+ai_gateway.yaml,/ai-gateway/rules,deleteAiGatewayRule,delete_ai_gateway_rule,delete,,ai-gateway,ai_gateway,rules,delete,delete,,Delete rule
+ai_gateway.yaml,/ai-gateway/budgets/list,listAiGatewayBudgets,list_ai_gateway_budgets,get,AiGatewayBudgetList,ai-gateway,ai_gateway,budgets,list,select,$.budgets,List AI Gateway budgets
+ai_gateway.yaml,/ai-gateway/budgets,upsertAiGatewayBudget,upsert_ai_gateway_budget,put,AiGatewayBudget,ai-gateway,ai_gateway,budgets,upsert,insert,,Upsert AI Gateway budget
+ai_gateway.yaml,/ai-gateway/budgets,archiveAiGatewayBudget,archive_ai_gateway_budget,delete,AiGatewayBudget,ai-gateway,ai_gateway,budgets,delete,delete,,Archive AI Gateway budget
+ai_gateway.yaml,/ai-gateway/budgets/defaults/list,listAiGatewayBudgetDefaults,list_ai_gateway_budget_defaults,get,AiGatewayBudgetDefaultList,ai-gateway,ai_gateway,budget_defaults,list,select,$.defaults,List AI Gateway budget defaults
+ai_gateway.yaml,/ai-gateway/budgets/defaults,upsertAiGatewayBudgetDefault,upsert_ai_gateway_budget_default,put,AiGatewayBudgetDefault,ai-gateway,ai_gateway,budget_defaults,upsert,insert,,Upsert AI Gateway budget default
+ai_gateway.yaml,/ai-gateway/budgets/defaults,archiveAiGatewayBudgetDefault,archive_ai_gateway_budget_default,delete,,ai-gateway,ai_gateway,budget_defaults,delete,delete,,Archive AI Gateway budget default
+ai_gateway.yaml,/v1/api-keys/{apiKeyID}/quota,updateApiKeyQuota,update_api_key_quota,patch,,ai-gateway,ai_gateway,api_key_quotas,update,update,,Update an AI Gateway API key budget
+authentication.yaml,/v1/api-keys,createApiKeys,create_api_keys,post,,,,api_keys,create,insert,,
+ci.yaml,/v1/vercel-ci/repository-settings,getVercelCiRepositorySettings,get_vercel_ci_repository_settings,get,,vercel-ci,vercel_ci,repository_settings,get,select,,Get Vercel CI settings for a connected repository
+ci.yaml,/v1/vercel-ci/repository-settings,updateVercelCiRepositorySettings,update_vercel_ci_repository_settings,patch,,vercel-ci,vercel_ci,repository_settings,update,update,,Enable or disable Vercel CI for a connected repository
+ci.yaml,/v2/vercel-ci/invocations,listVercelCiInvocations,list_vercel_ci_invocations,get,,vercel-ci,vercel_ci,invocations,list,select,$.invocations,"List invocations for a team, optionally filtered by repository and invocation metadata"
+ci.yaml,/v2/vercel-ci/branches,listVercelCiBranches,list_vercel_ci_branches,get,,vercel-ci,vercel_ci,branches,list,select,$.branches,List Vercel CI branch suggestions for a team
+ci.yaml,/v1/vercel-ci/task-analyses,createVercelCiTaskAnalysis,create_vercel_ci_task_analysis,post,,vercel-ci,vercel_ci,task_analyses,create,insert,,Start an asynchronous Vercel CI task analysis
+ci.yaml,/v1/vercel-ci/task-analyses/{analysisId},getVercelCiTaskAnalysis,get_vercel_ci_task_analysis,get,,vercel-ci,vercel_ci,task_analyses,get,select,,Get the current status of a Vercel CI task analysis
+ci.yaml,/v1/vercel-ci/task-analyses/{analysisId}/pull-request,createVercelCiTaskConfigurationPullRequest,create_vercel_ci_task_configuration_pull_request,post,,vercel-ci,vercel_ci,task_analyses,create_pull_request,exec,,Create a GitHub pull request that adds Vercel CI tags for the completed analysis
+ci.yaml,/v1/vercel-ci/task-analyses/{analysisId}/tasks,listVercelCiTaskAnalysisTasks,list_vercel_ci_task_analysis_tasks,get,,vercel-ci,vercel_ci,task_analysis_tasks,list,select,$.tasks,List discovered tasks for a completed Vercel CI task analysis
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts,listVercelCiInvocationAttempts,list_vercel_ci_invocation_attempts,get,,vercel-ci,vercel_ci,invocation_attempts,list,select,$.attempts,List all attempts for an invocation
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/tree,getVercelCiInvocationTree,get_vercel_ci_invocation_tree,get,,vercel-ci,vercel_ci,invocation_trees,get,select,,Get an invocation with its jobs and tasks
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt},getVercelCiInvocation,get_vercel_ci_invocation,get,,vercel-ci,vercel_ci,invocation_attempts,get,select,$.invocation,Get a specific invocation attempt
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/retry,retryVercelCiInvocation,retry_vercel_ci_invocation,post,,vercel-ci,vercel_ci,invocation_attempts,retry,exec,,Retry a terminal Vercel CI invocation attempt
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions,listVercelCiJobDefinitions,list_vercel_ci_job_definitions,get,,vercel-ci,vercel_ci,job_definitions,list,select,$.jobDefinitions,List job definitions for an invocation attempt
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId},getVercelCiJobDefinition,get_vercel_ci_job_definition,get,,vercel-ci,vercel_ci,job_definitions,get,select,$.jobDefinition,Get a specific job definition
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs,listVercelCiJobRuns,list_vercel_ci_job_runs,get,,vercel-ci,vercel_ci,job_runs,list,select,$.jobRuns,List all runs for a job definition
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt},getVercelCiJobRun,get_vercel_ci_job_run,get,,vercel-ci,vercel_ci,job_runs,get,select,$.jobRun,Get a specific job run attempt
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt}/task-definitions,listVercelCiTaskDefinitions,list_vercel_ci_task_definitions,get,,vercel-ci,vercel_ci,task_definitions,list,select,$.taskDefinitions,List all task definitions for a job run
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt}/task-runs,listVercelCiTaskRuns,list_vercel_ci_task_runs,get,,vercel-ci,vercel_ci,task_runs,list,select,$.taskRuns,List task runs for a job run
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/logs,getVercelCiInvocationLogs,get_vercel_ci_invocation_logs,get,,vercel-ci,vercel_ci,invocation_logs,list,select,$.lines,Get log lines for an invocation attempt
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/task-logs,getVercelCiTaskLogs,get_vercel_ci_task_logs,get,,vercel-ci,vercel_ci,task_logs,list,select,$.tasks,Get log lines for the tasks of an invocation attempt
+ci.yaml,/v1/vercel-ci/log-search,searchVercelCiLogs,search_vercel_ci_logs,get,,vercel-ci,vercel_ci,logs,search,select,$.invocations,Search the setup and task logs of several invocation attempts
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt}/logs,getVercelCiJobRunLogs,get_vercel_ci_job_run_logs,get,,vercel-ci,vercel_ci,job_run_logs,list,select,$.lines,Get log lines for a specific job run attempt
+ci.yaml,/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs/{runAttempt}/task-definitions/{taskDefinitionId}/runs/{taskRunAttempt}/logs,getVercelCiTaskRunLogs,get_vercel_ci_task_run_logs,get,,vercel-ci,vercel_ci,task_run_logs,list,select,$.lines,Get log lines for a specific task run attempt
+connect.yaml,/v1/connect/connectors/{connector}/managed/eject,ejectManagedConnector,eject_managed_connector,post,ConnectConnector,connect,connect,connectors,eject_managed,exec,,Eject a managed connector
+connect.yaml,/v1/connect/connectors/{connector}/projects/{projectId}/environments/{environment},disconnectConnectorProjectEnvironment,disconnect_connector_project_environment,delete,,connect,connect,connector_project_connections,delete_environment,delete,,Disconnect a connector from a project environment
+domains_registrar.yaml,/v1/registrar/domains/search,searchDomains,search_domains,post,,domains-registrar,domains_registrar,domain_availability,search,exec,,Get Domain Availability and Pricing
+domains_registrar.yaml,/v1/registrar/domains/price,getBulkPrice,get_bulk_price,post,,domains-registrar,domains_registrar,domain_prices,get_bulk,exec,,Get price data for multiple domains
+drives.yaml,/v1/drives,listDrivesV1,list_drives_v1,get,,drives,drives,drives,list,select,$.drives,List drives
+drives.yaml,/v1/drives/{nameOrId},getDriveV1,get_drive_v1,get,,drives,drives,drives,get,select,$.drive,Get a drive
+drives.yaml,/v1/drives/{nameOrId},deleteDriveV1,delete_drive_v1,delete,,drives,drives,drives,delete,delete,,Delete a drive
+drives.yaml,/v1/drives/{name},getOrCreateDriveV1,get_or_create_drive_v1,post,,drives,drives,drives,get_or_create,insert,,Get or create a drive
+drives.yaml,/v1/drives/{name}/fork,forkDriveV1,fork_drive_v1,post,,drives,drives,drives,fork,exec,,Fork a drive
+drives.yaml,/v1/drives/{driveName}/snapshots,createDriveSnapshot,create_drive_snapshot,post,,drives,drives,snapshots,create,insert,,Create a drive snapshot
+drives.yaml,/v1/drives/{driveName}/snapshots,listDriveSnapshots,list_drive_snapshots,get,,drives,drives,snapshots,list,select,$.snapshots,List drive snapshots
+drives.yaml,/v1/drives/{driveName}/snapshots/{snapshotName},getDriveSnapshot,get_drive_snapshot,get,,drives,drives,snapshots,get,select,$.snapshot,Get a drive snapshot
+drives.yaml,/v1/drives/{name}/snapshots/{snapshotName}/fork,forkDriveSnapshotV1,fork_drive_snapshot_v1,post,,drives,drives,snapshots,fork,exec,,Fork a drive snapshot
+drives.yaml,/v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId},deleteDriveSnapshot,delete_drive_snapshot,delete,,drives,drives,snapshots,delete,delete,,Delete a drive snapshot
+drives.yaml,/v1/drives/{name}/fs/capabilities,getDriveFsCapabilities,get_drive_fs_capabilities,get,,drives,drives,fs_capabilities,get,select,$.capabilities,Get drive filesystem capabilities
+drives.yaml,/v1/drives/{name}/fs/stat,getDriveFsStat,get_drive_fs_stat,get,,drives,drives,files,get,select,$.stat,Get a drive file
+drives.yaml,/v1/drives/{name}/fs/list,listDriveFsFiles,list_drive_fs_files,get,,drives,drives,files,list,select,$.entries,List drive files
+drives.yaml,/v1/drives/{name}/fs/read,readDriveFsFile,read_drive_fs_file,get,,drives,drives,files,read,exec,,Read a drive file
+drives.yaml,/v1/drives/{name}/fs/flush,flushDriveFs,flush_drive_fs,post,,drives,drives,files,flush,exec,,Flush a drive
+drives.yaml,/v1/drives/{name}/fs/write,writeDriveFsFile,write_drive_fs_file,post,,drives,drives,files,write,exec,,Write a drive file
+drives.yaml,/v1/drives/{name}/fs/import,importDriveFs,import_drive_fs,post,,drives,drives,files,import_archive,exec,,Import a tar archive into a drive
+drives.yaml,/v1/drives/{name}/fs/rm,removeDriveFsFile,remove_drive_fs_file,post,,drives,drives,files,remove,exec,,Remove a drive file
+drives.yaml,/v1/drives/{name}/fs/rename,renameDriveFsFile,rename_drive_fs_file,post,,drives,drives,files,move,exec,,Rename a drive file
+drives.yaml,/v1/drives/{name}/fs/batch,batchDriveFs,batch_drive_fs,post,,drives,drives,files,batch,exec,,Change drive files in a batch
+drives.yaml,/v1/drives/{name}/fs/export,exportDriveFs,export_drive_fs,get,,drives,drives,files,export_archive,exec,,Export drive files
+edge_config.yaml,/v1/global-config/{edgeConfigId}/token,lookupEdgeConfigToken,lookup_edge_config_token,get,GlobalConfigTokenMetadata,global-config,global_config,tokens,lookup,select,,Look up a Global Config token
+feature_flags.yaml,/v1/projects/{projectIdOrName}/feature-flags/overrides/sign,signFlagOverrides,sign_flag_overrides,post,,feature-flags,feature_flags,flag_overrides,sign,exec,,Sign flag overrides
+feature_flags.yaml,/v1/projects/{projectIdOrName}/feature-flags/labels,listFlagLabels,list_flag_labels,get,,feature-flags,feature_flags,labels,list,select,$.data,List attribute labels
+feature_flags.yaml,/v1/projects/{projectIdOrName}/feature-flags/labels/counts,listFlagLabelCounts,list_flag_label_counts,get,,feature-flags,feature_flags,label_counts,list,select,$.data,List attribute label counts
+feature_flags.yaml,/v1/projects/{projectIdOrName}/feature-flags/labels/lookup,lookupFlagLabels,lookup_flag_labels,post,,feature-flags,feature_flags,labels,lookup,exec,,Look up attribute labels
+feature_flags.yaml,/v1/projects/{projectIdOrName}/feature-flags/connections,getFlagsProjectConnections,get_flags_project_connections,get,,feature-flags,feature_flags,project_connections,list,select,$.data,List flags project connections
+feature_flags.yaml,/v1/projects/{projectIdOrName}/feature-flags/connections,createFlagsProjectConnection,create_flags_project_connection,put,,feature-flags,feature_flags,project_connections,create,insert,,Connect a project to the flags of this project
+feature_flags.yaml,/v1/projects/{projectIdOrName}/feature-flags/connections/{consumerProjectId},deleteFlagsProjectConnection,delete_flags_project_connection,delete,,feature-flags,feature_flags,project_connections,delete,delete,,Disconnect a project from the flags of this project
+integrations.yaml,/v1/integrations/configuration/resolve,resolveConfiguration,resolve_configuration,post,,integrations,integrations,configurations,resolve,exec,,Resolve the installation of an access token
+networking.yaml,/v1/networking/networks/{networkId}/privatelink/endpoints,createPrivateLinkNetworkEndpoint,create_private_link_network_endpoint,post,PrivateLinkNetworkEndpoint,networking,networking,network_privatelink_endpoints,create,insert,,Create a Secure Compute network PrivateLink endpoint
+networking.yaml,/v1/networking/networks/{networkId}/privatelink/endpoints,listPrivateLinkNetworkEndpoints,list_private_link_network_endpoints,get,PrivateLinkNetworkEndpoint,networking,networking,network_privatelink_endpoints,list,select,,List Secure Compute network PrivateLink endpoints
+networking.yaml,/v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId},readPrivateLinkNetworkEndpoint,read_private_link_network_endpoint,get,PrivateLinkNetworkEndpoint,networking,networking,network_privatelink_endpoints,get,select,,Read a Secure Compute network PrivateLink endpoint
+networking.yaml,/v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId},updatePrivateLinkNetworkEndpoint,update_private_link_network_endpoint,patch,PrivateLinkNetworkEndpoint,networking,networking,network_privatelink_endpoints,update,update,,Update a Secure Compute network PrivateLink endpoint
+networking.yaml,/v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId},deletePrivateLinkNetworkEndpoint,delete_private_link_network_endpoint,delete,,networking,networking,network_privatelink_endpoints,delete,delete,,Delete a Secure Compute network PrivateLink endpoint
+observability.yaml,/v1/observability/metrics/schema,listObservabilityMetrics,list_observability_metrics,get,,observability,observability,metrics,list,select,$.metrics,List metrics
+observability.yaml,/v1/observability/metrics,queryObservabilityMetrics,query_observability_metrics,post,,observability,observability,metrics,query,exec,,Query metrics
+observability.yaml,/v1/observability/metrics/attributes,listObservabilityMetricAttributes,list_observability_metric_attributes,get,,observability,observability,metric_attributes,list,select,$.attributes,List custom metric attributes
+observability.yaml,/v1/observability/metrics/metadata,getObservabilityMetricMetadata,get_observability_metric_metadata,get,,observability,observability,metric_metadata,get,select,$.metadata,Get custom metric metadata
+observability.yaml,/v1/observability/metrics/metadata,updateObservabilityMetricMetadata,update_observability_metric_metadata,put,,observability,observability,metric_metadata,replace,replace,,Set custom metric metadata
+observability.yaml,/v1/observability/metrics/metadata,deleteObservabilityMetricMetadata,delete_observability_metric_metadata,delete,,observability,observability,metric_metadata,delete,delete,,Delete custom metric metadata
+organizations.yaml,/v1/organizations,createOrganization,create_organization,post,Organization,organizations,organizations,organizations,create,insert,,Create an Organization
+organizations.yaml,/v1/organizations,listOrganizations,list_organizations,get,,organizations,organizations,organizations,list,select,$.organizations,List Organizations
+organizations.yaml,/v1/organizations/{organizationId},getOrganization,get_organization,get,Organization,organizations,organizations,organizations,get,select,,Get an Organization
+organizations.yaml,/v1/organizations/{organizationId},updateOrganization,update_organization,patch,Organization,organizations,organizations,organizations,update,update,,Update an Organization
+organizations.yaml,/v1/organizations/{organizationId}/teams,listOrganizationTeams,list_organization_teams,get,,organizations,organizations,teams,list,select,$.teams,List Organization Teams
+organizations.yaml,/v1/organizations/{organizationId}/teams,addOrganizationTeam,add_organization_team,post,OrganizationTeam,organizations,organizations,teams,add,insert,,Create or Add Team to Organization
+organizations.yaml,/v1/organizations/{organizationId}/teams/{targetTeamId},removeOrganizationTeam,remove_organization_team,delete,,organizations,organizations,teams,delete,delete,,Delete Team from Organization
+organizations.yaml,/v1/organizations/{organizationId}/teams/{targetTeamId}/dsync,putOrganizationTeamDsync,put_organization_team_dsync,put,,organizations,organizations,teams,update_dsync_mode,exec,,Update Organization Team Directory Sync Mode
+organizations.yaml,/v1/organizations/{organizationId}/dsync/groups,listOrganizationDsyncGroups,list_organization_dsync_groups,get,,organizations,organizations,dsync_groups,list,select,$.groups,List Organization Directory Sync Groups
+organizations.yaml,/v1/organizations/{organizationId}/dsync/groups/{groupId},putOrganizationDsyncGroup,put_organization_dsync_group,put,OrganizationDirectorySyncGroup,organizations,organizations,dsync_groups,replace,replace,,Create or Replace Organization Directory Sync Group Configuration
+organizations.yaml,/v1/organizations/{organizationId}/dsync/groups/{groupId},deleteOrganizationDsyncGroup,delete_organization_dsync_group,delete,,organizations,organizations,dsync_groups,delete,delete,,Delete Organization Directory Sync Group Configuration
+organizations.yaml,/v1/organizations/{organizationId}/dsync/groups/{groupId},getOrganizationDsyncGroup,get_organization_dsync_group,get,OrganizationDirectorySyncGroup,organizations,organizations,dsync_groups,get,select,,Get Organization Directory Sync Group
+perimeters.yaml,/v1/perimeters,createPerimeter,create_perimeter,post,Perimeter,perimeters,perimeters,perimeters,create,insert,,Create a perimeter
+perimeters.yaml,/v1/perimeters,listPerimeters,list_perimeters,get,,perimeters,perimeters,perimeters,list,select,$.perimeters,List perimeters
+perimeters.yaml,/v1/perimeters/{perimeterId}/rollback,rollbackPerimeter,rollback_perimeter,post,Perimeter,perimeters,perimeters,perimeters,rollback,exec,,Roll back a perimeter
+perimeters.yaml,/v1/perimeters/{perimeterId}/rename,renamePerimeter,rename_perimeter,post,Perimeter,perimeters,perimeters,perimeters,change_name,exec,,Rename a perimeter
+perimeters.yaml,/v1/perimeters/{perimeterId},getPerimeter,get_perimeter,get,Perimeter,perimeters,perimeters,perimeters,get,select,,Get a perimeter
+perimeters.yaml,/v1/perimeters/{perimeterId},putPerimeter,put_perimeter,put,Perimeter,perimeters,perimeters,perimeters,replace,replace,,Replace a perimeter
+perimeters.yaml,/v1/perimeters/{perimeterId},deletePerimeter,delete_perimeter,delete,,perimeters,perimeters,perimeters,delete,delete,,Delete a perimeter
+perimeters.yaml,/v1/perimeters/{perimeterId}/versions,listPerimeterVersions,list_perimeter_versions,get,,perimeters,perimeters,versions,list,select,$.versions,List perimeter versions
+perimeters.yaml,/v1/perimeters/{perimeterId}/versions/{number},getPerimeterVersion,get_perimeter_version,get,Perimeter,perimeters,perimeters,versions,get,select,,Get a perimeter version
+projects.yaml,/v1/projects/{idOrName}/daemons,getProjectBoxes,get_project_boxes,get,,daemons,daemons,daemons,list,select,$.daemons,Get project daemons
+projects.yaml,/v1/projects/{idOrName}/daemons/{daemonName}/instances,putProjectDaemonInstances,put_project_daemon_instances,put,,daemons,daemons,daemons,set_instances,exec,,Override a project daemon's instance counts
+projects.yaml,/v1/projects/{idOrName}/daemons/{daemonName}/instances/{instanceId}/restart,restartProjectDaemonInstance,restart_project_daemon_instance,post,,daemons,daemons,daemons,restart_instance,exec,,Force restart a project daemon instance
+projects.yaml,/v1/projects/{idOrName}/avatar,deleteProjectAvatar,delete_project_avatar,delete,,projects,projects,projects,delete_avatar,exec,,Delete a project avatar
+projects.yaml,/v1/projects/{idOrName}/trusted-sources,getProjectTrustedSources,get_project_trusted_sources,get,,projects,projects,trusted_sources,get,select,$.trustedSources,Get Trusted Sources
+projects.yaml,/v1/projects/{idOrName}/trusted-sources,updateProjectTrustedSources,update_project_trusted_sources,patch,,projects,projects,trusted_sources,update,update,,Update Trusted Sources
+rolling_release.yaml,/v2/projects/{idOrName}/rolling-release,getRollingReleaseV2,get_rolling_release_v2,get,,rolling-release,rolling_release,rolling_releases,get_v2,exec,,Get the rolling release for a project
+rolling_release.yaml,/v2/projects/{idOrName}/rolling-release/{releaseId}/stages/{stageIndex}/health-checks,getRollingReleaseHealthChecks,get_rolling_release_health_checks,get,,rolling-release,rolling_release,health_checks,list,select,$.healthChecks,List the health checks of a rolling release stage
+sandboxes.yaml,/v2/sandboxes/drives/{nameOrId},getDrive,get_drive,get,,sandboxes,sandboxes,drives,get,select,$.drive,"Deprecated: Use GET /v1/drives/:nameOrId. Requires the read:drive app scope instead of read:sandbox, and drive:read instead of vercelRun:read. Get a drive"
+sandboxes.yaml,/v2/sandboxes/drives/{nameOrId},deleteDrive,delete_drive,delete,,sandboxes,sandboxes,drives,delete,delete,,"Deprecated: Use DELETE /v1/drives/:nameOrId. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:delete instead of vercelRun:delete. Emits drive-deleted activity events instead of sandbox-drive-deleted. Delete a drive"
+sandboxes.yaml,/v2/sandboxes/drives/{name}/fork,forkDrive,fork_drive,post,,sandboxes,sandboxes,drives,fork,exec,,"Deprecated: Use POST /v1/drives/:name/fork. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:read and drive:create instead of vercelRun:read and vercelRun:create. Emits drive-created activity events instead of sandbox-drive-created. Fork a drive"
+sandboxes.yaml,/v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/stdin,writeSessionCommandStdin,write_session_command_stdin,post,,sandboxes,sandboxes,commands,write_stdin,exec,,Write to command stdin
+security.yaml,/v1/security/firewall/team-config,listTeamFirewallConfigs,list_team_firewall_configs,get,,security,security,team_firewall_config,get,select,,Read Team Firewall Configuration
+security.yaml,/v1/security/firewall/team-config,putTeamFirewallConfig,put_team_firewall_config,put,,security,security,team_firewall_config,replace,replace,,Put Team Firewall Configuration
+security.yaml,/v1/security/firewall/team-config,updateTeamFirewallConfig,update_team_firewall_config,patch,,security,security,team_firewall_config,update,update,,Update Team Firewall Configuration
+security.yaml,/v1/security/firewall/team-config/projects,getTeamFirewallConfigProjects,get_team_firewall_config_projects,get,,security,security,team_firewall_config,list_projects,exec,,Read Project Firewall Configurations for a Team
+security.yaml,/v1/security/firewall/team-config/{configVersion},getTeamFirewallConfig,get_team_firewall_config,get,,security,security,team_firewall_config_versions,get,select,,Read Team Firewall Configuration Version
+security.yaml,/v1/security/firewall/team-config/{configVersion},modifyTeamFirewallConfigDraft,modify_team_firewall_config_draft,patch,,security,security,team_firewall_config_versions,update,update,,Modify Team Firewall Draft Configuration
+security.yaml,/v1/security/firewall/team-config/{configVersion},deleteTeamFirewallConfig,delete_team_firewall_config,delete,,security,security,team_firewall_config_versions,delete,delete,,Delete Team Firewall Configuration Version
+security.yaml,/v1/security/firewall/team-config/{configVersion}/activate,activateTeamFirewallConfig,activate_team_firewall_config,post,,security,security,team_firewall_config_versions,activate,exec,,Activate Team Firewall Configuration
+security.yaml,/v1/security/firewall/events/summary,getSecurityFirewallEventsSummary,get_security_firewall_events_summary,get,,security,security,firewall_events_summary,get,select,,Read Firewall Actions Summary by Project
+security.yaml,/v1/security/page-integrity/config,getPageIntegrityConfig,get_page_integrity_config,get,,security,security,page_integrity_config,get,select,,Read Page Integrity Config
+security.yaml,/v1/security/page-integrity/config,putPageIntegrityConfig,put_page_integrity_config,put,,security,security,page_integrity_config,replace,replace,,Update Page Integrity Config
+security.yaml,/v1/security/page-integrity/config/script-src-preview,getPageIntegrityScriptSrcPreview,get_page_integrity_script_src_preview,get,,security,security,page_integrity_config,preview_csp,exec,,Preview Page Integrity Enforced CSP
+security.yaml,/v1/security/page-integrity/inventory/clear,clearPageIntegrityInventory,clear_page_integrity_inventory,post,,security,security,page_integrity_items,clear,exec,,Clear Page Integrity Inventory
+security.yaml,/v1/security/page-integrity/inventory,deletePageIntegrityResource,delete_page_integrity_resource,delete,,security,security,page_integrity_items,delete,delete,,Delete Page Integrity Resource
+security.yaml,/v1/security/page-integrity/resources,listPageIntegrityItems,list_page_integrity_items,get,,security,security,page_integrity_items,list,select,,List Page Integrity Inventory Items
+security.yaml,/v1/security/page-integrity/resources/connect-src/pattern-suggestions,listSuggestedConnectSrcPatterns,list_suggested_connect_src_patterns,get,,security,security,page_integrity_connect_src_suggestions,list,select,$.suggestions,List Suggested Connect-Src Patterns
+security.yaml,/v1/security/page-integrity/resources/script-src/pattern-suggestions,listSuggestedScriptApprovalPatterns,list_suggested_script_approval_patterns,get,,security,security,page_integrity_script_src_suggestions,list,select,$.suggestions,List Suggested Script Approval Patterns
+security.yaml,/v1/security/page-integrity/resources/approve,approvePageIntegrityItem,approve_page_integrity_item,post,,security,security,page_integrity_items,approve,exec,,Approve Page Integrity Inventory Item
+security.yaml,/v1/security/page-integrity/resources/reject,rejectPageIntegrityItem,reject_page_integrity_item,post,,security,security,page_integrity_items,reject,exec,,Reject Page Integrity Inventory Item
+security.yaml,/v1/security/page-integrity/resources/approve/batch,batchApprovePageIntegrityItems,batch_approve_page_integrity_items,post,,security,security,page_integrity_items,batch_approve,exec,,Batch Approve Page Integrity Inventory Items
+security.yaml,/v1/security/page-integrity/resources/reject/batch,batchRejectPageIntegrityItems,batch_reject_page_integrity_items,post,,security,security,page_integrity_items,batch_reject,exec,,Batch Reject Page Integrity Inventory Items
+security.yaml,/v1/security/page-integrity/resources/delete/batch,batchDeletePageIntegrityItems,batch_delete_page_integrity_items,post,,security,security,page_integrity_items,batch_delete,exec,,Batch Delete Page Integrity Inventory Items

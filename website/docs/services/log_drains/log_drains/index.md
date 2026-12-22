@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the log_drains resource in the vercel log_drains service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -158,22 +158,22 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
-    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td><a href="#parameter-include_secrets"><code>include_secrets</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Retrieves a Configurable Log Drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated team can be accessed.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-project_id_or_name"><code>project_id_or_name</code></a>, <a href="#parameter-include_metadata"><code>include_metadata</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-project_id_or_name"><code>project_id_or_name</code></a>, <a href="#parameter-include_secrets"><code>include_secrets</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Retrieves a list of all the Log Drains owned by the account. This endpoint must be called with an account AccessToken (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated account can be accessed.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-delivery_format"><code>delivery_format</code></a>, <a href="#parameter-url"><code>url</code></a>, <a href="#parameter-sources"><code>sources</code></a></td>
-    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)</td>
+    <td><a href="#parameter-include_secrets"><code>include_secrets</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -203,10 +203,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
-<tr id="parameter-include_metadata">
-    <td><CopyableCode code="include_metadata" /></td>
+<tr id="parameter-include_secrets">
+    <td><CopyableCode code="include_secrets" /></td>
     <td><code>boolean</code></td>
-    <td> (wire: includeMetadata)</td>
+    <td>Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. (wire: includeSecrets)</td>
 </tr>
 <tr id="parameter-project_id">
     <td><CopyableCode code="project_id" /></td>
@@ -255,6 +255,7 @@ integration_website,
 projects_metadata
 FROM vercel.log_drains.log_drains
 WHERE id = '{{ id }}' -- required
+AND include_secrets = '{{ include_secrets }}'
 AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
@@ -276,7 +277,7 @@ projects_metadata
 FROM vercel.log_drains.log_drains
 WHERE project_id = '{{ project_id }}'
 AND project_id_or_name = '{{ project_id_or_name }}'
-AND include_metadata = '{{ include_metadata }}'
+AND include_secrets = '{{ include_secrets }}'
 AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
@@ -296,7 +297,7 @@ AND slug = '{{ slug }}'
 >
 <TabItem value="create">
 
-Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
 
 ```sql
 INSERT INTO vercel.log_drains.log_drains (
@@ -309,6 +310,7 @@ environments,
 secret,
 sampling_rate,
 name,
+include_secrets,
 team_id,
 slug
 )
@@ -322,6 +324,7 @@ SELECT
 '{{ secret }}',
 {{ sampling_rate }},
 '{{ name }}',
+'{{ include_secrets }}',
 '{{ team_id }}',
 '{{ slug }}'
 ;
@@ -366,6 +369,10 @@ SELECT
       value: "{{ name }}"
       description: |
         The custom name of this log drain.
+    - name: include_secrets
+      value: {{ include_secrets }}
+      description: Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+      description: Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
     - name: team_id
       value: "{{ team_id }}"
       description: The Team identifier to perform the request on behalf of.

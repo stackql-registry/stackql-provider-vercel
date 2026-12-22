@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the env_vars resource in the vercel projects service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -153,7 +153,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="visibility" /></td>
     <td><code>string</code></td>
-    <td>User-facing config/secret model. When set, authoritative for new code paths when the env-var-config-secret-ui flag is enabled. Legacy rows omit this field; legacy rows omit it and callers fall back to existing `type` behavior. (config, secret)</td>
+    <td>User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. (config, secret)</td>
 </tr>
 </tbody>
 </table>
@@ -232,19 +232,9 @@ The list of environment variables for the given project
     <td> (wire: gitBranch)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="internal_content_hint" /></td>
-    <td><code>object</code></td>
-    <td>Similar to `contentHints`, but should not be exposed to the user. (wire: internalContentHint)</td>
-</tr>
-<tr>
     <td><CopyableCode code="key" /></td>
     <td><code>string</code></td>
     <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="legacy_value" /></td>
-    <td><code>string</code></td>
-    <td>Legacy now-encryption ciphertext, present after migration swaps value/vsmValue (wire: legacyValue)</td>
 </tr>
 <tr>
     <td><CopyableCode code="security_issues" /></td>
@@ -284,7 +274,7 @@ The list of environment variables for the given project
 <tr>
     <td><CopyableCode code="visibility" /></td>
     <td><code>string</code></td>
-    <td>User-facing config/secret model. When set, authoritative for new code paths when the env-var-config-secret-ui flag is enabled. Legacy rows omit this field; legacy rows omit it and callers fall back to existing `type` behavior. (config, secret)</td>
+    <td>User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior. (config, secret)</td>
 </tr>
 </tbody>
 </table>
@@ -387,7 +377,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-decrypt">
     <td><CopyableCode code="decrypt" /></td>
     <td><code>string</code></td>
-    <td>If true, the environment variable value will be decrypted</td>
+    <td>Deprecated. Use `GET /v1/projects/&#123;idOrName&#125;/env/&#123;id&#125;` to read the decrypted value of one `encrypted` variable. API v9 and later ignore `decrypt`: values of `encrypted` variables stay encrypted, and the `decrypted` field is `false`.</td>
 </tr>
 <tr id="parameter-git_branch">
     <td><CopyableCode code="git_branch" /></td>
@@ -479,9 +469,7 @@ created_by,
 custom_environment_ids,
 decrypted,
 git_branch,
-internal_content_hint,
 key,
-legacy_value,
 security_issues,
 system,
 target,

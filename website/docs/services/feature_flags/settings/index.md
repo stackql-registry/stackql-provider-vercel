@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the settings resource in the vercel feature_flags service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -210,7 +210,6 @@ Update feature flag settings for a project.
 ```sql
 UPDATE vercel.feature_flags.settings
 SET 
-enabled = {{ enabled }},
 entities = '{{ entities }}',
 environments = '{{ environments }}'
 WHERE 

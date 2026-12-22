@@ -4,7 +4,7 @@ This repository builds and documents the `vercel` provider for StackQL, enabling
 
 ## Design principles
 
-- **Generated from the published OpenAPI document.** Vercel serves one unversioned OpenAPI 3.0.3 document at `https://openapi.vercel.sh/`. Every REST operation in it is exposed (417 operations at the pinned snapshot; the four `HEAD` operations are outside the generator's verb set). Vercel has no GraphQL API.
+- **Generated from the published OpenAPI document.** Vercel serves one unversioned OpenAPI 3.0.3 document at `https://openapi.vercel.sh/`. Every REST operation in it is exposed (551 operations at the pinned snapshot; the four `HEAD` operations are outside the generator's verb set). Vercel has no GraphQL API.
 - **Fixed server, bearer auth.** The base URL is the literal `https://api.vercel.com`; authentication is a bearer token read from `VERCEL_API_TOKEN`, the same variable the Vercel Terraform provider reads.
 - **Team scope is explicit.** Vercel scopes almost every operation by a `teamId` query parameter, supplied as `WHERE team_id = '...'`. StackQL resolves environment variables for server URL variables only (`x-stackQL-envVar`), not query parameters, so `team_id` is always written in SQL; `VERCEL_TEAM_ID` is the convention for scripts and tests (see [NOTES.md](NOTES.md)).
 - **snake_case surface.** Columns, `WHERE` and `INSERT` keys and `EXEC` variables are snake_case over the camelCase wire (`snake_case_aliases: true` on the provider config plus `request.nativeCasing: camel` on every method); path parameters are physically snake_case (`id_or_name`, `project_id`). Nested JSON columns keep their wire casing inside the value.
@@ -80,7 +80,7 @@ make validate-mappings   # fails until every operation is mapped or skipped and 
 
 `generate-mappings` (provider-utils `analyze`) writes a fresh skeleton to a temp dir; `provider-dev/scripts/merge_mappings.mjs` folds it into the checked-in manifest, preserving every existing `stackql_resource_name` / `stackql_method_name` / `stackql_verb` / `stackql_object_key` and appending new operations unmapped. `validate_mappings.mjs` checks completeness, staleness, snake_case names, valid verbs and unique method names per resource.
 
-Mapping results at the pinned snapshot: 413 rows, 400 mapped (156 `SELECT`, 53 `INSERT`, 41 `UPDATE`, 6 `REPLACE`, 56 `DELETE`, 88 `EXEC`), 13 skipped (the nine OCI distribution operations the spec places on `api.vercel.com` where they are not served, the 302-only file download, and the operations with no 2xx response - see [NOTES.md](NOTES.md)), 134 resources across 38 services, 18 of them without a select method (write-only or action-only surfaces such as `edge_cache.cache` and `kms.signing_keys`).
+Mapping results at the pinned snapshot: 547 rows, 534 mapped (215 `SELECT`, 64 `INSERT`, 49 `UPDATE`, 11 `REPLACE`, 70 `DELETE`, 125 `EXEC`), 13 skipped (the nine OCI distribution operations the spec places on `api.vercel.com` where they are not served, the 302-only file download, and the operations with no 2xx response - see [NOTES.md](NOTES.md)), 181 resources across 42 services, 24 of them without a select method (write-only or action-only surfaces such as `edge_cache.cache` and `kms.signing_keys`).
 
 ## 3. Normalize
 

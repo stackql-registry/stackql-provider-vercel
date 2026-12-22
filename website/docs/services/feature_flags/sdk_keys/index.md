@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the sdk_keys resource in the vercel feature_flags service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -270,7 +270,7 @@ updated_at
       description: Required parameter for the sdk_keys resource.
     - name: sdk_key_type
       value: "{{ sdk_key_type }}"
-      valid_values: ['server', 'mobile', 'client']
+      valid_values: ['server']
     - name: environment
       value: "{{ environment }}"
     - name: label

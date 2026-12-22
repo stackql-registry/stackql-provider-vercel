@@ -36,6 +36,14 @@ if (!freshPath || !fs.existsSync(freshPath)) {
 }
 
 const fresh = parseCsv(fs.readFileSync(freshPath, 'utf8'));
+// Upstream descriptions can span lines ("Deprecated: \n. Creates a new Check");
+// fold them to one line so every manifest row stays on one line and diffs stay
+// readable.
+for (const r of fresh.rows) {
+  for (const c of fresh.header) {
+    if (typeof r[c] === 'string' && /[\r\n]/.test(r[c])) r[c] = r[c].replace(/\s*[\r\n]+\s*/g, ' ').trim();
+  }
+}
 const existing = fs.existsSync(manifestPath) ? parseCsv(fs.readFileSync(manifestPath, 'utf8')) : { header: fresh.header, rows: [] };
 
 if (fresh.header.join(',') !== existing.header.join(',')) {

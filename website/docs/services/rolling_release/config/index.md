@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the config resource in the vercel rolling_release service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -55,11 +55,6 @@ Project-level rolling release configuration that defines how deployments should 
     <td><CopyableCode code="canary_response_header" /></td>
     <td><code>boolean</code></td>
     <td>Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted. (false, true) (wire: canaryResponseHeader)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="gate" /></td>
-    <td><code>object</code></td>
-    <td>Automated gating configuration. Omitted (the default) means no gating is configured, which is equivalent to `enabled: false`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="stages" /></td>
@@ -161,7 +156,6 @@ Get the Rolling Releases configuration for a project. The project-level config i
 ```sql
 SELECT
 canary_response_header,
-gate,
 stages,
 target
 FROM vercel.rolling_release.config

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the deployments resource in the vercel deployments service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -41,7 +41,7 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="get">
 
-Returns a reduced view of the deployment with public information only. Private fields are omitted when the requester is not the deployment owner.&lt;br /&gt;Returns the deployment object for the authenticated owner, including private fields such as environment variables, build log URLs, and internal metadata.&lt;br /&gt;Returns the reduced deployment view for anonymous (`vcn_`) callers. Pool-team details are withheld.
+Returns a reduced view of the deployment with public information only. Private fields are omitted when the requester is not the deployment owner.&lt;br /&gt;Returns the reduced deployment view for anonymous (`vcn_`) callers. Pool-team details are withheld.
 
 <table>
 <thead>
@@ -248,6 +248,11 @@ Returns a reduced view of the deployment with public information only. Private f
     <td>A number containing the date when the deployment was deleted at milliseconds (wire: deletedAt)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="duration" /></td>
+    <td><code>object</code></td>
+    <td></td>
+</tr>
+<tr>
     <td><CopyableCode code="env" /></td>
     <td><code>array</code></td>
     <td></td>
@@ -360,7 +365,7 @@ Returns a reduced view of the deployment with public information only. Private f
 <tr>
     <td><CopyableCode code="node_version" /></td>
     <td><code>string</code></td>
-    <td>If set it overrides the `projectSettings.nodeVersion` for this deployment. (10.x, 12.x, 14.x, 16.x, 18.x, 20.x, 22.x, 24.x, 8.10.x) (wire: nodeVersion)</td>
+    <td>If set it overrides the `projectSettings.nodeVersion` for this deployment. (10.x, 12.x, 14.x, 16.x, 18.x, 20.x, 22.x, 24.x, 26.x, 8.10.x) (wire: nodeVersion)</td>
 </tr>
 <tr>
     <td><CopyableCode code="oidc_token_claims" /></td>
@@ -425,7 +430,7 @@ Returns a reduced view of the deployment with public information only. Private f
 <tr>
     <td><CopyableCode code="ready_state" /></td>
     <td><code>string</code></td>
-    <td>The state of the deployment depending on the process of deploying, or if it is ready or in an error state (BLOCKED, BUILDING, CANCELED, ERROR, INITIALIZING, QUEUED, READY) (example: READY) (wire: readyState)</td>
+    <td>The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. (BLOCKED, BUILDING, CANCELED, ERROR, INITIALIZING, QUEUED, READY) (example: READY) (wire: readyState)</td>
 </tr>
 <tr>
     <td><CopyableCode code="ready_state_reason" /></td>
@@ -435,7 +440,7 @@ Returns a reduced view of the deployment with public information only. Private f
 <tr>
     <td><CopyableCode code="ready_substate" /></td>
     <td><code>string</code></td>
-    <td>Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic (PROMOTED, ROLLING, STAGED) (wire: readySubstate)</td>
+    <td>The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. (PROMOTED, ROLLING, STAGED) (wire: readySubstate)</td>
 </tr>
 <tr>
     <td><CopyableCode code="regions" /></td>
@@ -488,11 +493,6 @@ Returns a reduced view of the deployment with public information only. Private f
     <td>The team that owns the deployment if any</td>
 </tr>
 <tr>
-    <td><CopyableCode code="tty_build_logs" /></td>
-    <td><code>boolean</code></td>
-    <td> (false, true) (wire: ttyBuildLogs)</td>
-</tr>
-<tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
     <td> (LAMBDAS)</td>
@@ -532,6 +532,11 @@ Returns a reduced view of the deployment with public information only. Private f
 </thead>
 <tbody>
 <tr>
+    <td><CopyableCode code="id" /></td>
+    <td><code>string</code></td>
+    <td>The unique identifier of the deployment. Same value as `uid`. (example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa)</td>
+</tr>
+<tr>
     <td><CopyableCode code="name" /></td>
     <td><code>string</code></td>
     <td>The name of the deployment. (example: docs)</td>
@@ -540,6 +545,11 @@ Returns a reduced view of the deployment with public information only. Private f
     <td><CopyableCode code="connect_configuration_id" /></td>
     <td><code>string</code></td>
     <td>The ID of Secure Compute network used for this deployment (wire: connectConfigurationId)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="owner_id" /></td>
+    <td><code>string</code></td>
+    <td>The unique ID of the user or team the deployment belongs to. (example: team_LLHUOMOoDlqOp8wPE4kFo9pE) (wire: ownerId)</td>
 </tr>
 <tr>
     <td><CopyableCode code="passive_connect_configuration_id" /></td>
@@ -637,6 +647,11 @@ Returns a reduced view of the deployment with public information only. Private f
     <td>The expiration configured by the project retention policy</td>
 </tr>
 <tr>
+    <td><CopyableCode code="git_source" /></td>
+    <td><code></code></td>
+    <td> (wire: gitSource)</td>
+</tr>
+<tr>
     <td><CopyableCode code="inspector_url" /></td>
     <td><code>string</code></td>
     <td>Vercel URL to inspect the deployment. (example: https:​//vercel.com/acme/nextjs/J1hXN00qjUeoYfpEEf7dnDtpSiVq) (wire: inspectorUrl)</td>
@@ -689,12 +704,12 @@ Returns a reduced view of the deployment with public information only. Private f
 <tr>
     <td><CopyableCode code="ready_state" /></td>
     <td><code>string</code></td>
-    <td> (BLOCKED, BUILDING, CANCELED, DELETED, ERROR, INITIALIZING, QUEUED, READY) (wire: readyState)</td>
+    <td>The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. (BLOCKED, BUILDING, CANCELED, DELETED, ERROR, INITIALIZING, QUEUED, READY) (example: READY) (wire: readyState)</td>
 </tr>
 <tr>
     <td><CopyableCode code="ready_substate" /></td>
     <td><code>string</code></td>
-    <td>Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic (PROMOTED, ROLLING, STAGED) (wire: readySubstate)</td>
+    <td>The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. (PROMOTED, ROLLING, STAGED) (wire: readySubstate)</td>
 </tr>
 <tr>
     <td><CopyableCode code="seat_block" /></td>
@@ -722,6 +737,11 @@ Returns a reduced view of the deployment with public information only. Private f
     <td>On which environment has the deployment been deployed to. (production, staging, ) (example: production)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="team" /></td>
+    <td><code>object</code></td>
+    <td>The team the deployment belongs to.</td>
+</tr>
+<tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
     <td>The type of the deployment. (LAMBDAS) (example: LAMBDAS)</td>
@@ -729,7 +749,7 @@ Returns a reduced view of the deployment with public information only. Private f
 <tr>
     <td><CopyableCode code="uid" /></td>
     <td><code>string</code></td>
-    <td>The unique identifier of the deployment. (example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa)</td>
+    <td>The deployment ID. `GET /v13/deployments/&#123;idOrUrl&#125;` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID. (example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa)</td>
 </tr>
 <tr>
     <td><CopyableCode code="undeleted" /></td>
@@ -772,8 +792,8 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-app"><code>app</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-project_ids"><code>project_ids</code></a>, <a href="#parameter-target"><code>target</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-users"><code>users</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a>, <a href="#parameter-state"><code>state</code></a>, <a href="#parameter-rollback_candidate"><code>rollback_candidate</code></a>, <a href="#parameter-branch"><code>branch</code></a>, <a href="#parameter-sha"><code>sha</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`.</td>
+    <td><a href="#parameter-app"><code>app</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-project_ids"><code>project_ids</code></a>, <a href="#parameter-ids"><code>ids</code></a>, <a href="#parameter-target"><code>target</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-users"><code>users</code></a>, <a href="#parameter-creators"><code>creators</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a>, <a href="#parameter-state"><code>state</code></a>, <a href="#parameter-rollback_candidate"><code>rollback_candidate</code></a>, <a href="#parameter-branch"><code>branch</code></a>, <a href="#parameter-sha"><code>sha</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-&lt;key&gt;=&lt;value&gt;` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -857,7 +877,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-branch">
     <td><CopyableCode code="branch" /></td>
     <td><code>string</code></td>
-    <td>Filter deployments based on the branch name</td>
+    <td>Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.</td>
+</tr>
+<tr id="parameter-creators">
+    <td><CopyableCode code="creators" /></td>
+    <td><code>string</code></td>
+    <td>Filter out deployments based on their creators.</td>
 </tr>
 <tr id="parameter-force_new">
     <td><CopyableCode code="force_new" /></td>
@@ -868,6 +893,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="from" /></td>
     <td><code>number</code></td>
     <td>Gets the deployment created after this Date timestamp. (default: current time)</td>
+</tr>
+<tr id="parameter-ids">
+    <td><CopyableCode code="ids" /></td>
+    <td><code>array</code></td>
+    <td>Filter deployments by ID. Repeat the parameter for multiple IDs. The response contains only deployments that the token can list. Set `limit` to the number of IDs to get all of them in one page.</td>
 </tr>
 <tr id="parameter-limit">
     <td><CopyableCode code="limit" /></td>
@@ -892,7 +922,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-sha">
     <td><CopyableCode code="sha" /></td>
     <td><code>string</code></td>
-    <td>Filter deployments based on the SHA</td>
+    <td>Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.</td>
 </tr>
 <tr id="parameter-since">
     <td><CopyableCode code="since" /></td>
@@ -1011,6 +1041,7 @@ crons,
 custom_environment,
 default_route,
 deleted_at,
+duration,
 env,
 error_code,
 error_link,
@@ -1059,7 +1090,6 @@ source,
 status,
 target,
 team,
-tty_build_logs,
 type,
 undeleted_at,
 url,
@@ -1075,12 +1105,14 @@ AND slug = '{{ slug }}'
 </TabItem>
 <TabItem value="list">
 
-List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`.
+List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-&lt;key&gt;=&lt;value&gt;` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`.
 
 ```sql
 SELECT
+id,
 name,
 connect_configuration_id,
+owner_id,
 passive_connect_configuration_id,
 project_id,
 alias_assigned,
@@ -1100,6 +1132,7 @@ deleted,
 error_code,
 error_message,
 expiration,
+git_source,
 inspector_url,
 is_rollback_candidate,
 manual_provisioning,
@@ -1117,6 +1150,7 @@ soft_deleted_by_retention,
 source,
 state,
 target,
+team,
 type,
 uid,
 undeleted,
@@ -1127,9 +1161,11 @@ AND from = '{{ from }}'
 AND limit = '{{ limit }}'
 AND project_id = '{{ project_id }}'
 AND project_ids = '{{ project_ids }}'
+AND ids = '{{ ids }}'
 AND target = '{{ target }}'
 AND to = '{{ to }}'
 AND users = '{{ users }}'
+AND creators = '{{ creators }}'
 AND since = '{{ since }}'
 AND until = '{{ until }}'
 AND state = '{{ state }}'
@@ -1159,6 +1195,7 @@ Creates a new deployment for the authenticated team or user. For non-git deploym
 
 ```sql
 INSERT INTO vercel.deployments.deployments (
+build_machine,
 custom_environment_slug_or_id,
 deployment_id,
 files,
@@ -1178,6 +1215,7 @@ team_id,
 slug
 )
 SELECT 
+'{{ build_machine }}',
 '{{ custom_environment_slug_or_id }}',
 '{{ deployment_id }}',
 '{{ files }}',
@@ -1235,6 +1273,7 @@ crons,
 custom_environment,
 default_route,
 deleted_at,
+duration,
 env,
 error_code,
 error_link,
@@ -1283,7 +1322,6 @@ source,
 status,
 target,
 team,
-tty_build_logs,
 type,
 undeleted_at,
 url,
@@ -1297,6 +1335,11 @@ version
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: deployments
   props:
+    - name: build_machine
+      value: "{{ build_machine }}"
+      description: |
+        Selects a custom build machine for this deployment without changing project settings.
+      valid_values: ['turbo']
     - name: custom_environment_slug_or_id
       value: "{{ custom_environment_slug_or_id }}"
       description: |
@@ -1334,9 +1377,9 @@ version
         Defines the Git Repository source to be deployed. This property can not be used in combination with \`files\`.
       value:
         type: "{{ type }}"
+        repoId: "{{ repoId }}"
         sha: "{{ sha }}"
         ref: "{{ ref }}"
-        repoId: "{{ repoId }}"
         org: "{{ org }}"
         repo: "{{ repo }}"
         projectId: "{{ projectId }}"

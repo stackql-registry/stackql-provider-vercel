@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the privatelink_endpoints resource in the vercel networking service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -237,21 +237,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-vercel_region"><code>vercel_region</code></a>, <a href="#parameter-aws_service_name"><code>aws_service_name</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Creates a PrivateLink endpoint for a project.</td>
+    <td>Creates a PrivateLink endpoint for a project. Changes to endpoints of the same project are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-endpoint_id"><code>endpoint_id</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Updates a PrivateLink endpoint (name, privateDns).</td>
+    <td>Updates a PrivateLink endpoint (name, privateDns). Changes to endpoints of the same project are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-endpoint_id"><code>endpoint_id</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Deletes a PrivateLink endpoint.</td>
+    <td>Deletes a PrivateLink endpoint. The endpoint is removed asynchronously. Repeating the request for an endpoint that is already being deleted retries its cleanup and also returns `204`. Changes to endpoints of the same project are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.</td>
 </tr>
 </tbody>
 </table>
@@ -368,7 +368,7 @@ AND slug = '{{ slug }}'
 >
 <TabItem value="create">
 
-Creates a PrivateLink endpoint for a project.
+Creates a PrivateLink endpoint for a project. Changes to endpoints of the same project are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
 
 ```sql
 INSERT INTO vercel.networking.privatelink_endpoints (
@@ -454,7 +454,7 @@ vercel_region
 >
 <TabItem value="update">
 
-Updates a PrivateLink endpoint (name, privateDns).
+Updates a PrivateLink endpoint (name, privateDns). Changes to endpoints of the same project are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
 
 ```sql
 UPDATE vercel.networking.privatelink_endpoints
@@ -495,7 +495,7 @@ vercel_region;
 >
 <TabItem value="delete">
 
-Deletes a PrivateLink endpoint.
+Deletes a PrivateLink endpoint. The endpoint is removed asynchronously. Repeating the request for an endpoint that is already being deleted retries its cleanup and also returns `204`. Changes to endpoints of the same project are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
 
 ```sql
 DELETE FROM vercel.networking.privatelink_endpoints

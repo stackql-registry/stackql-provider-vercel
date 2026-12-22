@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the rolling_releases resource in the vercel rolling_release service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -139,6 +139,13 @@ The following methods are available for this resource:
     <td>Return the Rolling Release for a project, regardless of whether the rollout is active, aborted, or completed. If the feature is enabled but no deployment has occurred yet, null will be returned.</td>
 </tr>
 <tr>
+    <td><a href="#get_v2"><CopyableCode code="get_v2" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-id_or_name"><code>id_or_name</code></a></td>
+    <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Return the project's most recent rolling release, from whichever rolling releases version owns the project.</td>
+</tr>
+<tr>
     <td><a href="#approve_stage"><CopyableCode code="approve_stage" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id_or_name"><code>id_or_name</code></a>, <a href="#parameter-nextStageIndex"><code>nextStageIndex</code></a>, <a href="#parameter-canaryDeploymentId"><code>canaryDeploymentId</code></a></td>
@@ -245,13 +252,26 @@ AND slug = '{{ slug }}'
 EXEC variables use wire (API) names.
 
 <Tabs
-    defaultValue="approve_stage"
+    defaultValue="get_v2"
     values={[
+        { label: 'get_v2', value: 'get_v2' },
         { label: 'approve_stage', value: 'approve_stage' },
         { label: 'start', value: 'start' },
         { label: 'complete', value: 'complete' }
     ]}
 >
+<TabItem value="get_v2">
+
+Return the project's most recent rolling release, from whichever rolling releases version owns the project.
+
+```sql
+EXEC vercel.rolling_release.rolling_releases.get_v2 
+@id_or_name='{{ id_or_name }}' --required, 
+@teamId='{{ teamId }}', 
+@slug='{{ slug }}'
+;
+```
+</TabItem>
 <TabItem value="approve_stage">
 
 Advance a rollout to the next stage. This is only needed when rolling releases is configured to require manual approval.

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the account_info resource in the vercel marketplace service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -58,6 +58,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="contact" /></td>
     <td><code>object</code></td>
     <td>The best contact for the integration, which can change as team members and their roles change.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="contacts" /></td>
+    <td><code>array</code></td>
+    <td>Up to 3 contacts for the integration. `contact` comes first, followed by the confirmed owners of the team, longest-standing first. For a personal account, the account owner.</td>
 </tr>
 <tr>
     <td><CopyableCode code="url" /></td>
@@ -131,6 +136,7 @@ Fetches the best account or user’s contact info
 SELECT
 name,
 contact,
+contacts,
 url
 FROM vercel.marketplace.account_info
 WHERE integration_configuration_id = '{{ integration_configuration_id }}' -- required

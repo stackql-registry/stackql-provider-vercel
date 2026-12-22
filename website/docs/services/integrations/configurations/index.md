@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the configurations resource in the vercel integrations service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -160,17 +160,12 @@ The configuration with the provided id
 <tr>
     <td><CopyableCode code="source" /></td>
     <td><code>string</code></td>
-    <td>Source defines where the configuration was installed from. It is used to analyze user engagement for integration installations in product metrics. (backoffice, cli, deploy-button, external, import-recommended-integrations, marketplace, oauth, organization, resource-claims, v0) (example: marketplace)</td>
+    <td>Source defines where the configuration was installed from. It is used to analyze user engagement for integration installations in product metrics. (backoffice, cli, deploy-button, external, import-recommended-integrations, marketplace, oauth, organization, project-overview-recommended-integrations, resource-claims, v0) (example: marketplace)</td>
 </tr>
 <tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
     <td>The configuration status. Optional. If not defined, assume 'ready'. (error, onboarding, pending, ready, resumed, suspended, uninstalled)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="transfer_request" /></td>
-    <td><code></code></td>
-    <td> (wire: transferRequest)</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -291,7 +286,7 @@ The list of configurations for the authenticated user
 <tr>
     <td><CopyableCode code="source" /></td>
     <td><code>string</code></td>
-    <td>Source defines where the configuration was installed from. It is used to analyze user engagement for integration installations in product metrics. (backoffice, cli, deploy-button, external, import-recommended-integrations, marketplace, oauth, organization, resource-claims, v0) (example: marketplace)</td>
+    <td>Source defines where the configuration was installed from. It is used to analyze user engagement for integration installations in product metrics. (backoffice, cli, deploy-button, external, import-recommended-integrations, marketplace, oauth, organization, project-overview-recommended-integrations, resource-claims, v0) (example: marketplace)</td>
 </tr>
 <tr>
     <td><CopyableCode code="status" /></td>
@@ -355,6 +350,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-integration_configuration_id"><code>integration_configuration_id</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-projectId"><code>projectId</code></a></td>
     <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Connects an integration resource to a Vercel project. This endpoint establishes a connection between a provisioned integration resource (from storage APIs like `POST /v1/storage/stores/integration/direct`) and a specific Vercel project.</td>
+</tr>
+<tr>
+    <td><a href="#resolve"><CopyableCode code="resolve" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-client_id"><code>client_id</code></a>, <a href="#parameter-client_secret"><code>client_secret</code></a></td>
+    <td></td>
+    <td>Returns the ID of the installation that the authenticating access token belongs to, for an integration that stored a token without its installation ID. Renewing short-lived access tokens requires that ID. Authenticated by the access token plus the integration's client ID and secret, so a leaked access token on its own cannot be mapped to its installation. The installation is read from the token, never from the request.</td>
 </tr>
 </tbody>
 </table>
@@ -458,7 +460,6 @@ scopes,
 slug,
 source,
 status,
-transfer_request,
 type,
 updated_at
 FROM vercel.integrations.configurations
@@ -538,7 +539,8 @@ EXEC variables use wire (API) names.
 <Tabs
     defaultValue="connect_resource_to_project"
     values={[
-        { label: 'connect_resource_to_project', value: 'connect_resource_to_project' }
+        { label: 'connect_resource_to_project', value: 'connect_resource_to_project' },
+        { label: 'resolve', value: 'resolve' }
     ]}
 >
 <TabItem value="connect_resource_to_project">
@@ -554,8 +556,23 @@ EXEC vercel.integrations.configurations.connect_resource_to_project
 @@json=
 '{
 "projectId": "{{ projectId }}", 
+"envVarPrefix": "{{ envVarPrefix }}", 
 "envVarEnvironments": "{{ envVarEnvironments }}", 
 "makeEnvVarsSensitive": {{ makeEnvVarsSensitive }}
+}'
+;
+```
+</TabItem>
+<TabItem value="resolve">
+
+Returns the ID of the installation that the authenticating access token belongs to, for an integration that stored a token without its installation ID. Renewing short-lived access tokens requires that ID. Authenticated by the access token plus the integration's client ID and secret, so a leaked access token on its own cannot be mapped to its installation. The installation is read from the token, never from the request.
+
+```sql
+EXEC vercel.integrations.configurations.resolve 
+@@json=
+'{
+"client_id": "{{ client_id }}", 
+"client_secret": "{{ client_secret }}"
 }'
 ;
 ```

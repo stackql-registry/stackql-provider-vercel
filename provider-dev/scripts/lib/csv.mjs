@@ -6,37 +6,45 @@ export function rowKey(row) {
   return `${row.filename}::${row.path}::${row.verb}`;
 }
 
-function parseLine(line) {
-  const out = [];
+// Records may span lines: a quoted field can hold a newline (provider-utils
+// `analyze` quotes multi-line operation descriptions), so parse the whole
+// text character by character instead of splitting on newlines first.
+function parseRecords(text) {
+  const records = [];
+  let row = [];
   let cur = '';
   let quoted = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
     if (quoted) {
       if (ch === '"') {
-        if (line[i + 1] === '"') { cur += '"'; i++; } else { quoted = false; }
+        if (text[i + 1] === '"') { cur += '"'; i++; } else { quoted = false; }
       } else {
         cur += ch;
       }
     } else if (ch === '"') {
       quoted = true;
     } else if (ch === ',') {
-      out.push(cur);
+      row.push(cur);
+      cur = '';
+    } else if (ch === '\n') {
+      row.push(cur);
+      records.push(row);
+      row = [];
       cur = '';
     } else {
       cur += ch;
     }
   }
-  out.push(cur);
-  return out;
+  if (cur.length > 0 || row.length > 0) { row.push(cur); records.push(row); }
+  return records.filter((r) => !(r.length === 1 && r[0] === ''));
 }
 
 export function parseCsv(text) {
-  const lines = text.replace(/\r\n/g, '\n').split('\n').filter((l) => l.length > 0);
-  if (lines.length === 0) return { header: [], rows: [] };
-  const header = parseLine(lines[0]);
-  const rows = lines.slice(1).map((l) => {
-    const cells = parseLine(l);
+  const records = parseRecords(text.replace(/\r\n/g, '\n'));
+  if (records.length === 0) return { header: [], rows: [] };
+  const header = records[0];
+  const rows = records.slice(1).map((cells) => {
     const row = {};
     header.forEach((h, i) => { row[h] = cells[i] ?? ''; });
     return row;

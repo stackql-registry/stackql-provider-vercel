@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the billing_plans resource in the vercel integrations service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -78,6 +78,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="disabled" /></td>
     <td><code>boolean</code></td>
     <td> (false, true)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="disabled_reason" /></td>
+    <td><code>string</code></td>
+    <td> (wire: disabledReason)</td>
 </tr>
 <tr>
     <td><CopyableCode code="effective_date" /></td>
@@ -235,6 +240,7 @@ cost,
 description,
 details,
 disabled,
+disabled_reason,
 effective_date,
 highlighted_details,
 initial_charge,

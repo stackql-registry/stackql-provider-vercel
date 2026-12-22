@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the connectors resource in the vercel connect service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -133,14 +133,29 @@ The connector.
     <td>Known events this connector subscribes to (e.g. Slack bot events, GitHub webhook events). Names are type-specific and validated by the managed-create flow when forwarded to the third-party service.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="has_mcp_event_deliveries" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether Connect has successfully delivered an MCP event for this connector. (false, true) (wire: hasMcpEventDeliveries)</td>
+</tr>
+<tr>
     <td><CopyableCode code="icon" /></td>
     <td><code>string</code></td>
     <td>Connector branding icon. SHA-1 hash that resolves to the uploaded icon through the Vercel avatar service. Consumers render this with `https:​//vercel.com/api/www/avatar/&#123;icon&#125;`.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="known_stale" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether the connector is known to have been edited since the app package it publishes to the provider was last built, so that package no longer matches it. Absent when it was not computed, or when the connector type publishes no such package. Derived on every read rather than marked at edit time, so reverting an edit clears it. Only reported by connector types that publish a package a user has to re-publish by hand — Microsoft Teams today. (false, true) (wire: knownStale)</td>
+</tr>
+<tr>
     <td><CopyableCode code="managed" /></td>
     <td><code>object</code></td>
     <td>Managed connector metadata exposed without leaking the manager connector or installation identifiers.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="mcp_events_ui_visibility" /></td>
+    <td><code>string</code></td>
+    <td>MCP Events dashboard visibility. Defaults to auto: show after the first successful delivery. (auto, hide, show) (wire: mcpEventsUiVisibility)</td>
 </tr>
 <tr>
     <td><CopyableCode code="redirect_uri" /></td>
@@ -158,6 +173,11 @@ The connector.
     <td>Best-effort identifier of the third-party service this connector represents, independent of `type`. Examples: `'slack'`, `'mcp.linear.app'`, and `'auth.example.com'`. Always present in API responses.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="service_icon" /></td>
+    <td><code>string</code></td>
+    <td>Provider logo from the known-service registry, matched by `service`. Often an SVG data URL. Absent when the service is not in the registry. (wire: serviceIcon)</td>
+</tr>
+<tr>
     <td><CopyableCode code="supported_subject_types" /></td>
     <td><code>array</code></td>
     <td>Token subject types supported by the connector. (wire: supportedSubjectTypes)</td>
@@ -171,6 +191,11 @@ The connector.
     <td><CopyableCode code="supports_installation" /></td>
     <td><code>boolean</code></td>
     <td>Whether the connector supports an installation flow. (false, true) (wire: supportsInstallation)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="supports_managed_ejection" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether this managed connector can disconnect from its manager. (false, true) (wire: supportsManagedEjection)</td>
 </tr>
 <tr>
     <td><CopyableCode code="supports_revocation" /></td>
@@ -190,7 +215,7 @@ The connector.
 <tr>
     <td><CopyableCode code="trigger_destinations" /></td>
     <td><code>array</code></td>
-    <td>Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial destination with `triggerDestination` during creation. Replace the complete set with `PATCH /v1/connect/connectors/&#123;connector&#125;/trigger-destinations`. (wire: triggerDestinations)</td>
+    <td>Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial destination with `triggerDestination` during creation. Replace the complete set with `PATCH /v1/connect/connectors/&#123;connector&#125;/trigger-destinations`. Computed routing environments are stored internally, not returned here. (wire: triggerDestinations)</td>
 </tr>
 <tr>
     <td><CopyableCode code="triggers" /></td>
@@ -200,7 +225,7 @@ The connector.
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>Connector implementation type. (api-key, aws-alpha, custom, discord, github, linear, linq, microsoft-entra, microsoft-teams, oauth, photon, salesforce, sendblue, slack, snowflake, snowflake-wif)</td>
+    <td>Connector implementation type. (api-key, aws-oidc, custom, discord, github, linear, linq, microsoft-entra, microsoft-teams, oauth, photon, salesforce, sendblue, slack, snowflake, snowflake-wif, stripe-api-key)</td>
 </tr>
 <tr>
     <td><CopyableCode code="type_icon" /></td>
@@ -329,14 +354,29 @@ A page of connectors.
     <td>Known events this connector subscribes to (e.g. Slack bot events, GitHub webhook events). Names are type-specific and validated by the managed-create flow when forwarded to the third-party service.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="has_mcp_event_deliveries" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether Connect has successfully delivered an MCP event for this connector. (false, true) (wire: hasMcpEventDeliveries)</td>
+</tr>
+<tr>
     <td><CopyableCode code="icon" /></td>
     <td><code>string</code></td>
     <td>Connector branding icon. SHA-1 hash that resolves to the uploaded icon through the Vercel avatar service. Consumers render this with `https:​//vercel.com/api/www/avatar/&#123;icon&#125;`.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="known_stale" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether the connector is known to have been edited since the app package it publishes to the provider was last built, so that package no longer matches it. Absent when it was not computed, or when the connector type publishes no such package. Derived on every read rather than marked at edit time, so reverting an edit clears it. Only reported by connector types that publish a package a user has to re-publish by hand — Microsoft Teams today. (false, true) (wire: knownStale)</td>
+</tr>
+<tr>
     <td><CopyableCode code="managed" /></td>
     <td><code>object</code></td>
     <td>Managed connector metadata exposed without leaking the manager connector or installation identifiers.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="mcp_events_ui_visibility" /></td>
+    <td><code>string</code></td>
+    <td>MCP Events dashboard visibility. Defaults to auto: show after the first successful delivery. (auto, hide, show) (wire: mcpEventsUiVisibility)</td>
 </tr>
 <tr>
     <td><CopyableCode code="redirect_uri" /></td>
@@ -354,6 +394,11 @@ A page of connectors.
     <td>Best-effort identifier of the third-party service this connector represents, independent of `type`. Examples: `'slack'`, `'mcp.linear.app'`, and `'auth.example.com'`. Always present in API responses.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="service_icon" /></td>
+    <td><code>string</code></td>
+    <td>Provider logo from the known-service registry, matched by `service`. Often an SVG data URL. Absent when the service is not in the registry. (wire: serviceIcon)</td>
+</tr>
+<tr>
     <td><CopyableCode code="supported_subject_types" /></td>
     <td><code>array</code></td>
     <td>Token subject types supported by the connector. (wire: supportedSubjectTypes)</td>
@@ -367,6 +412,11 @@ A page of connectors.
     <td><CopyableCode code="supports_installation" /></td>
     <td><code>boolean</code></td>
     <td>Whether the connector supports an installation flow. (false, true) (wire: supportsInstallation)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="supports_managed_ejection" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether this managed connector can disconnect from its manager. (false, true) (wire: supportsManagedEjection)</td>
 </tr>
 <tr>
     <td><CopyableCode code="supports_revocation" /></td>
@@ -386,7 +436,7 @@ A page of connectors.
 <tr>
     <td><CopyableCode code="trigger_destinations" /></td>
     <td><code>array</code></td>
-    <td>Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial destination with `triggerDestination` during creation. Replace the complete set with `PATCH /v1/connect/connectors/&#123;connector&#125;/trigger-destinations`. (wire: triggerDestinations)</td>
+    <td>Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial destination with `triggerDestination` during creation. Replace the complete set with `PATCH /v1/connect/connectors/&#123;connector&#125;/trigger-destinations`. Computed routing environments are stored internally, not returned here. (wire: triggerDestinations)</td>
 </tr>
 <tr>
     <td><CopyableCode code="triggers" /></td>
@@ -396,7 +446,7 @@ A page of connectors.
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>Connector implementation type. (api-key, aws-alpha, custom, discord, github, linear, linq, microsoft-entra, microsoft-teams, oauth, photon, salesforce, sendblue, slack, snowflake, snowflake-wif)</td>
+    <td>Connector implementation type. (api-key, aws-oidc, custom, discord, github, linear, linq, microsoft-entra, microsoft-teams, oauth, photon, salesforce, sendblue, slack, snowflake, snowflake-wif, stripe-api-key)</td>
 </tr>
 <tr>
     <td><CopyableCode code="type_icon" /></td>
@@ -491,17 +541,24 @@ The following methods are available for this resource:
     <td>Replace the full set of destinations that receive trigger requests for a connector.</td>
 </tr>
 <tr>
+    <td><a href="#eject_managed"><CopyableCode code="eject_managed" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-connector"><code>connector</code></a></td>
+    <td><a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Disconnect a managed connector from its provider-side manager.</td>
+</tr>
+<tr>
     <td><a href="#get_token"><CopyableCode code="get_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-connector"><code>connector</code></a></td>
-    <td></td>
+    <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Get an access token for a connector identified by the path parameter and scoped to the requester.</td>
 </tr>
 <tr>
     <td><a href="#create_authorization_request"><CopyableCode code="create_authorization_request" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-connector"><code>connector</code></a></td>
-    <td></td>
+    <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Create an authorization request for a connector and return the URL and verifier details needed to complete the flow.</td>
 </tr>
 </tbody>
@@ -553,7 +610,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-slug">
     <td><CopyableCode code="slug" /></td>
     <td><code>string</code></td>
-    <td>The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.</td>
+    <td>The Team slug to perform the request on behalf of.</td>
 </tr>
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
@@ -563,7 +620,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-teamId">
     <td><CopyableCode code="teamId" /></td>
     <td><code>string</code></td>
-    <td>The team ID that scopes the request. Do not send it with slug. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.</td>
+    <td>The Team identifier to perform the request on behalf of.</td>
 </tr>
 <tr id="parameter-team_id">
     <td><CopyableCode code="team_id" /></td>
@@ -609,14 +666,19 @@ creation_mode,
 devsite,
 docsite,
 events,
+has_mcp_event_deliveries,
 icon,
+known_stale,
 managed,
+mcp_events_ui_visibility,
 redirect_uri,
 reinstall_at,
 service,
+service_icon,
 supported_subject_types,
 supports_icon,
 supports_installation,
+supports_managed_ejection,
 supports_revocation,
 supports_triggers,
 target,
@@ -658,14 +720,19 @@ creation_mode,
 devsite,
 docsite,
 events,
+has_mcp_event_deliveries,
 icon,
+known_stale,
 managed,
+mcp_events_ui_visibility,
 redirect_uri,
 reinstall_at,
 service,
+service_icon,
 supported_subject_types,
 supports_icon,
 supports_installation,
+supports_managed_ejection,
 supports_revocation,
 supports_triggers,
 target,
@@ -723,6 +790,9 @@ name,
 project_id,
 environments,
 triggers,
+trigger_type,
+trigger_verification_input,
+trigger_registration_input,
 trigger_destination,
 events,
 team_id,
@@ -743,6 +813,9 @@ SELECT
 '{{ project_id }}',
 '{{ environments }}',
 {{ triggers }},
+'{{ trigger_type }}',
+'{{ trigger_verification_input }}',
+'{{ trigger_registration_input }}',
 '{{ trigger_destination }}',
 '{{ events }}',
 '{{ team_id }}',
@@ -764,14 +837,19 @@ creation_mode,
 devsite,
 docsite,
 events,
+has_mcp_event_deliveries,
 icon,
+known_stale,
 managed,
+mcp_events_ui_visibility,
 redirect_uri,
 reinstall_at,
 service,
+service_icon,
 supported_subject_types,
 supports_icon,
 supports_installation,
+supports_managed_ejection,
 supports_revocation,
 supports_triggers,
 target,
@@ -825,6 +903,10 @@ website
             - "{{ scopes_supported }}"
           grant_types_supported:
             - "{{ grant_types_supported }}"
+          authorization_grant_profiles_supported:
+            - "{{ authorization_grant_profiles_supported }}"
+          identity_chaining_requested_token_types_supported:
+            - "{{ identity_chaining_requested_token_types_supported }}"
           response_modes_supported:
             - "{{ response_modes_supported }}"
           subject_types_supported:
@@ -875,6 +957,7 @@ website
           idToken:
             - "{{ idToken }}"
         defaultAudience: "{{ defaultAudience }}"
+        defaultResource: "{{ defaultResource }}"
         defaultTokenExpiresIn: {{ defaultTokenExpiresIn }}
         authorizationUrlParams: "{{ authorizationUrlParams }}"
         jwtBearer:
@@ -962,6 +1045,16 @@ website
             name: "{{ name }}"
             callbackId: "{{ callbackId }}"
             description: "{{ description }}"
+        appHome:
+          homeTabEnabled: {{ homeTabEnabled }}
+          messagesTabEnabled: {{ messagesTabEnabled }}
+          messagesTabReadOnlyEnabled: {{ messagesTabReadOnlyEnabled }}
+        richPreviews:
+          isActive: {{ isActive }}
+          entityTypes:
+            - "{{ entityTypes }}"
+        codeChannels:
+          enabled: {{ enabled }}
         accountIdentifier: "{{ accountIdentifier }}"
         defaultSessionRole: "{{ defaultSessionRole }}"
         projectId: "{{ projectId }}"
@@ -1024,7 +1117,7 @@ website
     - name: target
       value: "{{ target }}"
       description: |
-        Which of the service's targets this connector is for. Requires \"connectionMethod\" and must be one that method serves. Optional.
+        Which of the service's targets this connector is for. Requires "connectionMethod" and must be one that method serves. Optional.
     - name: uid
       value: "{{ uid }}"
       description: |
@@ -1045,6 +1138,18 @@ website
       value: {{ triggers }}
       description: |
         Whether the triggers are enabled for this connector.
+    - name: trigger_type
+      value: "{{ trigger_type }}"
+      description: |
+        Trigger driver type. Resolved automatically from the known service connection method when not provided. Only set when using the newly decoupled triggers resolution flow.
+    - name: trigger_verification_input
+      value: "{{ trigger_verification_input }}"
+      description: |
+        Plaintext verification inputs, validated by the trigger driver and encrypted into stored triggerData. An empty object makes no changes.
+    - name: trigger_registration_input
+      value: "{{ trigger_registration_input }}"
+      description: |
+        Additional registration inputs, validated by the trigger driver. Requires triggers: true. Shared verification credentials are read from triggerData.
     - name: trigger_destination
       description: |
         Initial trigger destination. Requires triggers to be enabled and a projectId here or at the top level. Connector responses expose the resulting set as triggerDestinations. Replace the complete set with PATCH /v1/connect/connectors/{connector}/trigger-destinations.
@@ -1088,7 +1193,10 @@ Update a connector and return the connector with any service-side update signals
 UPDATE vercel.connect.connectors
 SET 
 triggers = {{ triggers }},
+trigger_verification_input = '{{ trigger_verification_input }}',
+trigger_registration_input = '{{ trigger_registration_input }}',
 events = '{{ events }}',
+mcp_events_ui_visibility = '{{ mcp_events_ui_visibility }}',
 data = '{{ data }}',
 icon = '{{ icon }}',
 background_color = '{{ background_color }}',
@@ -1103,7 +1211,8 @@ RETURNING
 connector,
 reconsent_needed,
 reinstall_needed,
-service_sync;
+service_sync,
+uninstall_needed;
 ```
 </TabItem>
 </Tabs>
@@ -1140,6 +1249,7 @@ EXEC variables use wire (API) names.
     defaultValue="replace_trigger_destinations"
     values={[
         { label: 'replace_trigger_destinations', value: 'replace_trigger_destinations' },
+        { label: 'eject_managed', value: 'eject_managed' },
         { label: 'get_token', value: 'get_token' },
         { label: 'create_authorization_request', value: 'create_authorization_request' }
     ]}
@@ -1160,13 +1270,26 @@ EXEC vercel.connect.connectors.replace_trigger_destinations
 ;
 ```
 </TabItem>
+<TabItem value="eject_managed">
+
+Disconnect a managed connector from its provider-side manager.
+
+```sql
+EXEC vercel.connect.connectors.eject_managed 
+@connector='{{ connector }}' --required, 
+@slug='{{ slug }}'
+;
+```
+</TabItem>
 <TabItem value="get_token">
 
 Get an access token for a connector identified by the path parameter and scoped to the requester.
 
 ```sql
 EXEC vercel.connect.connectors.get_token 
-@connector='{{ connector }}' --required 
+@connector='{{ connector }}' --required, 
+@teamId='{{ teamId }}', 
+@slug='{{ slug }}' 
 @@json=
 '{
 "subject": "{{ subject }}", 
@@ -1186,7 +1309,9 @@ Create an authorization request for a connector and return the URL and verifier 
 
 ```sql
 EXEC vercel.connect.connectors.create_authorization_request 
-@connector='{{ connector }}' --required 
+@connector='{{ connector }}' --required, 
+@teamId='{{ teamId }}', 
+@slug='{{ slug }}' 
 @@json=
 '{
 "subject": "{{ subject }}", 

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage vercel rolling_release resources using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -18,7 +18,7 @@ rolling_release service documentation.
 
 :::info[Service Summary]
 
-total resources: __3__  
+total resources: __4__  
 
 :::
 
@@ -29,6 +29,7 @@ total resources: __3__
 <a href="/services/rolling_release/config/">config</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/rolling_release/health_checks/">health_checks</a><br />
 <a href="/services/rolling_release/rolling_releases/">rolling_releases</a>
 </div>
 </div>

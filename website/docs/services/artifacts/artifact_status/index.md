@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the artifact_status resource in the vercel artifacts service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -49,6 +49,11 @@ The following fields are returned by `SELECT` queries:
     </tr>
 </thead>
 <tbody>
+<tr>
+    <td><CopyableCode code="read_only" /></td>
+    <td><code>boolean</code></td>
+    <td>Present and `true` when the token can read artifacts but cannot upload them. (false, true) (wire: readOnly)</td>
+</tr>
 <tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
@@ -124,6 +129,7 @@ Check the status of Remote Caching for this principal. Returns a JSON-encoded st
 
 ```sql
 SELECT
+read_only,
 status
 FROM vercel.artifacts.artifact_status
 WHERE team_id = '{{ team_id }}'

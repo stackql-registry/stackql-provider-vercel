@@ -40,7 +40,7 @@ NOTES.md                      # build findings: spec quirks, engine behaviour, p
 ## Pipeline (`make build`)
 
 1. `make fetch-spec` - download the spec, record `spec_pin.json` (reports drift; `make check-spec` fails on it).
-2. `make split` - one service per tag group (`provider-dev/scripts/svc-discriminator.mjs`; 38 services). Versioned duplicate tags (checks / checks-v2, ai-gateway / api-ai-gateway) and single-operation tags (logs, static-ips) are folded; untagged operations are routed by path prefix.
+2. `make split` - one service per tag group (`provider-dev/scripts/svc-discriminator.mjs`; 42 services). Versioned duplicate tags (checks / checks-v2, ai-gateway / api-ai-gateway) and small tags on another service's objects (logs, static-ips, daemons) are folded; untagged operations are routed by path prefix.
 3. `make mappings` - provider-utils `analyze` into a temp dir, merged into `all_services.csv` by `merge_mappings.mjs`. Existing rows keep their mapping columns; new upstream operations are appended unmapped; rows for removed operations stay and are reported.
 4. `make validate-mappings` - fails until every operation is mapped (or `skip_this_resource`) and no row is stale. This is the gate that turns upstream change into a reviewed decision.
 5. `make pre-normalize` then `make normalize` - vercel corrections (bare-array responses, opaque oneOf placeholders, body/query name collisions) then the generic provider-utils pass.

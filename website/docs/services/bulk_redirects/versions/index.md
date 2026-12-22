@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the versions resource in the vercel bulk_redirects service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -68,6 +68,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_by" /></td>
     <td><code>string</code></td>
     <td> (wire: createdBy)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="creator" /></td>
+    <td><code>object</code></td>
+    <td>Who created the version. Unset on versions created before it was recorded.</td>
 </tr>
 <tr>
     <td><CopyableCode code="is_live" /></td>
@@ -190,6 +195,7 @@ id,
 name,
 alias,
 created_by,
+creator,
 is_live,
 is_staging,
 key,

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the firewall_config resource in the vercel security service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -89,12 +89,12 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Lists WAF configs for a project</td>
+    <td>Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-value"><code>value</code></a>, <a href="#parameter-id"><code>id</code></a></td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-value"><code>value</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Process updates to modify the existing firewall config for a project</td>
 </tr>
@@ -166,7 +166,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Lists WAF configs for a project
+Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 
 ```sql
 SELECT
@@ -201,8 +201,8 @@ value = '{{ value }}'
 WHERE 
 project_id = '{{ project_id }}' --required
 AND action = '{{ action }}' --required
-AND value = '{{ value }}' --required
 AND id = '{{ id }}' --required
+AND value = '{{ value }}' --required
 AND team_id = '{{ team_id}}'
 AND slug = '{{ slug}}';
 ```

@@ -54,13 +54,13 @@ function check(name, cond, note = '') {
 
 const EXPECTED_SERVICES = [
   'access_groups', 'ai_gateway', 'aliases', 'artifacts', 'authentication', 'billing', 'bulk_redirects', 'certs', 'checks',
-  'connect', 'deployments', 'dns', 'domains', 'domains_registrar', 'drains', 'edge_cache', 'edge_config', 'environments',
-  'feature_flags', 'integrations', 'kms', 'log_drains', 'marketplace', 'microfrontends', 'networking', 'observability',
-  'project_members', 'project_routes', 'projects', 'rolling_release', 'sandboxes', 'security', 'storage', 'teams', 'user',
-  'vcr', 'web_analytics', 'webhooks',
+  'ci', 'connect', 'deployments', 'dns', 'domains', 'domains_registrar', 'drains', 'drives', 'edge_cache', 'edge_config',
+  'environments', 'feature_flags', 'integrations', 'kms', 'log_drains', 'marketplace', 'microfrontends', 'networking',
+  'observability', 'organizations', 'perimeters', 'project_members', 'project_routes', 'projects', 'rolling_release',
+  'sandboxes', 'security', 'storage', 'teams', 'user', 'vcr', 'web_analytics', 'webhooks',
 ];
 const EXPECTED_RESOURCES = {
-  projects: ['domains', 'env_vars', 'projects', 'promote_aliases', 'traces', 'transfer_requests'],
+  projects: ['daemons', 'domains', 'env_vars', 'projects', 'promote_aliases', 'traces', 'transfer_requests', 'trusted_sources'],
   deployments: ['deployment_events', 'deployment_files', 'deployments', 'files', 'runtime_logs'],
   edge_config: ['backups', 'edge_configs', 'items', 'schema', 'tokens'],
   teams: ['access_requests', 'members', 'microfrontend_groups', 'teams'],

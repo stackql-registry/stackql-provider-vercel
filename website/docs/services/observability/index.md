@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage vercel observability resources using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -18,7 +18,7 @@ observability service documentation.
 
 :::info[Service Summary]
 
-total resources: __3__  
+total resources: __6__  
 
 :::
 
@@ -26,9 +26,12 @@ total resources: __3__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/observability/configuration_projects/">configuration_projects</a><br />
-<a href="/services/observability/queries/">queries</a>
+<a href="/services/observability/metric_attributes/">metric_attributes</a><br />
+<a href="/services/observability/metric_metadata/">metric_metadata</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/observability/metrics/">metrics</a><br />
+<a href="/services/observability/queries/">queries</a><br />
 <a href="/services/observability/schema/">schema</a>
 </div>
 </div>

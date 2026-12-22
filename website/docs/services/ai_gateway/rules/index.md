@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the rules resource in the vercel ai_gateway service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -39,8 +39,6 @@ The following fields are returned by `SELECT` queries:
     ]}
 >
 <TabItem value="list">
-
-Public response shape for AI Gateway routing rules. Used so OpenAPI generation can avoid ElectroDB's recursive EntityItem types.
 
 <table>
 <thead>
@@ -97,6 +95,11 @@ Public response shape for AI Gateway routing rules. Used so OpenAPI generation c
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="shadowed_by" /></td>
+    <td><code>string</code></td>
+    <td>Rule that takes precedence over this enabled rule for the same model, so this one never applies (wire: shadowedBy)</td>
+</tr>
+<tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
     <td> (deny, rewrite)</td>
@@ -135,20 +138,20 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-include_disabled"><code>include_disabled</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>List the authenticated team's routing rules</td>
+    <td><a href="#parameter-include_disabled"><code>include_disabled</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule. With either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and sorts the team's rules server-side, which is fine at current rule counts.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td></td>
+    <td><a href="#parameter-type"><code>type</code></a>, <a href="#parameter-match"><code>match</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Create a routing rule</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td></td>
+    <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Update a routing rule (enabled, action, or description)</td>
 </tr>
@@ -180,10 +183,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td> (wire: ruleId)</td>
 </tr>
+<tr id="parameter-cursor">
+    <td><CopyableCode code="cursor" /></td>
+    <td><code>string</code></td>
+    <td>Opaque cursor returned by a prior call as nextCursor.</td>
+</tr>
 <tr id="parameter-include_disabled">
     <td><CopyableCode code="include_disabled" /></td>
     <td><code>string</code></td>
     <td> (wire: includeDisabled)</td>
+</tr>
+<tr id="parameter-limit">
+    <td><CopyableCode code="limit" /></td>
+    <td><code>integer</code></td>
+    <td>Maximum number of rules to return (capped at 200). Enables pagination.</td>
 </tr>
 <tr id="parameter-slug">
     <td><CopyableCode code="slug" /></td>
@@ -208,7 +221,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List the authenticated team's routing rules
+List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule. With either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and sorts the team's rules server-side, which is fine at current rule counts.
 
 ```sql
 SELECT
@@ -221,11 +234,14 @@ deleted,
 description,
 enabled,
 match,
+shadowed_by,
 type,
 updated_at,
 updated_by
 FROM vercel.ai_gateway.rules
 WHERE include_disabled = '{{ include_disabled }}'
+AND limit = '{{ limit }}'
+AND cursor = '{{ cursor }}'
 AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
@@ -249,10 +265,20 @@ Create a routing rule
 
 ```sql
 INSERT INTO vercel.ai_gateway.rules (
+type,
+match,
+action,
+enabled,
+description,
 team_id,
 slug
 )
 SELECT 
+'{{ type }}' /* required */,
+'{{ match }}' /* required */,
+'{{ action }}',
+{{ enabled }},
+'{{ description }}',
 '{{ team_id }}',
 '{{ slug }}'
 RETURNING
@@ -276,6 +302,28 @@ updated_by
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: rules
   props:
+    - name: type
+      value: "{{ type }}"
+      description: |
+        \`rewrite\` sends requests for the matched model to another model. \`deny\` rejects them.
+      valid_values: ['rewrite', 'deny']
+    - name: match
+      value:
+        model: "{{ model }}"
+    - name: action
+      description: |
+        Required when \`type\` is \`rewrite\`.
+      value:
+        rewriteModel: "{{ rewriteModel }}"
+        reason: "{{ reason }}"
+    - name: enabled
+      value: {{ enabled }}
+      description: |
+        Whether the rule is enabled. Defaults to \`true\`.
+    - name: description
+      value: "{{ description }}"
+      description: |
+        A free-text note about the rule.
     - name: team_id
       value: "{{ team_id }}"
       description: The Team identifier to perform the request on behalf of.
@@ -305,9 +353,13 @@ Update a routing rule (enabled, action, or description)
 ```sql
 UPDATE vercel.ai_gateway.rules
 SET 
--- No updatable properties
+rule_id = '{{ rule_id }}',
+enabled = {{ enabled }},
+description = '{{ description }}',
+action = '{{ action }}'
 WHERE 
-team_id = '{{ team_id}}'
+rule_id = '{{ rule_id }}' --required
+AND team_id = '{{ team_id}}'
 AND slug = '{{ slug}}'
 RETURNING
 owner_id,

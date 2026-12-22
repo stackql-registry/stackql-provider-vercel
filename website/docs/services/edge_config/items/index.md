@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the items resource in the vercel edge_config service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -166,8 +166,8 @@ The following methods are available for this resource:
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-edge_config_id"><code>edge_config_id</code></a>, <a href="#parameter-items"><code>items</code></a></td>
-    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Update multiple Global Config Items in batch.</td>
+    <td><a href="#parameter-if-_match"><code>if-_match</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config.</td>
 </tr>
 </tbody>
 </table>
@@ -194,6 +194,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="edge_config_item_key" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-if-_match">
+    <td><CopyableCode code="if-_match" /></td>
+    <td><code>string</code></td>
+    <td>A single store digest in double quotes. Get the `digest` from `GET /v1/global-config/&#123;edgeConfigId&#125;` before reading the items you plan to change. If your changes build on a previous PATCH, use the `digest` from that response. The item list's `ETag` is a cache validator. Omit `If-Match` for an unconditional update. (wire: If-Match)</td>
 </tr>
 <tr id="parameter-slug">
     <td><CopyableCode code="slug" /></td>
@@ -269,7 +274,7 @@ AND slug = '{{ slug }}'
 >
 <TabItem value="update">
 
-Update multiple Global Config Items in batch.
+Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config.
 
 ```sql
 UPDATE vercel.edge_config.items
@@ -278,9 +283,11 @@ items = '{{ items }}'
 WHERE 
 edge_config_id = '{{ edge_config_id }}' --required
 AND items = '{{ items }}' --required
+AND if-_match = '{{ if-_match}}'
 AND team_id = '{{ team_id}}'
 AND slug = '{{ slug}}'
 RETURNING
+digest,
 status;
 ```
 </TabItem>

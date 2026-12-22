@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the domain_verification resource in the vercel domains service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -52,6 +52,11 @@ Returns the TXT record needed to verify domain ownership.
 </thead>
 <tbody>
 <tr>
+    <td><CopyableCode code="expires_at" /></td>
+    <td><code>number</code></td>
+    <td> (wire: expiresAt)</td>
+</tr>
+<tr>
     <td><CopyableCode code="txt_record" /></td>
     <td><code>string</code></td>
     <td> (wire: txtRecord)</td>
@@ -86,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller must add this TXT record to `_vercel.&#123;domain&#125;` in their DNS configuration, then call POST /domains/:domain/claim to complete the ownership transfer.</td>
+    <td>Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller must add this TXT record to `_vercel.&#123;domain&#125;` in their DNS configuration, then call POST /domains/:domain/claim to complete the ownership transfer. Records expire at the returned expiresAt (at most 24 hours) or when ownership changes.</td>
 </tr>
 </tbody>
 </table>
@@ -132,10 +137,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller must add this TXT record to `_vercel.&#123;domain&#125;` in their DNS configuration, then call POST /domains/:domain/claim to complete the ownership transfer.
+Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller must add this TXT record to `_vercel.&#123;domain&#125;` in their DNS configuration, then call POST /domains/:domain/claim to complete the ownership transfer. Records expire at the returned expiresAt (at most 24 hours) or when ownership changes.
 
 ```sql
 SELECT
+expires_at,
 txt_record,
 verification_domain
 FROM vercel.domains.domain_verification

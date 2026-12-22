@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the issuer_policies resource in the vercel kms service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-issuer_id"><code>issuer_id</code></a>, <a href="#parameter-kind"><code>kind</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-environments"><code>environments</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.</td>
+    <td>Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-issuer_id"><code>issuer_id</code></a>, <a href="#parameter-kind"><code>kind</code></a>, <a href="#parameter-policy_key"><code>policy_key</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Update an existing KMS issuer policy's environments or token claims.</td>
+    <td>Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -100,7 +100,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-policy_key">
     <td><CopyableCode code="policy_key" /></td>
     <td><code>string</code></td>
-    <td>The policy identifier.</td>
+    <td>The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.</td>
 </tr>
 <tr id="parameter-slug">
     <td><CopyableCode code="slug" /></td>
@@ -126,7 +126,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create">
 
-Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 
 ```sql
 INSERT INTO vercel.kms.issuer_policies (
@@ -148,6 +148,7 @@ SELECT
 '{{ slug }}'
 RETURNING
 client_id,
+integration_id,
 project_id,
 team_id,
 created_at,
@@ -181,7 +182,7 @@ updated_at
     - name: token_claims
       value: "{{ token_claims }}"
       description: |
-        The claims that KMS should include in signed JWTs for this policy.
+        The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
     - name: team_id
       value: "{{ team_id }}"
       description: The Team identifier to perform the request on behalf of.
@@ -206,7 +207,7 @@ updated_at
 >
 <TabItem value="update">
 
-Update an existing KMS issuer policy's environments or token claims.
+Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 
 ```sql
 UPDATE vercel.kms.issuer_policies
@@ -221,6 +222,7 @@ AND team_id = '{{ team_id}}'
 AND slug = '{{ slug}}'
 RETURNING
 client_id,
+integration_id,
 project_id,
 team_id,
 created_at,

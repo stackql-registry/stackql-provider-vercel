@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage vercel resources using SQL
+description: "Query, deploy and manage the tokens resource in the vercel edge_config service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -36,7 +36,8 @@ The following fields are returned by `SELECT` queries:
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'list', value: 'list' }
+        { label: 'list', value: 'list' },
+        { label: 'lookup', value: 'lookup' }
     ]}
 >
 <TabItem value="get">
@@ -131,6 +132,45 @@ The Global Config.
 </tbody>
 </table>
 </TabItem>
+<TabItem value="lookup">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="id" /></td>
+    <td><code>string</code></td>
+    <td>This is not the token itself, but rather an id to identify the token by</td>
+</tr>
+<tr>
+    <td><CopyableCode code="edge_config_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: edgeConfigId)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="created_at" /></td>
+    <td><code>number</code></td>
+    <td> (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="label" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="partial_token" /></td>
+    <td><code>string</code></td>
+    <td>A partially-masked representation of the token, safe to display in UIs. The format is the first 3 characters of the token followed by a fixed 8-character `*` mask (e.g. `550e8400-e29b-41d4-a716-446655440000` → `550********`). The mask length is intentionally fixed (not proportional to the original token length) to avoid leaking the token length. Prefer this field for display/reference in UIs and logs. The full, plaintext token is only disclosed once at creation time via `POST /v1/edge-config/:edgeConfigId/token`; use `id` to reference a token in subsequent calls (e.g. when deleting). (wire: partialToken)</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
 </Tabs>
 
 ## Methods
@@ -153,7 +193,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-edge_config_id"><code>edge_config_id</code></a>, <a href="#parameter-token"><code>token</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Return meta data about a Global Config token.</td>
+    <td>Return metadata about a Global Config token.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -161,6 +201,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-edge_config_id"><code>edge_config_id</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Returns all tokens of a Global Config.</td>
+</tr>
+<tr>
+    <td><a href="#lookup"><CopyableCode code="lookup" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-x-vercel-global-config-token"><code>x-vercel-global-config-token</code></a>, <a href="#parameter-edge_config_id"><code>edge_config_id</code></a></td>
+    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Return metadata about a Global Config token, identified by the token itself. The token is sent in a header so it stays out of URLs.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -202,6 +249,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-x-vercel-global-config-token">
+    <td><CopyableCode code="x-vercel-global-config-token" /></td>
+    <td><code>string</code></td>
+    <td>The Global Config token to look up.</td>
+</tr>
 <tr id="parameter-slug">
     <td><CopyableCode code="slug" /></td>
     <td><code>string</code></td>
@@ -221,12 +273,13 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     defaultValue="get"
     values={[
         { label: 'get', value: 'get' },
-        { label: 'list', value: 'list' }
+        { label: 'list', value: 'list' },
+        { label: 'lookup', value: 'lookup' }
     ]}
 >
 <TabItem value="get">
 
-Return meta data about a Global Config token.
+Return metadata about a Global Config token.
 
 ```sql
 SELECT
@@ -258,6 +311,25 @@ partial_token,
 token
 FROM vercel.edge_config.tokens
 WHERE edge_config_id = '{{ edge_config_id }}' -- required
+AND team_id = '{{ team_id }}'
+AND slug = '{{ slug }}'
+;
+```
+</TabItem>
+<TabItem value="lookup">
+
+Return metadata about a Global Config token, identified by the token itself. The token is sent in a header so it stays out of URLs.
+
+```sql
+SELECT
+id,
+edge_config_id,
+created_at,
+label,
+partial_token
+FROM vercel.edge_config.tokens
+WHERE x-vercel-global-config-token = '{{ x-vercel-global-config-token }}' -- required
+AND edge_config_id = '{{ edge_config_id }}' -- required
 AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
