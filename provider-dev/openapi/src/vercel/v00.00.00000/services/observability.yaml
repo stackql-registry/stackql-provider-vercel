@@ -2329,7 +2329,7 @@ components:
             objectKey: $.disabledProjects
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2344,10 +2344,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/configuration_projects/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/configuration_projects/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/configuration_projects/methods/replace'
     queries:
       id: vercel.observability.queries
       name: queries

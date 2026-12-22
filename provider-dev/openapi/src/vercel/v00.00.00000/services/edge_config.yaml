@@ -1486,7 +1486,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1511,11 +1511,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/edge_configs/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/edge_configs/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/edge_configs/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/edge_configs/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/edge_configs/methods/replace'
     items:
       id: vercel.edge_config.items
       name: items

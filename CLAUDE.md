@@ -51,7 +51,7 @@ NOTES.md                      # build findings: spec quirks, engine behaviour, p
 ## Mapping conventions (all_services.csv)
 
 - Resource names are plural snake_case nouns scoped by the service (`projects.env_vars`, `edge_config.items`, `teams.members`).
-- GET collection -> `list` (select, `stackql_object_key` on the array), GET single -> `get` (select), POST create -> `create` (insert), PATCH -> `update`, PUT full replacement -> `replace`, DELETE -> `delete`.
+- GET collection -> `list` (select, `stackql_object_key` on the array), GET single -> `get` (select), POST create -> `create` (insert), PATCH -> `update`, PUT -> `replace` (fleet rule 2026-12-22: every PUT that modifies resource properties is REPLACE, never UPDATE; lifecycle and action PUTs stay `exec`), DELETE -> `delete`.
 - Lifecycle and action operations attach to the resource they act on as `exec` methods (`deployments.cancel`, `projects.promote`, `projects.rollback`, `projects.pause`, `backups.restore`, `drains.test`), keeping non-selectable resources to a minimum.
 - Two select methods on one resource must have different required-parameter signatures (the meta-route suite enforces this); older API versions of a list (`list_v1`) are `exec`.
 - Operations with no 2xx response are `skip_this_resource`.
