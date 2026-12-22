@@ -92,8 +92,8 @@ The following methods are available for this resource:
     <td>Lists the projects that are currently configured as disabled for Observability Plus on a team.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-project_id_or_name"><code>project_id_or_name</code></a>, <a href="#parameter-disabled"><code>disabled</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Updates whether Observability Plus is disabled for a single project.</td>
@@ -158,20 +158,20 @@ AND slug = '{{ slug }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates whether Observability Plus is disabled for a single project.
 
 ```sql
-UPDATE vercel.observability.configuration_projects
+REPLACE vercel.observability.configuration_projects
 SET 
 disabled = {{ disabled }}
 WHERE 

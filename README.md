@@ -80,7 +80,7 @@ make validate-mappings   # fails until every operation is mapped or skipped and 
 
 `generate-mappings` (provider-utils `analyze`) writes a fresh skeleton to a temp dir; `provider-dev/scripts/merge_mappings.mjs` folds it into the checked-in manifest, preserving every existing `stackql_resource_name` / `stackql_method_name` / `stackql_verb` / `stackql_object_key` and appending new operations unmapped. `validate_mappings.mjs` checks completeness, staleness, snake_case names, valid verbs and unique method names per resource.
 
-Mapping results at the pinned snapshot: 547 rows, 534 mapped (215 `SELECT`, 64 `INSERT`, 49 `UPDATE`, 11 `REPLACE`, 70 `DELETE`, 125 `EXEC`), 13 skipped (the nine OCI distribution operations the spec places on `api.vercel.com` where they are not served, the 302-only file download, and the operations with no 2xx response - see [NOTES.md](NOTES.md)), 181 resources across 42 services, 24 of them without a select method (write-only or action-only surfaces such as `edge_cache.cache` and `kms.signing_keys`).
+Mapping results at the pinned snapshot: 547 rows, 534 mapped (215 `SELECT`, 64 `INSERT`, 47 `UPDATE`, 13 `REPLACE`, 70 `DELETE`, 125 `EXEC`), 13 skipped (the nine OCI distribution operations the spec places on `api.vercel.com` where they are not served, the 302-only file download, and the operations with no 2xx response - see [NOTES.md](NOTES.md)), 181 resources across 42 services, 24 of them without a select method (write-only or action-only surfaces such as `edge_cache.cache` and `kms.signing_keys`).
 
 ## 3. Normalize
 

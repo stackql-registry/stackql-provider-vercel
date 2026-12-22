@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td>Creates a Global Config.</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-edge_config_id"><code>edge_config_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a></td>
     <td>Updates a Global Config.</td>
@@ -357,20 +357,20 @@ updated_at
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates a Global Config.
 
 ```sql
-UPDATE vercel.edge_config.edge_configs
+REPLACE vercel.edge_config.edge_configs
 SET 
 slug = '{{ slug }}'
 WHERE 
