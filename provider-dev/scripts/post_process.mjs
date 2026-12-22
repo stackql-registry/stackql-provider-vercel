@@ -95,6 +95,18 @@ function mergedProps(doc, node) {
   return out;
 }
 
+// Declared types of `next` across a pagination schema and its variants.
+function nextTypes(doc, node, out = new Set()) {
+  const n = deref(doc, node);
+  if (!n) return out;
+  const next = n.properties?.next ? deref(doc, n.properties.next) : null;
+  if (next?.type) out.add(next.type);
+  for (const key of ['oneOf', 'anyOf', 'allOf']) {
+    for (const v of n[key] || []) nextTypes(doc, v, out);
+  }
+  return out;
+}
+
 function paginationFor(doc, queryNames, schema) {
   const props = mergedProps(doc, schema);
   const pag = props.pagination ? deref(doc, props.pagination) : null;
@@ -116,6 +128,11 @@ function paginationFor(doc, queryNames, schema) {
     };
   }
   if (pag && pagProps.next) {
+    // A string `next` in any pagination variant is a continuation token for
+    // `from` (projects); getProjects also accepts timestamp `since` / `until`
+    // filters since the December 2026 spec, so `until` alone is not proof of
+    // the timestamp dialect.
+    if (q.has('from') && nextTypes(doc, pag).has('string')) return { family: 'from', config: token('from', '$.pagination.next') };
     if (q.has('until')) return { family: 'until', config: token('until', '$.pagination.next') };
     if (q.has('from')) return { family: 'from', config: token('from', '$.pagination.next') };
     if (q.has('next')) return { family: 'next', config: token('next', '$.pagination.next') };

@@ -116,14 +116,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-team_id"><code>team_id</code></a></td>
     <td></td>
-    <td>Check the status of a join request. It'll respond with a 404 if the request has been declined. If no `userId` path segment was provided, this endpoint will instead return the status of the authenticated user.</td>
+    <td>Check the status of a join request. It'll respond with a 404 if the request has been declined or enabled directory reads suppress access. If no `userId` path segment was provided, this endpoint will instead return the status of the authenticated user.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-joined_from"><code>joined_from</code></a></td>
     <td></td>
-    <td>Request access to a team as a member. An owner has to approve the request. Only 100 users can request access to a team at the same time.</td>
+    <td>Request access to a team as a member. An owner has to approve the request. Only 100 users can request access to a team at the same time. Organization-directory access must be granted through the directory administrator.</td>
 </tr>
 </tbody>
 </table>
@@ -164,7 +164,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Check the status of a join request. It'll respond with a 404 if the request has been declined. If no `userId` path segment was provided, this endpoint will instead return the status of the authenticated user.
+Check the status of a join request. It'll respond with a 404 if the request has been declined or enabled directory reads suppress access. If no `userId` path segment was provided, this endpoint will instead return the status of the authenticated user.
 
 ```sql
 SELECT
@@ -196,7 +196,7 @@ AND team_id = '{{ team_id }}' -- required
 >
 <TabItem value="create">
 
-Request access to a team as a member. An owner has to approve the request. Only 100 users can request access to a team at the same time.
+Request access to a team as a member. An owner has to approve the request. Only 100 users can request access to a team at the same time. Organization-directory access must be granted through the directory administrator.
 
 ```sql
 INSERT INTO vercel.teams.access_requests (

@@ -78,7 +78,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="aws_availability_zone_ids" /></td>
     <td><code>array</code></td>
-    <td>The IDs of the AWS Availability Zones in which the network exists, if specified during creation. (wire: awsAvailabilityZoneIds)</td>
+    <td>The IDs of the AWS Availability Zones in which the network exists. (wire: awsAvailabilityZoneIds)</td>
 </tr>
 <tr>
     <td><CopyableCode code="aws_region" /></td>
@@ -89,6 +89,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="cidr" /></td>
     <td><code>string</code></td>
     <td>The CIDR range of the Network.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="connection_testing" /></td>
+    <td><code>object</code></td>
+    <td>Whether both dedicated connection test sources are provisioned and ready. Feature flag access and management permission are checked on submission. (wire: connectionTesting)</td>
 </tr>
 <tr>
     <td><CopyableCode code="created_at" /></td>
@@ -103,12 +108,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="hosted_zones" /></td>
     <td><code>object</code></td>
-    <td>Metadata about any AWS Route53 Hosted Zones associated with the Network. (wire: hostedZones)</td>
+    <td>Metadata about customer-managed AWS Route53 Hosted Zones associated with the Network. (wire: hostedZones)</td>
 </tr>
 <tr>
     <td><CopyableCode code="peering_connections" /></td>
     <td><code>object</code></td>
     <td>Metadata about any AWS Route53 Hosted Zones associated with the Network. (wire: peeringConnections)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="private_links" /></td>
+    <td><code>object</code></td>
+    <td>The number of PrivateLink endpoints on the Network, when listing networks. (wire: privateLinks)</td>
 </tr>
 <tr>
     <td><CopyableCode code="projects" /></td>
@@ -167,7 +177,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="aws_availability_zone_ids" /></td>
     <td><code>array</code></td>
-    <td>The IDs of the AWS Availability Zones in which the network exists, if specified during creation. (wire: awsAvailabilityZoneIds)</td>
+    <td>The IDs of the AWS Availability Zones in which the network exists. (wire: awsAvailabilityZoneIds)</td>
 </tr>
 <tr>
     <td><CopyableCode code="aws_region" /></td>
@@ -178,6 +188,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="cidr" /></td>
     <td><code>string</code></td>
     <td>The CIDR range of the Network.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="connection_testing" /></td>
+    <td><code>object</code></td>
+    <td>Whether both dedicated connection test sources are provisioned and ready. Feature flag access and management permission are checked on submission. (wire: connectionTesting)</td>
 </tr>
 <tr>
     <td><CopyableCode code="created_at" /></td>
@@ -192,12 +207,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="hosted_zones" /></td>
     <td><code>object</code></td>
-    <td>Metadata about any AWS Route53 Hosted Zones associated with the Network. (wire: hostedZones)</td>
+    <td>Metadata about customer-managed AWS Route53 Hosted Zones associated with the Network. (wire: hostedZones)</td>
 </tr>
 <tr>
     <td><CopyableCode code="peering_connections" /></td>
     <td><code>object</code></td>
     <td>Metadata about any AWS Route53 Hosted Zones associated with the Network. (wire: peeringConnections)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="private_links" /></td>
+    <td><code>object</code></td>
+    <td>The number of PrivateLink endpoints on the Network, when listing networks. (wire: privateLinks)</td>
 </tr>
 <tr>
     <td><CopyableCode code="projects" /></td>
@@ -346,10 +366,12 @@ vpc_id,
 aws_availability_zone_ids,
 aws_region,
 cidr,
+connection_testing,
 created_at,
 egress_ip_addresses,
 hosted_zones,
 peering_connections,
+private_links,
 projects,
 region,
 status
@@ -374,10 +396,12 @@ vpc_id,
 aws_availability_zone_ids,
 aws_region,
 cidr,
+connection_testing,
 created_at,
 egress_ip_addresses,
 hosted_zones,
 peering_connections,
+private_links,
 projects,
 region,
 status
@@ -432,10 +456,12 @@ vpc_id,
 aws_availability_zone_ids,
 aws_region,
 cidr,
+connection_testing,
 created_at,
 egress_ip_addresses,
 hosted_zones,
 peering_connections,
+private_links,
 projects,
 region,
 status
@@ -506,10 +532,12 @@ vpc_id,
 aws_availability_zone_ids,
 aws_region,
 cidr,
+connection_testing,
 created_at,
 egress_ip_addresses,
 hosted_zones,
 peering_connections,
+private_links,
 projects,
 region,
 status;

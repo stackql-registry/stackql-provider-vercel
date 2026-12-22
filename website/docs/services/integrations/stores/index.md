@@ -165,7 +165,7 @@ store
       value: "{{ source }}"
       description: |
         Source of the store creation request
-      valid_values: ['marketplace', 'deploy-button', 'external', 'v0', 'resource-claims', 'cli', 'oauth', 'backoffice', 'import-recommended-integrations', 'organization']
+      valid_values: ['marketplace', 'deploy-button', 'external', 'v0', 'resource-claims', 'cli', 'oauth', 'backoffice', 'import-recommended-integrations', 'project-overview-recommended-integrations', 'organization']
       default: marketplace
     - name: billing_plan_id
       value: "{{ billing_plan_id }}"

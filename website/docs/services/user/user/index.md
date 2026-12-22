@@ -74,7 +74,7 @@ Successful response.
 <tr>
     <td><CopyableCode code="account_update_context" /></td>
     <td><code>object</code></td>
-    <td>Context for the Update Account screen. Present only when `isAccountUpdateRequired` is true. `managedTeams` is empty for orphan mode (user matches an EMU domain but is not on the team). (wire: accountUpdateContext)</td>
+    <td>Context for the Update Account screen. Present only when `isAccountUpdateRequired` is true. `managedTeams` is empty for orphan mode (user matches an EMU domain but is not on the team). When the teams the user must complete Update Account for include an organization's backing team, that team is listed as the organization, followed by the organization's Enterprise Managed root and child teams the user is a member of, including through Directory Sync group mappings. (wire: accountUpdateContext)</td>
 </tr>
 <tr>
     <td><CopyableCode code="active_dashboard_views" /></td>
@@ -134,7 +134,7 @@ Successful response.
 <tr>
     <td><CopyableCode code="import_flow_git_provider" /></td>
     <td><code>string</code></td>
-    <td> (bitbucket, cursor-origin, github, github-custom-host, github-limited, gitlab, vercel, ) (wire: importFlowGitProvider)</td>
+    <td> (bitbucket, cursor-origin, entire, github, github-custom-host, github-limited, gitlab, vercel, ) (wire: importFlowGitProvider)</td>
 </tr>
 <tr>
     <td><CopyableCode code="is_account_update_required" /></td>

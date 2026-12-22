@@ -54,8 +54,8 @@ The following methods are available for this resource:
     <td><a href="#run"><CopyableCode code="run" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-metric"><code>metric</code></a>, <a href="#parameter-scope"><code>scope</code></a></td>
-    <td></td>
-    <td></td>
+    <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Runs a legacy observability metrics query for a team or project. This endpoint is deprecated. Use `POST /v1/observability/metrics` instead.</td>
 </tr>
 </tbody>
 </table>
@@ -73,6 +73,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
+<tr id="parameter-slug">
+    <td><CopyableCode code="slug" /></td>
+    <td><code>string</code></td>
+    <td>The Team slug to perform the request on behalf of.</td>
+</tr>
+<tr id="parameter-teamId">
+    <td><CopyableCode code="teamId" /></td>
+    <td><code>string</code></td>
+    <td>The Team identifier to perform the request on behalf of.</td>
+</tr>
 </tbody>
 </table>
 
@@ -88,10 +98,12 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="run">
 
-No description available.
+Runs a legacy observability metrics query for a team or project. This endpoint is deprecated. Use `POST /v1/observability/metrics` instead.
 
 ```sql
 EXEC vercel.observability.queries.run 
+@teamId='{{ teamId }}', 
+@slug='{{ slug }}' 
 @@json=
 '{
 "metric": "{{ metric }}", 

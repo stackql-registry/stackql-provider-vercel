@@ -123,15 +123,15 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-metric_id"><code>metric_id</code></a></td>
-    <td></td>
-    <td></td>
+    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Returns the dimensions, unit, and aggregations for one or more observability metrics matching `metricId`. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td></td>
-    <td></td>
+    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Lists the queryable observability metrics for a team. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.</td>
 </tr>
 </tbody>
 </table>
@@ -154,6 +154,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-slug">
+    <td><CopyableCode code="slug" /></td>
+    <td><code>string</code></td>
+    <td>The Team slug to perform the request on behalf of.</td>
+</tr>
+<tr id="parameter-team_id">
+    <td><CopyableCode code="team_id" /></td>
+    <td><code>string</code></td>
+    <td>The Team identifier to perform the request on behalf of. (wire: teamId)</td>
+</tr>
 </tbody>
 </table>
 
@@ -168,7 +178,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-No description available.
+Returns the dimensions, unit, and aggregations for one or more observability metrics matching `metricId`. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
 
 ```sql
 SELECT
@@ -180,17 +190,21 @@ dimensions,
 unit
 FROM vercel.observability.schema
 WHERE metric_id = '{{ metric_id }}' -- required
+AND team_id = '{{ team_id }}'
+AND slug = '{{ slug }}'
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-No description available.
+Lists the queryable observability metrics for a team. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
 
 ```sql
 SELECT
 metrics
 FROM vercel.observability.schema
+WHERE team_id = '{{ team_id }}'
+AND slug = '{{ slug }}'
 ;
 ```
 </TabItem>

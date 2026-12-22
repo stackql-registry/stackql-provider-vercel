@@ -18,15 +18,14 @@ billing service documentation.
 
 :::info[Service Summary]
 
-total resources: __3__  
+total resources: __2__  
 
 :::
 
 ## Resources
 <div class="row">
 <div class="providerDocColumn">
-<a href="/services/billing/charges/">charges</a><br />
-<a href="/services/billing/contract_commitments/">contract_commitments</a>
+<a href="/services/billing/charges/">charges</a>
 </div>
 <div class="providerDocColumn">
 <a href="/services/billing/credits/">credits</a>

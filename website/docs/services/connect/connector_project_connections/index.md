@@ -160,6 +160,13 @@ The following methods are available for this resource:
     <td>Connect a connector to a project, or replace the environments on an existing project connection.</td>
 </tr>
 <tr>
+    <td><a href="#delete_environment"><CopyableCode code="delete_environment" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-connector"><code>connector</code></a>, <a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-environment"><code>environment</code></a></td>
+    <td><a href="#parameter-slug"><code>slug</code></a>, <a href="#parameter-team_id"><code>team_id</code></a></td>
+    <td>Remove a connector's access and event destinations for one project environment. Other environments, the connector, and its provider installations are preserved. Preview disconnect removes destinations for every preview branch in the project. Disconnecting the last environment also releases the project-local UID. Safe to retry.</td>
+</tr>
+<tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-connector"><code>connector</code></a>, <a href="#parameter-project_id"><code>project_id</code></a></td>
@@ -186,6 +193,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="connector" /></td>
     <td><code>string</code></td>
     <td>Stable connector ID or URL-encoded team-scoped UID. Examples: `scl_abc123` or `slack%2Fmy-bot`.</td>
+</tr>
+<tr id="parameter-environment">
+    <td><CopyableCode code="environment" /></td>
+    <td><code></code></td>
+    <td>A built-in environment name or the stable env_* ID of a custom environment.</td>
 </tr>
 <tr id="parameter-project_id">
     <td><CopyableCode code="project_id" /></td>
@@ -334,11 +346,26 @@ updated_at
 ## `DELETE` examples
 
 <Tabs
-    defaultValue="delete"
+    defaultValue="delete_environment"
     values={[
+        { label: 'delete_environment', value: 'delete_environment' },
         { label: 'delete', value: 'delete' }
     ]}
 >
+<TabItem value="delete_environment">
+
+Remove a connector's access and event destinations for one project environment. Other environments, the connector, and its provider installations are preserved. Preview disconnect removes destinations for every preview branch in the project. Disconnecting the last environment also releases the project-local UID. Safe to retry.
+
+```sql
+DELETE FROM vercel.connect.connector_project_connections
+WHERE connector = '{{ connector }}' --required
+AND project_id = '{{ project_id }}' --required
+AND environment = '{{ environment }}' --required
+AND slug = '{{ slug }}'
+AND team_id = '{{ team_id }}'
+;
+```
+</TabItem>
 <TabItem value="delete">
 
 Disconnect a connector from a project.

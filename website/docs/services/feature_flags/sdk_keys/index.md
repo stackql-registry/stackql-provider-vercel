@@ -270,7 +270,7 @@ updated_at
       description: Required parameter for the sdk_keys resource.
     - name: sdk_key_type
       value: "{{ sdk_key_type }}"
-      valid_values: ['server', 'mobile', 'client']
+      valid_values: ['server']
     - name: environment
       value: "{{ environment }}"
     - name: label

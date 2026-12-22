@@ -83,6 +83,11 @@ The session was retrieved successfully.
     <td>The amount of CPU time the sandbox consumed, if available, in milliseconds. This value is only available once the sandbox is stopped, and only if it stopped successfully. (wire: activeCpuDurationMs)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="architecture" /></td>
+    <td><code>string</code></td>
+    <td>CPU architecture of the sandbox. (amd64, arm64)</td>
+</tr>
+<tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>number</code></td>
     <td>The time when the sandbox was created, in milliseconds since the epoch. (wire: createdAt)</td>
@@ -148,6 +153,11 @@ The session was retrieved successfully.
     <td>The status of the sandbox. (aborted, failed, pending, running, snapshotting, stopped, stopping) (example: running)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="stop_reason" /></td>
+    <td><code>string</code></td>
+    <td>Why the sandbox stopped: `requested` for a stop requested through the API, `snapshot` for a stop to take a snapshot, `timeout` when the sandbox reached its timeout, `exited` when its main process exited on its own, and `error` when it failed or was stopped by the platform. (error, exited, requested, snapshot, timeout) (example: requested) (wire: stopReason)</td>
+</tr>
+<tr>
     <td><CopyableCode code="stopped_at" /></td>
     <td><code>number</code></td>
     <td>The time when the sandbox was stopped, in milliseconds since the epoch. (wire: stoppedAt)</td>
@@ -166,6 +176,11 @@ The session was retrieved successfully.
     <td><CopyableCode code="vcpus" /></td>
     <td><code>number</code></td>
     <td>Number of vCPUs allocated to this sandbox.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="workload_type" /></td>
+    <td><code>string</code></td>
+    <td>The workload type of this sandbox. (sandbox, v0) (wire: workloadType)</td>
 </tr>
 </tbody>
 </table>
@@ -214,6 +229,11 @@ The list of sessions matching the request filters.
     <td>The amount of CPU time the sandbox consumed, if available, in milliseconds. This value is only available once the sandbox is stopped, and only if it stopped successfully. (wire: activeCpuDurationMs)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="architecture" /></td>
+    <td><code>string</code></td>
+    <td>CPU architecture of the sandbox. (amd64, arm64)</td>
+</tr>
+<tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>number</code></td>
     <td>The time when the sandbox was created, in milliseconds since the epoch. (wire: createdAt)</td>
@@ -279,6 +299,11 @@ The list of sessions matching the request filters.
     <td>The status of the sandbox. (aborted, failed, pending, running, snapshotting, stopped, stopping) (example: running)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="stop_reason" /></td>
+    <td><code>string</code></td>
+    <td>Why the sandbox stopped: `requested` for a stop requested through the API, `snapshot` for a stop to take a snapshot, `timeout` when the sandbox reached its timeout, `exited` when its main process exited on its own, and `error` when it failed or was stopped by the platform. (error, exited, requested, snapshot, timeout) (example: requested) (wire: stopReason)</td>
+</tr>
+<tr>
     <td><CopyableCode code="stopped_at" /></td>
     <td><code>number</code></td>
     <td>The time when the sandbox was stopped, in milliseconds since the epoch. (wire: stoppedAt)</td>
@@ -297,6 +322,11 @@ The list of sessions matching the request filters.
     <td><CopyableCode code="vcpus" /></td>
     <td><code>number</code></td>
     <td>Number of vCPUs allocated to this sandbox.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="workload_type" /></td>
+    <td><code>string</code></td>
+    <td>The workload type of this sandbox. (sandbox, v0) (wire: workloadType)</td>
 </tr>
 </tbody>
 </table>
@@ -438,6 +468,7 @@ source_snapshot_id,
 source_sandbox_name,
 aborted_at,
 active_cpu_duration_ms,
+architecture,
 created_at,
 cwd,
 duration,
@@ -451,10 +482,12 @@ runtime,
 snapshotted_at,
 started_at,
 status,
+stop_reason,
 stopped_at,
 timeout,
 updated_at,
-vcpus
+vcpus,
+workload_type
 FROM vercel.sandboxes.sessions
 WHERE session_id = '{{ session_id }}' -- required
 AND team_id = '{{ team_id }}'
@@ -474,6 +507,7 @@ source_snapshot_id,
 source_sandbox_name,
 aborted_at,
 active_cpu_duration_ms,
+architecture,
 created_at,
 cwd,
 duration,
@@ -487,10 +521,12 @@ runtime,
 snapshotted_at,
 started_at,
 status,
+stop_reason,
 stopped_at,
 timeout,
 updated_at,
-vcpus
+vcpus,
+workload_type
 FROM vercel.sandboxes.sessions
 WHERE project = '{{ project }}'
 AND name = '{{ name }}'

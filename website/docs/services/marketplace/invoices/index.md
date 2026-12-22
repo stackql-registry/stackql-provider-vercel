@@ -90,9 +90,24 @@ The following fields are returned by `SELECT` queries:
     <td>Additional memo for the invoice.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="outstanding_total" /></td>
+    <td><code>string</code></td>
+    <td>Amount still owed on the invoice, per the payment processor. Can be positive even for states "refunded" or "refund_requested", since a refund does not settle an unpaid remainder. A dollar-based decimal string. Absent when no payment data is available yet. (wire: outstandingTotal)</td>
+</tr>
+<tr>
     <td><CopyableCode code="paid_at" /></td>
     <td><code>string</code></td>
     <td>Moment the invoice was paid. ISO 8601 timestamp. (wire: paidAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="paid_total" /></td>
+    <td><code>string</code></td>
+    <td>Total amount paid and retained: payments received minus refunds applied. A dollar-based decimal string. Absent when no payment data is available yet. (wire: paidTotal)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="pending_refund_total" /></td>
+    <td><code>string</code></td>
+    <td>Requested refund amount not yet applied by the payment processor: "refundTotal" minus "refundedTotal". A dollar-based decimal string. Only present when a refund was requested or applied. (wire: pendingRefundTotal)</td>
 </tr>
 <tr>
     <td><CopyableCode code="period" /></td>
@@ -102,12 +117,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="refund_reason" /></td>
     <td><code>string</code></td>
-    <td>The reason for refund. Only applicable for states "refunded" or "refund_request". (wire: refundReason)</td>
+    <td>The reason for refund. Only present when a refund has been requested. (wire: refundReason)</td>
 </tr>
 <tr>
     <td><CopyableCode code="refund_total" /></td>
     <td><code>string</code></td>
-    <td>Refund amount. Only applicable for states "refunded" or "refund_request". A dollar-based decimal string. (wire: refundTotal)</td>
+    <td>Total refund amount requested. Only present when a refund has been requested. A dollar-based decimal string. (wire: refundTotal)</td>
 </tr>
 <tr>
     <td><CopyableCode code="refunded_at" /></td>
@@ -115,9 +130,14 @@ The following fields are returned by `SELECT` queries:
     <td>Most recent moment the invoice was refunded. ISO 8601 timestamp. (wire: refundedAt)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="refunded_total" /></td>
+    <td><code>string</code></td>
+    <td>Total refund amount applied by the payment processor, on the same pre-tax basis as "refundTotal". Counts both money returned and debt cancelled on unpaid invoices. May be lower than "refundTotal", which is the requested amount. A dollar-based decimal string. Only present when a refund was requested or applied. (wire: refundedTotal)</td>
+</tr>
+<tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>Invoice state. (draft, invoiced, notpaid, overdue, paid, pending, refund_requested, refunded, scheduled)</td>
+    <td>Invoice state. Reports the payment state of the invoice; refund progress is reported separately via "refundedTotal" and "pendingRefundTotal". The states "refunded" and "refund_requested" only appear when the payment state cannot be determined. (draft, invoiced, notpaid, overdue, paid, pending, refund_requested, refunded, scheduled)</td>
 </tr>
 <tr>
     <td><CopyableCode code="test" /></td>
@@ -127,7 +147,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="total" /></td>
     <td><code>string</code></td>
-    <td>Invoice total amount. A dollar-based decimal string.</td>
+    <td>Vercel's computed pre-tax USD invoice total (sum of cent-rounded items minus sum of cent-rounded discounts), formatted to two decimal places.</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated" /></td>
@@ -166,14 +186,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-integration_configuration_id"><code>integration_configuration_id</code></a>, <a href="#parameter-invoice_date"><code>invoice_date</code></a>, <a href="#parameter-period"><code>period</code></a>, <a href="#parameter-items"><code>items</code></a></td>
     <td></td>
-    <td>This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.&lt;br /&gt; &lt;br /&gt; Use the `credentials.access_token` we provided in the &#91;Upsert Installation&#93;(#upsert-installation) body to authorize this request. &lt;br /&gt; There are several limitations to the invoice submission:&lt;br /&gt; &lt;br /&gt; 1. A resource can only be billed once per the billing period and the billing plan.&lt;br /&gt; 2. The billing plan used to bill the resource must have been active for this resource during the billing period.&lt;br /&gt; 3. The billing plan used must be a subscription plan.&lt;br /&gt; 4. The interim usage data must be sent hourly for all types of subscriptions. See &#91;Send subscription billing and usage data&#93;(#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.&lt;br /&gt; 5. If provided, `externalId` must be unique for the installation.&lt;br /&gt;</td>
+    <td>This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.&lt;br /&gt; &lt;br /&gt; There are several limitations to the invoice submission:&lt;br /&gt; &lt;br /&gt; 1. A resource can only be billed once per the billing period and the billing plan.&lt;br /&gt; 2. The billing plan used to bill the resource must have been active for this resource during the billing period.&lt;br /&gt; 3. The billing plan used must be a subscription plan.&lt;br /&gt; 4. The interim usage data must be sent hourly for all types of subscriptions. See &#91;Send subscription billing and usage data&#93;(#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.&lt;br /&gt; 5. If provided, `externalId` must be unique for the installation.&lt;br /&gt;</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-integration_configuration_id"><code>integration_configuration_id</code></a>, <a href="#parameter-invoice_id"><code>invoice_id</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-reason"><code>reason</code></a>, <a href="#parameter-total"><code>total</code></a></td>
     <td></td>
-    <td>This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the &#91;Submit Invoice API&#93;(#submit-invoice-api).</td>
+    <td>This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the &#91;Submit Invoice API&#93;(#submit-invoice-api).&lt;br /&gt; &lt;br /&gt; We recommend identifying the invoice by the Vercel invoice ID returned when it was submitted, rather than by your own external invoice ID. The Vercel invoice ID keeps identifying the invoice if the installation changes later, for example when it is transferred to another team, while an external invoice ID can stop resolving.</td>
 </tr>
 </tbody>
 </table>
@@ -226,11 +246,15 @@ invoice_date,
 invoice_number,
 items,
 memo,
+outstanding_total,
 paid_at,
+paid_total,
+pending_refund_total,
 period,
 refund_reason,
 refund_total,
 refunded_at,
+refunded_total,
 state,
 test,
 total,
@@ -255,7 +279,7 @@ AND invoice_id = '{{ invoice_id }}' -- required
 >
 <TabItem value="create">
 
-This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.&lt;br /&gt; &lt;br /&gt; Use the `credentials.access_token` we provided in the &#91;Upsert Installation&#93;(#upsert-installation) body to authorize this request. &lt;br /&gt; There are several limitations to the invoice submission:&lt;br /&gt; &lt;br /&gt; 1. A resource can only be billed once per the billing period and the billing plan.&lt;br /&gt; 2. The billing plan used to bill the resource must have been active for this resource during the billing period.&lt;br /&gt; 3. The billing plan used must be a subscription plan.&lt;br /&gt; 4. The interim usage data must be sent hourly for all types of subscriptions. See &#91;Send subscription billing and usage data&#93;(#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.&lt;br /&gt; 5. If provided, `externalId` must be unique for the installation.&lt;br /&gt;
+This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.&lt;br /&gt; &lt;br /&gt; There are several limitations to the invoice submission:&lt;br /&gt; &lt;br /&gt; 1. A resource can only be billed once per the billing period and the billing plan.&lt;br /&gt; 2. The billing plan used to bill the resource must have been active for this resource during the billing period.&lt;br /&gt; 3. The billing plan used must be a subscription plan.&lt;br /&gt; 4. The interim usage data must be sent hourly for all types of subscriptions. See &#91;Send subscription billing and usage data&#93;(#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.&lt;br /&gt; 5. If provided, `externalId` must be unique for the installation.&lt;br /&gt;
 
 ```sql
 INSERT INTO vercel.marketplace.invoices (
@@ -325,6 +349,8 @@ validation_errors
           units: "{{ units }}"
           total: "{{ total }}"
     - name: discounts
+      description: |
+        Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items.
       value:
         - resourceId: "{{ resourceId }}"
           billingPlanId: "{{ billingPlanId }}"
@@ -339,7 +365,7 @@ validation_errors
         Set this to \`true\` if this is the final invoice for the installation. Can only be set when the installation is pending deletion.
     - name: test
       description: |
-        Test mode
+        Test mode. Creates a \`test_mi_...\` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the \`total\` field on Get Invoice (\`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}\`) and is emitted as \`invoiceTotal\` in \`marketplace.invoice.created\` (identified by the \`test_\` prefix on \`invoiceId\`). Note: \`externalId\` uniqueness is still enforced in the same namespace as live invoices for the installation.
       value:
         validate: {{ validate }}
         result: "{{ result }}"
@@ -361,7 +387,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="update">
 
-This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the [Submit Invoice API](#submit-invoice-api).
+This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the &#91;Submit Invoice API&#93;(#submit-invoice-api).&lt;br /&gt; &lt;br /&gt; We recommend identifying the invoice by the Vercel invoice ID returned when it was submitted, rather than by your own external invoice ID. The Vercel invoice ID keeps identifying the invoice if the installation changes later, for example when it is transferred to another team, while an external invoice ID can stop resolving.
 
 ```sql
 EXEC vercel.marketplace.invoices.update 

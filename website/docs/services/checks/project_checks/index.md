@@ -451,6 +451,8 @@ updated_at
       value: "{{ name }}"
     - name: is_rerequestable
       value: {{ is_rerequestable }}
+      description: |
+        Whether check runs can be manually re-requested. Git provider checks cannot be re-requested.
     - name: requires
       value: "{{ requires }}"
       valid_values: ['build-ready', 'deployment-url', 'none']
@@ -458,6 +460,8 @@ updated_at
     - name: targets
       value:
         - "{{ targets }}"
+      description: |
+        Deployment targets where this check applies. Valid values are "production", "preview", "all", or a Custom Environment ID such as "env_...". If omitted, defaults to ["production"]. "all" cannot be combined with other targets.
     - name: blocks
       value: "{{ blocks }}"
       valid_values: ['build-start', 'deployment-start', 'deployment-alias', 'deployment-promotion', 'none']
@@ -465,6 +469,9 @@ updated_at
     - name: source
       value:
         kind: "{{ kind }}"
+        integrationId: "{{ integrationId }}"
+        integrationConfigurationId: "{{ integrationConfigurationId }}"
+        resourceId: "{{ resourceId }}"
         externalResourceId: "{{ externalResourceId }}"
         webhookId: "{{ webhookId }}"
         externalCheckName: "{{ externalCheckName }}"

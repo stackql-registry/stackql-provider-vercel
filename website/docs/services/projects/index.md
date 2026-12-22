@@ -18,13 +18,14 @@ projects service documentation.
 
 :::info[Service Summary]
 
-total resources: __6__  
+total resources: __8__  
 
 :::
 
 ## Resources
 <div class="row">
 <div class="providerDocColumn">
+<a href="/services/projects/daemons/">daemons</a><br />
 <a href="/services/projects/domains/">domains</a><br />
 <a href="/services/projects/env_vars/">env_vars</a><br />
 <a href="/services/projects/projects/">projects</a>
@@ -32,6 +33,7 @@ total resources: __6__
 <div class="providerDocColumn">
 <a href="/services/projects/promote_aliases/">promote_aliases</a><br />
 <a href="/services/projects/traces/">traces</a><br />
-<a href="/services/projects/transfer_requests/">transfer_requests</a>
+<a href="/services/projects/transfer_requests/">transfer_requests</a><br />
+<a href="/services/projects/trusted_sources/">trusted_sources</a>
 </div>
 </div>

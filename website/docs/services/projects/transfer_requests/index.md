@@ -62,7 +62,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-code"><code>code</code></a></td>
     <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Accept a project transfer request initated by another team. &lt;br /&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.</td>
+    <td>Accept a project transfer request initated by another team. &lt;br /&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. &lt;br /&gt; Because the transfer is asynchronous, poll `GET /v9/projects/&#123;idOrName&#125;` in the destination team until `transferCompletedAt` has a value.</td>
 </tr>
 </tbody>
 </table>
@@ -125,6 +125,8 @@ Initiates a project transfer request from one team to another. &lt;br /&gt; Retu
 INSERT INTO vercel.projects.transfer_requests (
 callback_url,
 callback_secret,
+app_id,
+client_id,
 id_or_name,
 team_id,
 slug
@@ -132,6 +134,8 @@ slug
 SELECT 
 '{{ callback_url }}',
 '{{ callback_secret }}',
+'{{ app_id }}',
+'{{ client_id }}',
 '{{ id_or_name }}',
 '{{ team_id }}',
 '{{ slug }}'
@@ -156,6 +160,14 @@ code
       value: "{{ callback_secret }}"
       description: |
         The secret to use to sign the webhook payload with HMAC-SHA256.
+    - name: app_id
+      value: "{{ app_id }}"
+      description: |
+        The ID of the App that initiated the transfer.
+    - name: client_id
+      value: "{{ client_id }}"
+      description: |
+        Legacy alias for "appId". When both are provided they must be equal.
     - name: team_id
       value: "{{ team_id }}"
       description: The Team identifier to perform the request on behalf of.
@@ -182,7 +194,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="accept">
 
-Accept a project transfer request initated by another team. &lt;br /&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+Accept a project transfer request initated by another team. &lt;br /&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. &lt;br /&gt; Because the transfer is asynchronous, poll `GET /v9/projects/&#123;idOrName&#125;` in the destination team until `transferCompletedAt` has a value.
 
 ```sql
 EXEC vercel.projects.transfer_requests.accept 

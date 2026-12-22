@@ -50,6 +50,11 @@ The following fields are returned by `SELECT` queries:
 </thead>
 <tbody>
 <tr>
+    <td><CopyableCode code="read_only" /></td>
+    <td><code>boolean</code></td>
+    <td>Present and `true` when the token can read artifacts but cannot upload them. (false, true) (wire: readOnly)</td>
+</tr>
+<tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
     <td></td>
@@ -124,6 +129,7 @@ Check the status of Remote Caching for this principal. Returns a JSON-encoded st
 
 ```sql
 SELECT
+read_only,
 status
 FROM vercel.artifacts.artifact_status
 WHERE team_id = '{{ team_id }}'

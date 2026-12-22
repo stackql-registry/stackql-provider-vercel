@@ -96,6 +96,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-years"><code>years</code></a>, <a href="#parameter-team_id"><code>team_id</code></a></td>
     <td>Get price data for a specific domain</td>
 </tr>
+<tr>
+    <td><a href="#get_bulk"><CopyableCode code="get_bulk" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-domains"><code>domains</code></a></td>
+    <td><a href="#parameter-teamId"><code>teamId</code></a></td>
+    <td>Get price data for multiple domains in a single request.</td>
+</tr>
 </tbody>
 </table>
 
@@ -114,6 +121,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tbody>
 <tr id="parameter-domain">
     <td><CopyableCode code="domain" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr id="parameter-teamId">
+    <td><CopyableCode code="teamId" /></td>
     <td><code>string</code></td>
     <td></td>
 </tr>
@@ -152,6 +164,34 @@ FROM vercel.domains_registrar.domain_prices
 WHERE domain = '{{ domain }}' -- required
 AND years = '{{ years }}'
 AND team_id = '{{ team_id }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="get_bulk"
+    values={[
+        { label: 'get_bulk', value: 'get_bulk' }
+    ]}
+>
+<TabItem value="get_bulk">
+
+Get price data for multiple domains in a single request.
+
+```sql
+EXEC vercel.domains_registrar.domain_prices.get_bulk 
+@teamId='{{ teamId }}' 
+@@json=
+'{
+"domains": "{{ domains }}", 
+"years": {{ years }}
+}'
 ;
 ```
 </TabItem>

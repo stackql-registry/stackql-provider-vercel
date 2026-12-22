@@ -1,15 +1,15 @@
 --- 
-title: contract_commitments
+title: invocation_logs
 hide_title: false
 hide_table_of_contents: false
 keywords:
-  - contract_commitments
-  - billing
+  - invocation_logs
+  - ci
   - vercel
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: "Query, deploy and manage the contract_commitments resource in the vercel billing service using SQL"
+description: "Query, deploy and manage the invocation_logs resource in the vercel ci service using SQL"
 custom_edit_url: null
 image: /img/stackql-vercel-provider-featured-image.png
 ---
@@ -19,13 +19,13 @@ import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Creates, updates, deletes, gets or lists a <code>contract_commitments</code> resource.
+Creates, updates, deletes, gets or lists an <code>invocation_logs</code> resource.
 
 ## Overview
 <table><tbody>
-<tr><td><b>Name</b></td><td><CopyableCode code="contract_commitments" /></td></tr>
+<tr><td><b>Name</b></td><td><CopyableCode code="invocation_logs" /></td></tr>
 <tr><td><b>Type</b></td><td>Resource</td></tr>
-<tr><td><b>Id</b></td><td><CopyableCode code="vercel.billing.contract_commitments" /></td></tr>
+<tr><td><b>Id</b></td><td><CopyableCode code="vercel.ci.invocation_logs" /></td></tr>
 </tbody></table>
 
 ## Fields
@@ -40,7 +40,7 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="list">
 
-Wrapper for non-JSON response bodies (jsonl, ndjson, streamed json, octet-stream): one row carrying the raw body text.
+Successfully fetched invocation log lines.
 
 <table>
 <thead>
@@ -52,9 +52,19 @@ Wrapper for non-JSON response bodies (jsonl, ndjson, streamed json, octet-stream
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="contents" /></td>
+    <td><CopyableCode code="level" /></td>
     <td><code>string</code></td>
-    <td>Raw response body.</td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="message" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="timestamp" /></td>
+    <td><code>number</code></td>
+    <td></td>
 </tr>
 </tbody>
 </table>
@@ -79,9 +89,9 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
-    <td></td>
-    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Returns commitment allocations per contract period in FOCUS v1.3 JSONL format for a specified Vercel team. The response is streamed as newline-delimited JSON (JSONL). This endpoint is only applicable to Enterprise Vercel customers. An empty response is returned for non-Enterprise (Pro/Flex) customers.</td>
+    <td><a href="#parameter-invocation_id"><code>invocation_id</code></a>, <a href="#parameter-attempt"><code>attempt</code></a></td>
+    <td><a href="#parameter-level"><code>level</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Get Invocation Logs</td>
 </tr>
 </tbody>
 </table>
@@ -99,6 +109,21 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
+<tr id="parameter-attempt">
+    <td><CopyableCode code="attempt" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr id="parameter-invocation_id">
+    <td><CopyableCode code="invocation_id" /></td>
+    <td><code>string</code></td>
+    <td>Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/&lt;team&gt;/~/ci/&lt;id&gt;` URL).</td>
+</tr>
+<tr id="parameter-level">
+    <td><CopyableCode code="level" /></td>
+    <td><code>array</code></td>
+    <td>Only return log lines with one of these levels.</td>
+</tr>
 <tr id="parameter-slug">
     <td><CopyableCode code="slug" /></td>
     <td><code>string</code></td>
@@ -122,13 +147,18 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Returns commitment allocations per contract period in FOCUS v1.3 JSONL format for a specified Vercel team. The response is streamed as newline-delimited JSON (JSONL). This endpoint is only applicable to Enterprise Vercel customers. An empty response is returned for non-Enterprise (Pro/Flex) customers.
+Get Invocation Logs
 
 ```sql
 SELECT
-contents
-FROM vercel.billing.contract_commitments
-WHERE team_id = '{{ team_id }}'
+level,
+message,
+timestamp
+FROM vercel.ci.invocation_logs
+WHERE invocation_id = '{{ invocation_id }}' -- required
+AND attempt = '{{ attempt }}' -- required
+AND level = '{{ level }}'
+AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
 ```

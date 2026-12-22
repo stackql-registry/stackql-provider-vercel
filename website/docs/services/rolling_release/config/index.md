@@ -57,11 +57,6 @@ Project-level rolling release configuration that defines how deployments should 
     <td>Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted. (false, true) (wire: canaryResponseHeader)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="gate" /></td>
-    <td><code>object</code></td>
-    <td>Automated gating configuration. Omitted (the default) means no gating is configured, which is equivalent to `enabled: false`.</td>
-</tr>
-<tr>
     <td><CopyableCode code="stages" /></td>
     <td><code>array</code></td>
     <td>An array of all the stages required during a deployment release. Each stage defines a target percentage and advancement rules. The final stage must always have targetPercentage: 100.</td>
@@ -161,7 +156,6 @@ Get the Rolling Releases configuration for a project. The project-level config i
 ```sql
 SELECT
 canary_response_header,
-gate,
 stages,
 target
 FROM vercel.rolling_release.config

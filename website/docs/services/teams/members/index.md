@@ -105,6 +105,11 @@ The following fields are returned by `SELECT` queries:
     <td>Map with information about the members origin if they joined by requesting access. (wire: joinedFrom)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="membership_source" /></td>
+    <td><code>string</code></td>
+    <td>The source controlling this member's team access and roles. Individual permissions may have a different source. This does not replace authorization checks. (direct, organization-directory, team-directory) (wire: membershipSource)</td>
+</tr>
+<tr>
     <td><CopyableCode code="projects" /></td>
     <td><code>array</code></td>
     <td>Array of project memberships</td>
@@ -163,14 +168,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-uid"><code>uid</code></a>, <a href="#parameter-team_id"><code>team_id</code></a></td>
     <td></td>
-    <td>Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. The authenticated user must be an `OWNER` of the Team.</td>
+    <td>Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused. Once an organization no longer reads organization roles from its billing Team, a change to `OrgAdmin` or `OrgViewer` there is refused with `organization_permissions_moved`. Organization admins are managed through `/v1/organizations/:id/admin` instead.</td>
 </tr>
 <tr>
     <td><a href="#remove"><CopyableCode code="remove" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-uid"><code>uid</code></a>, <a href="#parameter-team_id"><code>team_id</code></a></td>
     <td><a href="#parameter-new_default_team_id"><code>new_default_team_id</code></a></td>
-    <td>Remove a Team Member from the Team, or dismiss a user that requested access, or leave a team. Directory Sync members can be removed when their directory email is absent or does not match the user's primary or verified secondary emails.</td>
+    <td>Remove a Team Member from the Team, or dismiss a user that requested access, or leave a team. Organization-directory-managed access must be removed through the organization's identity provider; local removal returns `organization_directory_managed`. Directory Sync members can be removed when their directory email is absent or does not match the user's primary or verified secondary emails. Removing or leaving is refused when it would leave the Team's organization without an organization admin.</td>
 </tr>
 <tr>
     <td><a href="#delete_invite"><CopyableCode code="delete_invite" /></a></td>
@@ -290,6 +295,7 @@ github,
 gitlab,
 is_enterprise_managed,
 joined_from,
+membership_source,
 projects,
 role,
 uid,
@@ -369,7 +375,7 @@ username
 >
 <TabItem value="update">
 
-Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. The authenticated user must be an `OWNER` of the Team.
+Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused. Once an organization no longer reads organization roles from its billing Team, a change to `OrgAdmin` or `OrgViewer` there is refused with `organization_permissions_moved`. Organization admins are managed through `/v1/organizations/:id/admin` instead.
 
 ```sql
 UPDATE vercel.teams.members
@@ -400,7 +406,7 @@ id;
 >
 <TabItem value="remove">
 
-Remove a Team Member from the Team, or dismiss a user that requested access, or leave a team. Directory Sync members can be removed when their directory email is absent or does not match the user's primary or verified secondary emails.
+Remove a Team Member from the Team, or dismiss a user that requested access, or leave a team. Organization-directory-managed access must be removed through the organization's identity provider; local removal returns `organization_directory_managed`. Directory Sync members can be removed when their directory email is absent or does not match the user's primary or verified secondary emails. Removing or leaving is refused when it would leave the Team's organization without an organization admin.
 
 ```sql
 DELETE FROM vercel.teams.members

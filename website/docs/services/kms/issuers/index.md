@@ -68,7 +68,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="algorithm" /></td>
     <td><code>string</code></td>
-    <td> (ES256, ES384, ES512, EdDSA, PS256, PS384, PS512, RS256, RS384, RS512)</td>
+    <td> (ES256, ES384, ES512, PS256, PS384, PS512, RS256, RS384, RS512)</td>
 </tr>
 <tr>
     <td><CopyableCode code="claims_schema" /></td>
@@ -79,6 +79,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_at" /></td>
     <td><code>string</code></td>
     <td> (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="discovery_layout" /></td>
+    <td><code>string</code></td>
+    <td> (connect, integrations, kms) (wire: discoveryLayout)</td>
 </tr>
 <tr>
     <td><CopyableCode code="managed_by" /></td>
@@ -94,6 +99,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="policies" /></td>
     <td><code>array</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="rotation_policy" /></td>
+    <td><code>object</code></td>
+    <td> (wire: rotationPolicy)</td>
 </tr>
 <tr>
     <td><CopyableCode code="signing_keys" /></td>
@@ -137,7 +147,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="algorithm" /></td>
     <td><code>string</code></td>
-    <td> (ES256, ES384, ES512, EdDSA, PS256, PS384, PS512, RS256, RS384, RS512)</td>
+    <td> (ES256, ES384, ES512, PS256, PS384, PS512, RS256, RS384, RS512)</td>
 </tr>
 <tr>
     <td><CopyableCode code="claims_schema" /></td>
@@ -148,6 +158,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_at" /></td>
     <td><code>string</code></td>
     <td> (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="discovery_layout" /></td>
+    <td><code>string</code></td>
+    <td> (connect, integrations, kms) (wire: discoveryLayout)</td>
 </tr>
 <tr>
     <td><CopyableCode code="managed_by" /></td>
@@ -163,6 +178,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="policies" /></td>
     <td><code>array</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="rotation_policy" /></td>
+    <td><code>object</code></td>
+    <td> (wire: rotationPolicy)</td>
 </tr>
 <tr>
     <td><CopyableCode code="signing_keys" /></td>
@@ -199,21 +219,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-issuer_id"><code>issuer_id</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Retrieve a single KMS issuer by its ID. Accepts either a team bearer token (existing path) or an OIDC token authorized by one of the issuer's policies (e.g. a connex-grant token). The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access.</td>
+    <td>Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies. The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-next"><code>next</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Retrieve the list of KMS issuers that belong to the authenticated team. The results are paginated.</td>
+    <td>Retrieve the paginated KMS issuers that belong to the authenticated team or organization (`orgId`).</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Create a new KMS issuer for the authenticated team. An issuer owns the asymmetric signing keys that are used to sign tokens and messages.</td>
+    <td>Create a new KMS issuer for the authenticated team, or for the team or organization identified by a Connect policy token. An issuer owns the asymmetric signing keys used to sign tokens and messages.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -234,14 +254,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-issuer_id"><code>issuer_id</code></a>, <a href="#parameter-message"><code>message</code></a></td>
     <td></td>
-    <td>Sign a raw message with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign.</td>
+    <td>Sign a raw message with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. The response `signature` is standard-base64 of the raw signature over the decoded message bytes. `keyId`, `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.</td>
 </tr>
 <tr>
     <td><a href="#sign_token"><CopyableCode code="sign_token" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-issuer_id"><code>issuer_id</code></a></td>
     <td></td>
-    <td>Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign.</td>
+    <td>Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. `keyId`, `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.</td>
 </tr>
 </tbody>
 </table>
@@ -298,7 +318,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Retrieve a single KMS issuer by its ID. Accepts either a team bearer token (existing path) or an OIDC token authorized by one of the issuer's policies (e.g. a connex-grant token). The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access.
+Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies. The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access.
 
 ```sql
 SELECT
@@ -308,9 +328,11 @@ owner_id,
 algorithm,
 claims_schema,
 created_at,
+discovery_layout,
 managed_by,
 origin,
 policies,
+rotation_policy,
 signing_keys,
 updated_at
 FROM vercel.kms.issuers
@@ -322,7 +344,7 @@ AND slug = '{{ slug }}'
 </TabItem>
 <TabItem value="list">
 
-Retrieve the list of KMS issuers that belong to the authenticated team. The results are paginated.
+Retrieve the paginated KMS issuers that belong to the authenticated team or organization (`orgId`).
 
 ```sql
 SELECT
@@ -332,9 +354,11 @@ owner_id,
 algorithm,
 claims_schema,
 created_at,
+discovery_layout,
 managed_by,
 origin,
 policies,
+rotation_policy,
 signing_keys,
 updated_at
 FROM vercel.kms.issuers
@@ -359,7 +383,7 @@ AND slug = '{{ slug }}'
 >
 <TabItem value="create">
 
-Create a new KMS issuer for the authenticated team. An issuer owns the asymmetric signing keys that are used to sign tokens and messages.
+Create a new KMS issuer for the authenticated team, or for the team or organization identified by a Connect policy token. An issuer owns the asymmetric signing keys used to sign tokens and messages.
 
 ```sql
 INSERT INTO vercel.kms.issuers (
@@ -388,9 +412,11 @@ owner_id,
 algorithm,
 claims_schema,
 created_at,
+discovery_layout,
 managed_by,
 origin,
 policies,
+rotation_policy,
 signing_keys,
 updated_at
 ;
@@ -408,7 +434,7 @@ updated_at
     - name: algorithm
       value: "{{ algorithm }}"
       description: |
-        The signing algorithm to use for the issuer. EdDSA is not accepted for new issuers.
+        The signing algorithm to use for the issuer.
       valid_values: ['RS256', 'RS384', 'RS512', 'PS256', 'PS384', 'PS512', 'ES256', 'ES384', 'ES512']
       default: RS512
     - name: claims_schema
@@ -424,6 +450,7 @@ updated_at
           - "{{ environments }}"
         tokenClaims: "{{ tokenClaims }}"
         clientId: "{{ clientId }}"
+        integrationId: "{{ integrationId }}"
     - name: import_key
       value: "{{ import_key }}"
       description: |
@@ -474,9 +501,11 @@ owner_id,
 algorithm,
 claims_schema,
 created_at,
+discovery_layout,
 managed_by,
 origin,
 policies,
+rotation_policy,
 signing_keys,
 updated_at;
 ```
@@ -520,7 +549,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="sign_message">
 
-Sign a raw message with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign.
+Sign a raw message with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. The response `signature` is standard-base64 of the raw signature over the decoded message bytes. `keyId`, `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.
 
 ```sql
 EXEC vercel.kms.issuers.sign_message 
@@ -534,7 +563,7 @@ EXEC vercel.kms.issuers.sign_message
 </TabItem>
 <TabItem value="sign_token">
 
-Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign.
+Sign a JWT with a KMS issuer's active signing key. Authenticate the request with a Vercel OIDC token in the `Authorization: Bearer` header; the issuer's policies decide which workloads are allowed to sign. `keyId`, `algorithm`, and `fingerprint` identify the signing key in the issuer's JWKS.
 
 ```sql
 EXEC vercel.kms.issuers.sign_token 

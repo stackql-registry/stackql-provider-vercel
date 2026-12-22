@@ -158,7 +158,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td><a href="#parameter-include_secrets"><code>include_secrets</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Retrieves a list of all Integration log drains that are defined for the authenticated user or team. When using an OAuth2 token, the list is limited to log drains created by the authenticated integration.</td>
 </tr>
 <tr>
@@ -195,6 +195,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
     <td>ID of the log drain to be deleted</td>
+</tr>
+<tr id="parameter-include_secrets">
+    <td><CopyableCode code="include_secrets" /></td>
+    <td><code>boolean</code></td>
+    <td>Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. (wire: includeSecrets)</td>
 </tr>
 <tr id="parameter-slug">
     <td><CopyableCode code="slug" /></td>
@@ -241,7 +246,8 @@ source,
 sources,
 url
 FROM vercel.log_drains.integration_log_drains
-WHERE team_id = '{{ team_id }}'
+WHERE include_secrets = '{{ include_secrets }}'
+AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
 ```

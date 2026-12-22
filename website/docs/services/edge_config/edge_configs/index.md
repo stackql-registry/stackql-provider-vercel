@@ -70,12 +70,7 @@ The Global Config.
 <tr>
     <td><CopyableCode code="created_by" /></td>
     <td><code>string</code></td>
-    <td>The ID of the user who created the Global Config, optional because it is not always set. (wire: createdBy)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="deleted_at" /></td>
-    <td><code>number</code></td>
-    <td> (wire: deletedAt)</td>
+    <td>The ID of the principal who created the Global Config, optional because it is not always set. (wire: createdBy)</td>
 </tr>
 <tr>
     <td><CopyableCode code="digest" /></td>
@@ -88,16 +83,6 @@ The Global Config.
     <td> (wire: itemCount)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="purpose" /></td>
-    <td><code>object</code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="schema" /></td>
-    <td><code>string</code></td>
-    <td>(opaque JSON object)</td>
-</tr>
-<tr>
     <td><CopyableCode code="size_in_bytes" /></td>
     <td><code>number</code></td>
     <td> (wire: sizeInBytes)</td>
@@ -106,16 +91,6 @@ The Global Config.
     <td><CopyableCode code="slug" /></td>
     <td><code>string</code></td>
     <td>Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).</td>
-</tr>
-<tr>
-    <td><CopyableCode code="synced_to_dynamo_at" /></td>
-    <td><code>number</code></td>
-    <td>Timestamp of when the Global Config was synced to DynamoDB initially. It is only set when syncing the entire Global Config, not when updating. (wire: syncedToDynamoAt)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="transfer" /></td>
-    <td><code>object</code></td>
-    <td>Keeps track of the current state of the Global Config while it gets transferred.</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_at" /></td>
@@ -127,7 +102,7 @@ The Global Config.
 </TabItem>
 <TabItem value="list">
 
-List of all global configs.
+A Global Config
 
 <table>
 <thead>
@@ -156,12 +131,7 @@ List of all global configs.
 <tr>
     <td><CopyableCode code="created_by" /></td>
     <td><code>string</code></td>
-    <td>The ID of the user who created the Global Config, optional because it is not always set. (wire: createdBy)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="deleted_at" /></td>
-    <td><code>number</code></td>
-    <td> (wire: deletedAt)</td>
+    <td>The ID of the principal who created the Global Config, optional because it is not always set. (wire: createdBy)</td>
 </tr>
 <tr>
     <td><CopyableCode code="digest" /></td>
@@ -174,16 +144,6 @@ List of all global configs.
     <td> (wire: itemCount)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="purpose" /></td>
-    <td><code></code></td>
-    <td></td>
-</tr>
-<tr>
-    <td><CopyableCode code="schema" /></td>
-    <td><code>string</code></td>
-    <td>(opaque JSON object)</td>
-</tr>
-<tr>
     <td><CopyableCode code="size_in_bytes" /></td>
     <td><code>number</code></td>
     <td> (wire: sizeInBytes)</td>
@@ -192,16 +152,6 @@ List of all global configs.
     <td><CopyableCode code="slug" /></td>
     <td><code>string</code></td>
     <td>Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).</td>
-</tr>
-<tr>
-    <td><CopyableCode code="synced_to_dynamo_at" /></td>
-    <td><code>number</code></td>
-    <td>Timestamp of when the Global Config was synced to DynamoDB initially. It is only set when syncing the entire Global Config, not when updating. (wire: syncedToDynamoAt)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="transfer" /></td>
-    <td><code>object</code></td>
-    <td>Keeps track of the current state of the Global Config while it gets transferred.</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_at" /></td>
@@ -316,15 +266,10 @@ id,
 owner_id,
 created_at,
 created_by,
-deleted_at,
 digest,
 item_count,
-purpose,
-schema,
 size_in_bytes,
 slug,
-synced_to_dynamo_at,
-transfer,
 updated_at
 FROM vercel.edge_config.edge_configs
 WHERE edge_config_id = '{{ edge_config_id }}' -- required
@@ -343,15 +288,10 @@ id,
 owner_id,
 created_at,
 created_by,
-deleted_at,
 digest,
 item_count,
-purpose,
-schema,
 size_in_bytes,
 slug,
-synced_to_dynamo_at,
-transfer,
 updated_at
 FROM vercel.edge_config.edge_configs
 WHERE team_id = '{{ team_id }}'
@@ -390,15 +330,10 @@ id,
 owner_id,
 created_at,
 created_by,
-deleted_at,
 digest,
 item_count,
-purpose,
-schema,
 size_in_bytes,
 slug,
-synced_to_dynamo_at,
-transfer,
 updated_at
 ;
 ```
@@ -447,15 +382,10 @@ id,
 owner_id,
 created_at,
 created_by,
-deleted_at,
 digest,
 item_count,
-purpose,
-schema,
 size_in_bytes,
 slug,
-synced_to_dynamo_at,
-transfer,
 updated_at;
 ```
 </TabItem>

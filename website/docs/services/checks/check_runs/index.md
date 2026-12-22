@@ -128,6 +128,16 @@ Check run backed by a project-level `check` definition.
     <td> (wire: createdAt)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="expectation_ref" /></td>
+    <td><code>object</code></td>
+    <td> (wire: expectationRef)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="expectation_revision" /></td>
+    <td><code>number</code></td>
+    <td>Latest aggregate revision applied to this check run. (wire: expectationRevision)</td>
+</tr>
+<tr>
     <td><CopyableCode code="external_url" /></td>
     <td><code>string</code></td>
     <td> (wire: externalUrl)</td>
@@ -148,6 +158,11 @@ Check run backed by a project-level `check` definition.
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="started_at" /></td>
+    <td><code>number</code></td>
+    <td> (wire: startedAt)</td>
+</tr>
+<tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
     <td> (completed, queued, running)</td>
@@ -156,6 +171,11 @@ Check run backed by a project-level `check` definition.
     <td><CopyableCode code="targets" /></td>
     <td><code>array</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="task_summary" /></td>
+    <td><code>object</code></td>
+    <td> (wire: taskSummary)</td>
 </tr>
 <tr>
     <td><CopyableCode code="timeout" /></td>
@@ -328,12 +348,16 @@ completed_at,
 conclusion,
 conclusion_text,
 created_at,
+expectation_ref,
+expectation_revision,
 external_url,
 output,
 requires,
 source,
+started_at,
 status,
 targets,
+task_summary,
 timeout,
 updated_at
 FROM vercel.checks.check_runs
@@ -399,12 +423,16 @@ completed_at,
 conclusion,
 conclusion_text,
 created_at,
+expectation_ref,
+expectation_revision,
 external_url,
 output,
 requires,
 source,
+started_at,
 status,
 targets,
+task_summary,
 timeout,
 updated_at
 ;
@@ -474,12 +502,16 @@ completed_at,
 conclusion,
 conclusion_text,
 created_at,
+expectation_ref,
+expectation_revision,
 external_url,
 output,
 requires,
 source,
+started_at,
 status,
 targets,
+task_summary,
 timeout,
 updated_at;
 ```

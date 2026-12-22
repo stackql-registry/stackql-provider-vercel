@@ -82,6 +82,13 @@ The following methods are available for this resource:
     <td>Get availability for a specific domain. If the domain is available, it can be purchased using the &#91;Buy a domain&#93;(https:​//vercel.com/docs/rest-api/reference/endpoints/domains-registrar/buy-a-domain) endpoint or the &#91;Buy multiple domains&#93;(https:​//vercel.com/docs/rest-api/reference/endpoints/domains-registrar/buy-multiple-domains) endpoint.</td>
 </tr>
 <tr>
+    <td><a href="#search"><CopyableCode code="search" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-domains"><code>domains</code></a></td>
+    <td><a href="#parameter-teamId"><code>teamId</code></a></td>
+    <td>Start domain research here. Get registration availability and pricing for 1–200 exact domain names. Returns results in input order, with registration and renewal prices in USD for available domains. No authentication required.</td>
+</tr>
+<tr>
     <td><a href="#get_bulk"><CopyableCode code="get_bulk" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-domains"><code>domains</code></a></td>
@@ -151,11 +158,26 @@ AND team_id = '{{ team_id }}'
 EXEC variables use wire (API) names.
 
 <Tabs
-    defaultValue="get_bulk"
+    defaultValue="search"
     values={[
+        { label: 'search', value: 'search' },
         { label: 'get_bulk', value: 'get_bulk' }
     ]}
 >
+<TabItem value="search">
+
+Start domain research here. Get registration availability and pricing for 1–200 exact domain names. Returns results in input order, with registration and renewal prices in USD for available domains. No authentication required.
+
+```sql
+EXEC vercel.domains_registrar.domain_availability.search 
+@teamId='{{ teamId }}' 
+@@json=
+'{
+"domains": "{{ domains }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="get_bulk">
 
 Get availability for multiple domains. If the domains are available, they can be purchased using the [Buy a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/buy-a-domain) endpoint or the [Buy multiple domains](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/buy-multiple-domains) endpoint.

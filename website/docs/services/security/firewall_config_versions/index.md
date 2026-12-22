@@ -67,6 +67,11 @@ If the firewall configuration includes a [custom managed ruleset](https://vercel
     <td> (false, true) (wire: botIdEnabled)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="bot_id_routes" /></td>
+    <td><code>array</code></td>
+    <td> (wire: botIdRoutes)</td>
+</tr>
+<tr>
     <td><CopyableCode code="changes" /></td>
     <td><code>array</code></td>
     <td></td>
@@ -157,14 +162,14 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-config_version"><code>config_version</code></a></td>
-    <td></td>
+    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Promotes a draft WAF config to an active config</td>
 </tr>
 <tr>
     <td><a href="#activate"><CopyableCode code="activate" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-config_version"><code>config_version</code></a></td>
-    <td></td>
+    <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Promotes a draft WAF config to an active config</td>
 </tr>
 </tbody>
@@ -198,6 +203,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Team slug to perform the request on behalf of.</td>
 </tr>
+<tr id="parameter-teamId">
+    <td><CopyableCode code="teamId" /></td>
+    <td><code>string</code></td>
+    <td>The Team identifier to perform the request on behalf of.</td>
+</tr>
 <tr id="parameter-team_id">
     <td><CopyableCode code="team_id" /></td>
     <td><code>string</code></td>
@@ -223,6 +233,7 @@ SELECT
 id,
 owner_id,
 bot_id_enabled,
+bot_id_routes,
 changes,
 conditions,
 crs,
@@ -261,6 +272,8 @@ Promotes a draft WAF config to an active config
 ```sql
 DELETE FROM vercel.security.firewall_config_versions
 WHERE config_version = '{{ config_version }}' --required
+AND team_id = '{{ team_id }}'
+AND slug = '{{ slug }}'
 ;
 ```
 </TabItem>
@@ -283,7 +296,9 @@ Promotes a draft WAF config to an active config
 
 ```sql
 EXEC vercel.security.firewall_config_versions.activate 
-@config_version='{{ config_version }}' --required
+@config_version='{{ config_version }}' --required, 
+@teamId='{{ teamId }}', 
+@slug='{{ slug }}'
 ;
 ```
 </TabItem>

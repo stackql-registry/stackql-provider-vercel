@@ -24,8 +24,8 @@ Query, provision and operate the Vercel platform using SQL - projects, deploymen
 
 :::info[Provider Summary] 
 
-total services: __38__  
-total resources: __172__  
+total services: __42__  
+total resources: __223__  
 source project: __[stackql-provider-vercel](https://github.com/stackql-registry/stackql-provider-vercel)__  
 
 :::
@@ -293,12 +293,14 @@ EXEC vercel.projects.projects.unpause @project_id = 'prj_xxxxxxxxxxxxxxxxxxxxxxx
 <a href="/services/bulk_redirects/">bulk_redirects</a><br />
 <a href="/services/certs/">certs</a><br />
 <a href="/services/checks/">checks</a><br />
+<a href="/services/ci/">ci</a><br />
 <a href="/services/connect/">connect</a><br />
 <a href="/services/deployments/">deployments</a><br />
 <a href="/services/dns/">dns</a><br />
 <a href="/services/domains/">domains</a><br />
 <a href="/services/domains_registrar/">domains_registrar</a><br />
 <a href="/services/drains/">drains</a><br />
+<a href="/services/drives/">drives</a><br />
 <a href="/services/edge_cache/">edge_cache</a><br />
 <a href="/services/edge_config/">edge_config</a><br />
 <a href="/services/environments/">environments</a><br />
@@ -312,6 +314,8 @@ EXEC vercel.projects.projects.unpause @project_id = 'prj_xxxxxxxxxxxxxxxxxxxxxxx
 <a href="/services/microfrontends/">microfrontends</a><br />
 <a href="/services/networking/">networking</a><br />
 <a href="/services/observability/">observability</a><br />
+<a href="/services/organizations/">organizations</a><br />
+<a href="/services/perimeters/">perimeters</a><br />
 <a href="/services/project_members/">project_members</a><br />
 <a href="/services/project_routes/">project_routes</a><br />
 <a href="/services/projects/">projects</a><br />

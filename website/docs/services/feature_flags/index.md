@@ -18,7 +18,7 @@ feature_flags service documentation.
 
 :::info[Service Summary]
 
-total resources: __8__  
+total resources: __12__  
 
 :::
 
@@ -26,11 +26,15 @@ total resources: __8__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/feature_flags/deployment_flags/">deployment_flags</a><br />
+<a href="/services/feature_flags/flag_overrides/">flag_overrides</a><br />
 <a href="/services/feature_flags/flag_versions/">flag_versions</a><br />
 <a href="/services/feature_flags/flags/">flags</a><br />
-<a href="/services/feature_flags/sdk_keys/">sdk_keys</a>
+<a href="/services/feature_flags/label_counts/">label_counts</a><br />
+<a href="/services/feature_flags/labels/">labels</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/feature_flags/project_connections/">project_connections</a><br />
+<a href="/services/feature_flags/sdk_keys/">sdk_keys</a><br />
 <a href="/services/feature_flags/segments/">segments</a><br />
 <a href="/services/feature_flags/settings/">settings</a><br />
 <a href="/services/feature_flags/team_flags/">team_flags</a><br />

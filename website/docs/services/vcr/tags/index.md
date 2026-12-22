@@ -70,7 +70,7 @@ A tag pointing at an image in a Vercel Container Registry repository, enriched w
 <tr>
     <td><CopyableCode code="kind" /></td>
     <td><code>string</code></td>
-    <td>Whether the manifest is a multi-platform image index, a single-platform image manifest or an attestation. (attestation, index, manifest)</td>
+    <td>Whether the manifest is a multi-platform image index, a single-platform image manifest or an attestation. (artifact, attestation, index, manifest)</td>
 </tr>
 <tr>
     <td><CopyableCode code="manifest_digest" /></td>
@@ -95,7 +95,7 @@ A tag pointing at an image in a Vercel Container Registry repository, enriched w
 <tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
-    <td>VHS-readiness status, or `null` for a multi-platform index. (preparing, ready, unoptimized, )</td>
+    <td>VHS-readiness status, or `null` for a multi-platform index. (errored, preparing, ready, unoptimized, )</td>
 </tr>
 <tr>
     <td><CopyableCode code="tag" /></td>
@@ -164,7 +164,7 @@ A tag pointing at an image in a Vercel Container Registry repository, enriched w
 <tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
-    <td> (preparing, ready, unoptimized, )</td>
+    <td> (errored, preparing, ready, unoptimized, )</td>
 </tr>
 <tr>
     <td><CopyableCode code="tag" /></td>
@@ -234,7 +234,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project_id">
     <td><CopyableCode code="project_id" /></td>
     <td><code>string</code></td>
-    <td>Project ID. Missing or empty values return HTTP 400. (wire: projectId)</td>
+    <td>Project ID or name (slug) within the authenticated team. IDs take precedence over names. Missing or empty values return HTTP 400. (wire: projectId)</td>
 </tr>
 <tr id="parameter-tag">
     <td><CopyableCode code="tag" /></td>
@@ -244,7 +244,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-cursor">
     <td><CopyableCode code="cursor" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Opaque pagination cursor returned by a previous list response.</td>
 </tr>
 <tr id="parameter-limit">
     <td><CopyableCode code="limit" /></td>

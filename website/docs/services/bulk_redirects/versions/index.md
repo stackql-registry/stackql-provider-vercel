@@ -70,6 +70,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: createdBy)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="creator" /></td>
+    <td><code>object</code></td>
+    <td>Who created the version. Unset on versions created before it was recorded.</td>
+</tr>
+<tr>
     <td><CopyableCode code="is_live" /></td>
     <td><code>boolean</code></td>
     <td>Whether this version is currently live in production. (false, true) (wire: isLive)</td>
@@ -190,6 +195,7 @@ id,
 name,
 alias,
 created_by,
+creator,
 is_live,
 is_staging,
 key,

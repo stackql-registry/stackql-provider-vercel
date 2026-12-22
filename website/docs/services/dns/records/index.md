@@ -217,7 +217,7 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-record_id"><code>record_id</code></a></td>
-    <td></td>
+    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td></td>
 </tr>
 <tr>
@@ -238,7 +238,7 @@ The following methods are available for this resource:
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a></td>
-    <td></td>
+    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td></td>
 </tr>
 <tr>
@@ -359,6 +359,8 @@ type,
 value
 FROM vercel.dns.records
 WHERE record_id = '{{ record_id }}' -- required
+AND team_id = '{{ team_id }}'
+AND slug = '{{ slug }}'
 ;
 ```
 </TabItem>
@@ -527,6 +529,8 @@ SET
 -- No updatable properties
 WHERE 
 domain = '{{ domain }}' --required
+AND team_id = '{{ team_id}}'
+AND slug = '{{ slug}}'
 RETURNING
 record_ids;
 ```

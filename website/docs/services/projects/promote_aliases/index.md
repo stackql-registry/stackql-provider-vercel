@@ -40,6 +40,8 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="list">
 
+The aliases related to the last request of this type and whether each one has been mapped to the requested deployment.
+
 <table>
 <thead>
     <tr>
@@ -52,17 +54,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>The alias ID.</td>
 </tr>
 <tr>
     <td><CopyableCode code="alias" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>The alias hostname.</td>
 </tr>
 <tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Whether the alias has been mapped to the deployment targeted by the last request. `pending` is also returned when the project has no request of the requested type, so it does not by itself indicate a running job. (completed, failed, pending)</td>
 </tr>
 </tbody>
 </table>

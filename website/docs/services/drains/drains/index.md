@@ -77,8 +77,13 @@ The following fields are returned by `SELECT` queries:
 </tr>
 <tr>
     <td><CopyableCode code="delivery" /></td>
-    <td><code></code></td>
+    <td><code>object</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="delivery_stats" /></td>
+    <td><code>object</code></td>
+    <td>Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. (wire: deliveryStats)</td>
 </tr>
 <tr>
     <td><CopyableCode code="disabled_at" /></td>
@@ -93,7 +98,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="disabled_reason" /></td>
     <td><code>string</code></td>
-    <td> (account-plan-downgrade, disabled-by-admin, disabled-by-owner, feature-not-available, limits-exceeded) (wire: disabledReason)</td>
+    <td> (account-plan-downgrade, auto-paused-delivery-errors, disabled-by-admin, disabled-by-owner, feature-not-available, limits-exceeded) (wire: disabledReason)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="enable_auto_pause" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. (false, true) (wire: enableAutoPause)</td>
 </tr>
 <tr>
     <td><CopyableCode code="filter_v2" /></td>
@@ -104,26 +114,6 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="first_error_timestamp" /></td>
     <td><code>number</code></td>
     <td> (wire: firstErrorTimestamp)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="integration_configuration_uri" /></td>
-    <td><code>string</code></td>
-    <td> (wire: integrationConfigurationUri)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="integration_icon" /></td>
-    <td><code>string</code></td>
-    <td> (wire: integrationIcon)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="integration_website" /></td>
-    <td><code>string</code></td>
-    <td> (wire: integrationWebsite)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="project_access" /></td>
-    <td><code></code></td>
-    <td> (wire: projectAccess)</td>
 </tr>
 <tr>
     <td><CopyableCode code="project_ids" /></td>
@@ -142,7 +132,7 @@ The following fields are returned by `SELECT` queries:
 </tr>
 <tr>
     <td><CopyableCode code="source" /></td>
-    <td><code></code></td>
+    <td><code>object</code></td>
     <td></td>
 </tr>
 <tr>
@@ -200,6 +190,11 @@ The following fields are returned by `SELECT` queries:
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="delivery_stats" /></td>
+    <td><code>object</code></td>
+    <td>Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. (wire: deliveryStats)</td>
+</tr>
+<tr>
     <td><CopyableCode code="disabled_at" /></td>
     <td><code>number</code></td>
     <td> (wire: disabledAt)</td>
@@ -212,7 +207,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="disabled_reason" /></td>
     <td><code>string</code></td>
-    <td> (account-plan-downgrade, disabled-by-admin, disabled-by-owner, feature-not-available, limits-exceeded) (wire: disabledReason)</td>
+    <td> (account-plan-downgrade, auto-paused-delivery-errors, disabled-by-admin, disabled-by-owner, feature-not-available, limits-exceeded) (wire: disabledReason)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="enable_auto_pause" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. (false, true) (wire: enableAutoPause)</td>
 </tr>
 <tr>
     <td><CopyableCode code="filter_v2" /></td>
@@ -298,29 +298,29 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
-    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Get the information for a specific Drain by passing the drain id in the URL.</td>
+    <td><a href="#parameter-include_metadata"><code>include_metadata</code></a>, <a href="#parameter-include_delivery_stats"><code>include_delivery_stats</code></a>, <a href="#parameter-include_secrets"><code>include_secrets</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Get the information for a specific Drain by passing the drain id in the URL. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-include_metadata"><code>include_metadata</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Allows to retrieve the list of Drains of the authenticated team.</td>
+    <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-include_metadata"><code>include_metadata</code></a>, <a href="#parameter-include_delivery_stats"><code>include_delivery_stats</code></a>, <a href="#parameter-include_secrets"><code>include_secrets</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Allows to retrieve the list of Drains of the authenticated team. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-projects"><code>projects</code></a>, <a href="#parameter-schemas"><code>schemas</code></a></td>
-    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Create a new Drain with the provided configuration.</td>
+    <td><a href="#parameter-include_secrets"><code>include_secrets</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Create a new Drain with the provided configuration. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
-    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Update the configuration of an existing drain.</td>
+    <td><a href="#parameter-include_secrets"><code>include_secrets</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Update the configuration of an existing drain. Masked values in `delivery` that match what the API returned keep the stored values; other masked values are rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -357,10 +357,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-include_delivery_stats">
+    <td><CopyableCode code="include_delivery_stats" /></td>
+    <td><code>boolean</code></td>
+    <td>Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics. (wire: includeDeliveryStats)</td>
+</tr>
 <tr id="parameter-include_metadata">
     <td><CopyableCode code="include_metadata" /></td>
     <td><code>boolean</code></td>
     <td> (wire: includeMetadata)</td>
+</tr>
+<tr id="parameter-include_secrets">
+    <td><CopyableCode code="include_secrets" /></td>
+    <td><code>boolean</code></td>
+    <td>Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. (wire: includeSecrets)</td>
 </tr>
 <tr id="parameter-project_id">
     <td><CopyableCode code="project_id" /></td>
@@ -396,7 +406,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the information for a specific Drain by passing the drain id in the URL.
+Get the information for a specific Drain by passing the drain id in the URL. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.
 
 ```sql
 SELECT
@@ -406,15 +416,13 @@ owner_id,
 team_id,
 created_at,
 delivery,
+delivery_stats,
 disabled_at,
 disabled_by,
 disabled_reason,
+enable_auto_pause,
 filter_v2,
 first_error_timestamp,
-integration_configuration_uri,
-integration_icon,
-integration_website,
-project_access,
 project_ids,
 sampling,
 schemas,
@@ -423,6 +431,9 @@ status,
 updated_at
 FROM vercel.drains.drains
 WHERE id = '{{ id }}' -- required
+AND include_metadata = '{{ include_metadata }}'
+AND include_delivery_stats = '{{ include_delivery_stats }}'
+AND include_secrets = '{{ include_secrets }}'
 AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
@@ -430,7 +441,7 @@ AND slug = '{{ slug }}'
 </TabItem>
 <TabItem value="list">
 
-Allows to retrieve the list of Drains of the authenticated team.
+Allows to retrieve the list of Drains of the authenticated team. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.
 
 ```sql
 SELECT
@@ -440,9 +451,11 @@ owner_id,
 team_id,
 created_at,
 delivery,
+delivery_stats,
 disabled_at,
 disabled_by,
 disabled_reason,
+enable_auto_pause,
 filter_v2,
 first_error_timestamp,
 integration_configuration_uri,
@@ -458,6 +471,8 @@ updated_at
 FROM vercel.drains.drains
 WHERE project_id = '{{ project_id }}'
 AND include_metadata = '{{ include_metadata }}'
+AND include_delivery_stats = '{{ include_delivery_stats }}'
+AND include_secrets = '{{ include_secrets }}'
 AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
@@ -477,7 +492,7 @@ AND slug = '{{ slug }}'
 >
 <TabItem value="create">
 
-Create a new Drain with the provided configuration.
+Create a new Drain with the provided configuration. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.
 
 ```sql
 INSERT INTO vercel.drains.drains (
@@ -490,6 +505,8 @@ delivery,
 sampling,
 transforms,
 source,
+enable_auto_pause,
+include_secrets,
 team_id,
 slug
 )
@@ -503,6 +520,8 @@ SELECT
 '{{ sampling }}',
 '{{ transforms }}',
 '{{ source }}',
+{{ enable_auto_pause }},
+'{{ include_secrets }}',
 '{{ team_id }}',
 '{{ slug }}'
 RETURNING
@@ -512,9 +531,11 @@ owner_id,
 team_id,
 created_at,
 delivery,
+delivery_stats,
 disabled_at,
 disabled_by,
 disabled_reason,
+enable_auto_pause,
 filter_v2,
 first_error_timestamp,
 integration_configuration_uri,
@@ -557,10 +578,12 @@ updated_at
         encoding: "{{ encoding }}"
         headers: "{{ headers }}"
         secret: "{{ secret }}"
+        auth: "{{ auth }}"
         fileStructure: "{{ fileStructure }}"
         roleArn: "{{ roleArn }}"
         region: "{{ region }}"
         serverSideEncryption: "{{ serverSideEncryption }}"
+        kmsKeyId: "{{ kmsKeyId }}"
         objectAcl: "{{ objectAcl }}"
     - name: sampling
       value:
@@ -574,6 +597,14 @@ updated_at
     - name: source
       value:
         kind: "{{ kind }}"
+    - name: enable_auto_pause
+      value: {{ enable_auto_pause }}
+      description: |
+        Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to \`true\`. Failure emails are sent either way.
+    - name: include_secrets
+      value: {{ include_secrets }}
+      description: Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+      description: Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
     - name: team_id
       value: "{{ team_id }}"
       description: The Team identifier to perform the request on behalf of.
@@ -598,7 +629,7 @@ updated_at
 >
 <TabItem value="update">
 
-Update the configuration of an existing drain.
+Update the configuration of an existing drain. Masked values in `delivery` that match what the API returned keep the stored values; other masked values are rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.
 
 ```sql
 UPDATE vercel.drains.drains
@@ -612,9 +643,11 @@ delivery = '{{ delivery }}',
 sampling = '{{ sampling }}',
 transforms = '{{ transforms }}',
 status = '{{ status }}',
-source = '{{ source }}'
+source = '{{ source }}',
+enable_auto_pause = {{ enable_auto_pause }}
 WHERE 
 id = '{{ id }}' --required
+AND include_secrets = {{ include_secrets}}
 AND team_id = '{{ team_id}}'
 AND slug = '{{ slug}}'
 RETURNING
@@ -624,9 +657,11 @@ owner_id,
 team_id,
 created_at,
 delivery,
+delivery_stats,
 disabled_at,
 disabled_by,
 disabled_reason,
+enable_auto_pause,
 filter_v2,
 first_error_timestamp,
 integration_configuration_uri,

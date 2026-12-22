@@ -60,6 +60,11 @@ The following fields are returned by `SELECT` queries:
     <td>The best contact for the integration, which can change as team members and their roles change.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="contacts" /></td>
+    <td><code>array</code></td>
+    <td>Up to 3 contacts for the integration. `contact` comes first, followed by the confirmed owners of the team, longest-standing first. For a personal account, the account owner.</td>
+</tr>
+<tr>
     <td><CopyableCode code="url" /></td>
     <td><code>string</code></td>
     <td>A URL linking to the installation in the Vercel Dashboard.</td>
@@ -131,6 +136,7 @@ Fetches the best account or user’s contact info
 SELECT
 name,
 contact,
+contacts,
 url
 FROM vercel.marketplace.account_info
 WHERE integration_configuration_id = '{{ integration_configuration_id }}' -- required

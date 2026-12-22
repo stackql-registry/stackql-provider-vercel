@@ -78,6 +78,11 @@ Successful response.
     <td>Timestamp (in milliseconds) of when the token expires. (wire: expiresAt)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="kind" /></td>
+    <td><code>string</code></td>
+    <td>The user-facing kind of the token. (access-token, app, other, sign-in-session) (example: access-token)</td>
+</tr>
+<tr>
     <td><CopyableCode code="leaked_at" /></td>
     <td><code>number</code></td>
     <td>Timestamp (in milliseconds) of when the token was marked as leaked. (wire: leakedAt)</td>
@@ -159,6 +164,11 @@ Authentication token metadata.
     <td>Timestamp (in milliseconds) of when the token expires. (wire: expiresAt)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="kind" /></td>
+    <td><code>string</code></td>
+    <td>The user-facing kind of the token. (access-token, app, other, sign-in-session) (example: access-token)</td>
+</tr>
+<tr>
     <td><CopyableCode code="leaked_at" /></td>
     <td><code>number</code></td>
     <td>Timestamp (in milliseconds) of when the token was marked as leaked. (wire: leakedAt)</td>
@@ -229,7 +239,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td></td>
+    <td><a href="#parameter-kind"><code>kind</code></a>, <a href="#parameter-status"><code>status</code></a></td>
     <td>Retrieve a list of the current User's authentication tokens.</td>
 </tr>
 <tr>
@@ -243,7 +253,7 @@ The following methods are available for this resource:
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-token_id"><code>token_id</code></a></td>
-    <td></td>
+    <td><a href="#parameter-reason"><code>reason</code></a>, <a href="#parameter-logout_source"><code>logout_source</code></a></td>
     <td>Invalidate an authentication token, such that it will no longer be valid for future HTTP requests.</td>
 </tr>
 </tbody>
@@ -267,10 +277,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The identifier of the token to invalidate. The special value "current" may be supplied, which invalidates the token that the HTTP request was authenticated with.</td>
 </tr>
+<tr id="parameter-kind">
+    <td><CopyableCode code="kind" /></td>
+    <td><code>string</code></td>
+    <td>Filter by token kind. Omit or use `all` to include every kind.</td>
+</tr>
+<tr id="parameter-logout_source">
+    <td><CopyableCode code="logout_source" /></td>
+    <td><code>string</code></td>
+    <td>The product the caller is logging out of. Only applies when reason is logout and tokenId is current. (wire: logoutSource)</td>
+</tr>
+<tr id="parameter-reason">
+    <td><CopyableCode code="reason" /></td>
+    <td><code>string</code></td>
+    <td>Identifies an explicit logout for the deletion event. Only applies when tokenId is current.</td>
+</tr>
 <tr id="parameter-slug">
     <td><CopyableCode code="slug" /></td>
     <td><code>string</code></td>
     <td>The Team slug to perform the request on behalf of.</td>
+</tr>
+<tr id="parameter-status">
+    <td><CopyableCode code="status" /></td>
+    <td><code>string</code></td>
+    <td>Filter by token status. Omit or use `all` to include every status.</td>
 </tr>
 <tr id="parameter-team_id">
     <td><CopyableCode code="team_id" /></td>
@@ -300,6 +330,7 @@ name,
 active_at,
 created_at,
 expires_at,
+kind,
 leaked_at,
 leaked_url,
 origin,
@@ -324,6 +355,7 @@ name,
 active_at,
 created_at,
 expires_at,
+kind,
 leaked_at,
 leaked_url,
 origin,
@@ -333,6 +365,8 @@ scopes,
 suffix,
 type
 FROM vercel.authentication.tokens
+WHERE kind = '{{ kind }}'
+AND status = '{{ status }}'
 ;
 ```
 </TabItem>
@@ -414,6 +448,8 @@ Invalidate an authentication token, such that it will no longer be valid for fut
 ```sql
 DELETE FROM vercel.authentication.tokens
 WHERE token_id = '{{ token_id }}' --required
+AND reason = '{{ reason }}'
+AND logout_source = '{{ logout_source }}'
 ;
 ```
 </TabItem>

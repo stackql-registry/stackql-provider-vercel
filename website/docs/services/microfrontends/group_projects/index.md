@@ -90,11 +90,6 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: concurrencyBucketName)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="abuse" /></td>
-    <td><code>object</code></td>
-    <td></td>
-</tr>
-<tr>
     <td><CopyableCode code="alias" /></td>
     <td><code>array</code></td>
     <td></td>
@@ -128,6 +123,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="avatar" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="avatar_dark_mode" /></td>
+    <td><code>string</code></td>
+    <td> (wire: avatarDarkMode)</td>
 </tr>
 <tr>
     <td><CopyableCode code="blobs" /></td>
@@ -187,12 +187,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="default_resource_config" /></td>
     <td><code>object</code></td>
-    <td> (wire: defaultResourceConfig)</td>
+    <td>Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. (wire: defaultResourceConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="deployment_expiration" /></td>
     <td><code>object</code></td>
-    <td>Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. (wire: deploymentExpiration)</td>
+    <td>Deprecated. Use /v1/settings/deployment-retention instead. (wire: deploymentExpiration)</td>
 </tr>
 <tr>
     <td><CopyableCode code="deployment_policy" /></td>
@@ -235,11 +235,6 @@ The following fields are returned by `SELECT` queries:
     <td> (false, true, ) (wire: enableProductionFeedback)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="env" /></td>
-    <td><code>array</code></td>
-    <td></td>
-</tr>
-<tr>
     <td><CopyableCode code="expiration" /></td>
     <td><code></code></td>
     <td></td>
@@ -252,7 +247,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="framework" /></td>
     <td><code>string</code></td>
-    <td> (actix-web, angular, ash, astro, axum, blitzjs, brunch, bun, container, create-react-app, django, docusaurus, docusaurus-2, dojo, eleventy, elysia, ember, eve, express, factory-eve, fastapi, fasthtml, fastify, flask, gatsby, go, gridsome, h3, hexo, hono, hugo, hydrogen, ionic-angular, ionic-react, jekyll, koa, mastra, middleman, nestjs, nextjs, nitro, node, nuxtjs, parcel, polymer, preact, python, react-router, redwoodjs, remix, ruby, rust, saber, sanity, sanity-v2, sapper, scully, services, solidstart, solidstart-1, stencil, storybook, svelte, sveltekit, sveltekit-1, tanstack-start, tanstack-start-lovable, umijs, vite, vitepress, vue, vuepress, xmcp, zola, )</td>
+    <td> (actix-web, adonisjs, angular, ash, astro, axum, blitzjs, brunch, bun, container, create-react-app, django, docusaurus, docusaurus-2, dojo, eleventy, elysia, ember, eve, express, factory-eve, fastapi, fasthtml, fastify, flask, gatsby, go, gridsome, h3, hexo, hono, hugo, hydrogen, ionic-angular, ionic-react, jekyll, koa, mastra, middleman, nestjs, nextjs, nitro, node, nuxtjs, parcel, polymer, preact, python, react-router, redwoodjs, remix, ruby, rust, saber, sanity, sanity-v2, sapper, scully, services, solidstart, solidstart-1, stencil, storybook, svelte, sveltekit, sveltekit-1, tanstack-start, tanstack-start-lovable, umijs, vite, vitepress, vue, vuepress, xmcp, zola, )</td>
 </tr>
 <tr>
     <td><CopyableCode code="git_comments" /></td>
@@ -307,12 +302,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="last_alias_request" /></td>
     <td><code>object</code></td>
-    <td> (wire: lastAliasRequest)</td>
+    <td>The last promote or rollback request for the project and its job status. Only populated by `GET /v9/projects/&#123;idOrName&#125;` when called with `rollbackInfo=true`; `null` in every other response, even if a request exists. (wire: lastAliasRequest)</td>
 </tr>
 <tr>
     <td><CopyableCode code="last_rollback_target" /></td>
     <td><code>string</code></td>
-    <td>(opaque JSON object) (wire: lastRollbackTarget)</td>
+    <td>Legacy mirror of `lastAliasRequest` without `type`, kept for CLI compatibility. Only populated by `GET /v9/projects/&#123;idOrName&#125;` when called with `rollbackInfo=true`; `null` in every other response. (opaque JSON object) (wire: lastRollbackTarget)</td>
 </tr>
 <tr>
     <td><CopyableCode code="latest_deployments" /></td>
@@ -337,7 +332,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="node_version" /></td>
     <td><code>string</code></td>
-    <td> (10.x, 12.x, 14.x, 16.x, 18.x, 20.x, 22.x, 24.x, 8.10.x) (wire: nodeVersion)</td>
+    <td> (10.x, 12.x, 14.x, 16.x, 18.x, 20.x, 22.x, 24.x, 26.x, 8.10.x) (wire: nodeVersion)</td>
 </tr>
 <tr>
     <td><CopyableCode code="oidc_token_config" /></td>
@@ -361,8 +356,8 @@ The following fields are returned by `SELECT` queries:
 </tr>
 <tr>
     <td><CopyableCode code="password_protection" /></td>
-    <td><code>string</code></td>
-    <td>(opaque JSON object) (wire: passwordProtection)</td>
+    <td><code>object</code></td>
+    <td>Password protection settings returned without the secret password hash. (wire: passwordProtection)</td>
 </tr>
 <tr>
     <td><CopyableCode code="paused" /></td>
@@ -372,7 +367,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="permissions" /></td>
     <td><code>object</code></td>
-    <td></td>
+    <td>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="preview_deployment_suffix" /></td>
+    <td><code>string</code></td>
+    <td> (wire: previewDeploymentSuffix)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="preview_deployments_disabled" /></td>
+    <td><code>boolean</code></td>
+    <td> (false, true) (wire: previewDeploymentsDisabled)</td>
 </tr>
 <tr>
     <td><CopyableCode code="production_deployments_fast_lane" /></td>
@@ -397,7 +402,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="resource_config" /></td>
     <td><code>object</code></td>
-    <td> (wire: resourceConfig)</td>
+    <td>Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. (wire: resourceConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="rollback_description" /></td>
@@ -423,6 +428,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="security" /></td>
     <td><code>object</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="serverless_function_region" /></td>
+    <td><code>string</code></td>
+    <td> (wire: serverlessFunctionRegion)</td>
 </tr>
 <tr>
     <td><CopyableCode code="serverless_function_zero_config_failover" /></td>
@@ -482,7 +492,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="tier" /></td>
     <td><code>string</code></td>
-    <td> (advanced, critical, priority)</td>
+    <td> (critical, priority)</td>
 </tr>
 <tr>
     <td><CopyableCode code="tracing" /></td>
@@ -528,6 +538,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="v_0_created" /></td>
     <td><code>boolean</code></td>
     <td> (false, true) (wire: v0Created)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="vercel_flags" /></td>
+    <td><code>object</code></td>
+    <td> (wire: vercelFlags)</td>
 </tr>
 <tr>
     <td><CopyableCode code="web_analytics" /></td>
@@ -617,7 +632,6 @@ passive_connect_configuration_id,
 transfer_to_account_id,
 transferred_from_account_id,
 concurrency_bucket_name,
-abuse,
 alias,
 analytics,
 applied_cve_55182_migration,
@@ -625,6 +639,7 @@ auto_assign_custom_domains,
 auto_assign_custom_domains_updated_by,
 auto_expose_system_envs,
 avatar,
+avatar_dark_mode,
 blobs,
 build_command,
 command_for_ignoring_build_step,
@@ -646,7 +661,6 @@ enable_affected_projects_deployments,
 enable_external_rewrite_caching,
 enable_preview_feedback,
 enable_production_feedback,
-env,
 expiration,
 features,
 framework,
@@ -674,6 +688,8 @@ passport,
 password_protection,
 paused,
 permissions,
+preview_deployment_suffix,
+preview_deployments_disabled,
 production_deployments_fast_lane,
 protected_sourcemaps,
 protection_bypass,
@@ -684,6 +700,7 @@ rolling_release,
 root_directory,
 sandbox,
 security,
+serverless_function_region,
 serverless_function_zero_config_failover,
 services,
 skew_protection_allowed_domains,
@@ -705,6 +722,7 @@ updated_at,
 usage_status,
 v_0,
 v_0_created,
+vercel_flags,
 web_analytics
 FROM vercel.microfrontends.group_projects
 WHERE group_id = '{{ group_id }}' -- required

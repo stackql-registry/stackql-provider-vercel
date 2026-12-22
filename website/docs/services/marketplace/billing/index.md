@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-integration_configuration_id"><code>integration_configuration_id</code></a>, <a href="#parameter-timestamp"><code>timestamp</code></a>, <a href="#parameter-eod"><code>eod</code></a>, <a href="#parameter-period"><code>period</code></a>, <a href="#parameter-billing"><code>billing</code></a>, <a href="#parameter-usage"><code>usage</code></a></td>
     <td></td>
-    <td>Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour. &lt;br /&gt; Use the `credentials.access_token` we provided in the &#91;Upsert Installation&#93;(#upsert-installation) body to authorize this request.</td>
+    <td>Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour.</td>
 </tr>
 <tr>
     <td><a href="#submit_prepayment_balances"><CopyableCode code="submit_prepayment_balances" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-integration_configuration_id"><code>integration_configuration_id</code></a>, <a href="#parameter-timestamp"><code>timestamp</code></a>, <a href="#parameter-balances"><code>balances</code></a></td>
     <td></td>
-    <td>Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour. &lt;br /&gt; Use the `credentials.access_token` we provided in the &#91;Upsert Installation&#93;(#upsert-installation) body to authorize this request.</td>
+    <td>Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour.</td>
 </tr>
 </tbody>
 </table>
@@ -101,7 +101,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="submit">
 
-Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour. &lt;br /&gt; Use the `credentials.access_token` we provided in the &#91;Upsert Installation&#93;(#upsert-installation) body to authorize this request.
+Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour.
 
 ```sql
 EXEC vercel.marketplace.billing.submit 
@@ -119,7 +119,7 @@ EXEC vercel.marketplace.billing.submit
 </TabItem>
 <TabItem value="submit_prepayment_balances">
 
-Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour. &lt;br /&gt; Use the `credentials.access_token` we provided in the &#91;Upsert Installation&#93;(#upsert-installation) body to authorize this request.
+Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour.
 
 ```sql
 EXEC vercel.marketplace.billing.submit_prepayment_balances 

@@ -210,7 +210,6 @@ Update feature flag settings for a project.
 ```sql
 UPDATE vercel.feature_flags.settings
 SET 
-enabled = {{ enabled }},
 entities = '{{ entities }}',
 environments = '{{ environments }}'
 WHERE 

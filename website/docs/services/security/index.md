@@ -18,7 +18,7 @@ security service documentation.
 
 :::info[Service Summary]
 
-total resources: __6__  
+total resources: __13__  
 
 :::
 
@@ -27,11 +27,18 @@ total resources: __6__
 <div class="providerDocColumn">
 <a href="/services/security/attack_challenge_mode/">attack_challenge_mode</a><br />
 <a href="/services/security/attack_status/">attack_status</a><br />
-<a href="/services/security/firewall_bypass/">firewall_bypass</a>
-</div>
-<div class="providerDocColumn">
+<a href="/services/security/firewall_bypass/">firewall_bypass</a><br />
 <a href="/services/security/firewall_config/">firewall_config</a><br />
 <a href="/services/security/firewall_config_versions/">firewall_config_versions</a><br />
-<a href="/services/security/firewall_events/">firewall_events</a>
+<a href="/services/security/firewall_events/">firewall_events</a><br />
+<a href="/services/security/firewall_events_summary/">firewall_events_summary</a>
+</div>
+<div class="providerDocColumn">
+<a href="/services/security/page_integrity_config/">page_integrity_config</a><br />
+<a href="/services/security/page_integrity_connect_src_suggestions/">page_integrity_connect_src_suggestions</a><br />
+<a href="/services/security/page_integrity_items/">page_integrity_items</a><br />
+<a href="/services/security/page_integrity_script_src_suggestions/">page_integrity_script_src_suggestions</a><br />
+<a href="/services/security/team_firewall_config/">team_firewall_config</a><br />
+<a href="/services/security/team_firewall_config_versions/">team_firewall_config_versions</a>
 </div>
 </div>

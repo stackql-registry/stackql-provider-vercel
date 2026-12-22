@@ -40,6 +40,8 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="get">
 
+The requested store.
+
 <table>
 <thead>
     <tr>
@@ -49,6 +51,51 @@ The following fields are returned by `SELECT` queries:
     </tr>
 </thead>
 <tbody>
+<tr>
+    <td><CopyableCode code="id" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="name" /></td>
+    <td><code>string</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="owner_id" /></td>
+    <td><code>string</code></td>
+    <td> (wire: ownerId)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="billing_state" /></td>
+    <td><code>string</code></td>
+    <td> (active, suspended) (wire: billingState)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="created_at" /></td>
+    <td><code>number</code></td>
+    <td> (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="inactive_deletes_at" /></td>
+    <td><code>number</code></td>
+    <td> (wire: inactiveDeletesAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="locked" /></td>
+    <td><code>boolean</code></td>
+    <td> (false, true)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="locked_updated_at" /></td>
+    <td><code>number</code></td>
+    <td> (wire: lockedUpdatedAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="locked_updated_by" /></td>
+    <td><code>string</code></td>
+    <td> (wire: lockedUpdatedBy)</td>
+</tr>
 <tr>
     <td><CopyableCode code="project_filter" /></td>
     <td><code>object</code></td>
@@ -68,6 +115,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="total_connected_projects" /></td>
     <td><code>number</code></td>
     <td> (wire: totalConnectedProjects)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="type" /></td>
+    <td><code>string</code></td>
+    <td> (blob, edge-config, integration, postgres, redis)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="updated_at" /></td>
+    <td><code>number</code></td>
+    <td> (wire: updatedAt)</td>
 </tr>
 <tr>
     <td><CopyableCode code="usage_quota_exceeded" /></td>
@@ -98,21 +155,21 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
-    <td><a href="#parameter-skip-metadata"><code>skip-metadata</code></a>, <a href="#parameter-include-guides"><code>include-guides</code></a></td>
+    <td><a href="#parameter-skip-metadata"><code>skip-metadata</code></a>, <a href="#parameter-include-guides"><code>include-guides</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#create_blob"><CopyableCode code="create_blob" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
-    <td></td>
+    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td></td>
 </tr>
 <tr>
     <td><a href="#delete_blob"><CopyableCode code="delete_blob" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
-    <td></td>
+    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td></td>
 </tr>
 </tbody>
@@ -146,6 +203,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td></td>
 </tr>
+<tr id="parameter-slug">
+    <td><CopyableCode code="slug" /></td>
+    <td><code>string</code></td>
+    <td>The Team slug to perform the request on behalf of.</td>
+</tr>
+<tr id="parameter-team_id">
+    <td><CopyableCode code="team_id" /></td>
+    <td><code>string</code></td>
+    <td>The Team identifier to perform the request on behalf of. (wire: teamId)</td>
+</tr>
 </tbody>
 </table>
 
@@ -159,19 +226,32 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-No description available.
+The requested store.
 
 ```sql
 SELECT
+id,
+name,
+owner_id,
+billing_state,
+created_at,
+inactive_deletes_at,
+locked,
+locked_updated_at,
+locked_updated_by,
 project_filter,
 projects_metadata,
 status,
 total_connected_projects,
+type,
+updated_at,
 usage_quota_exceeded
 FROM vercel.storage.stores
 WHERE id = '{{ id }}' -- required
 AND skip-metadata = '{{ skip-metadata }}'
 AND include-guides = '{{ include-guides }}'
+AND team_id = '{{ team_id }}'
+AND slug = '{{ slug }}'
 ;
 ```
 </TabItem>
@@ -196,13 +276,17 @@ INSERT INTO vercel.storage.stores (
 name,
 region,
 access,
-project_id
+project_id,
+team_id,
+slug
 )
 SELECT 
 '{{ name }}' /* required */,
 '{{ region }}',
 '{{ access }}',
-'{{ project_id }}'
+'{{ project_id }}',
+'{{ team_id }}',
+'{{ slug }}'
 RETURNING
 store
 ;
@@ -215,6 +299,8 @@ store
   props:
     - name: name
       value: "{{ name }}"
+      description: |
+        Name of the Blob store. It must be 5 to 70 characters long and unique within the team, ignoring case.
     - name: region
       value: "{{ region }}"
       valid_values: ['arn1', 'bom1', 'cdg1', 'cle1', 'cpt1', 'dub1', 'dxb1', 'fra1', 'gru1', 'hkg1', 'hnd1', 'iad1', 'icn1', 'kix1', 'lhr1', 'pdx1', 'sfo1', 'sin1', 'syd1', 'yul1']
@@ -224,6 +310,16 @@ store
       default: public
     - name: project_id
       value: "{{ project_id }}"
+      description: |
+        ID of a project to connect to the new store in the Production, Preview, and Development environments. This connection adds the Blob environment variables of the store to the project. To see the connection, call \`GET /storage/stores/{id}\` with the ID of the new store and read \`projectsMetadata\`.
+    - name: team_id
+      value: "{{ team_id }}"
+      description: The Team identifier to perform the request on behalf of.
+      description: The Team identifier to perform the request on behalf of.
+    - name: slug
+      value: "{{ slug }}"
+      description: The Team slug to perform the request on behalf of.
+      description: The Team slug to perform the request on behalf of.
 `}</CodeBlock>
 
 </TabItem>
@@ -245,6 +341,8 @@ No description available.
 ```sql
 DELETE FROM vercel.storage.stores
 WHERE id = '{{ id }}' --required
+AND team_id = '{{ team_id }}'
+AND slug = '{{ slug }}'
 ;
 ```
 </TabItem>

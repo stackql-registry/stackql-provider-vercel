@@ -18,7 +18,7 @@ rolling_release service documentation.
 
 :::info[Service Summary]
 
-total resources: __3__  
+total resources: __4__  
 
 :::
 
@@ -29,6 +29,7 @@ total resources: __3__
 <a href="/services/rolling_release/config/">config</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/rolling_release/health_checks/">health_checks</a><br />
 <a href="/services/rolling_release/rolling_releases/">rolling_releases</a>
 </div>
 </div>

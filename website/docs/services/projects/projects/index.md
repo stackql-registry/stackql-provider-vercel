@@ -93,11 +93,6 @@ The project information
     <td> (wire: concurrencyBucketName)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="abuse" /></td>
-    <td><code>object</code></td>
-    <td></td>
-</tr>
-<tr>
     <td><CopyableCode code="alias" /></td>
     <td><code>array</code></td>
     <td></td>
@@ -131,6 +126,11 @@ The project information
     <td><CopyableCode code="avatar" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="avatar_dark_mode" /></td>
+    <td><code>string</code></td>
+    <td> (wire: avatarDarkMode)</td>
 </tr>
 <tr>
     <td><CopyableCode code="blobs" /></td>
@@ -190,12 +190,12 @@ The project information
 <tr>
     <td><CopyableCode code="default_resource_config" /></td>
     <td><code>object</code></td>
-    <td> (wire: defaultResourceConfig)</td>
+    <td>Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. (wire: defaultResourceConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="deployment_expiration" /></td>
     <td><code>object</code></td>
-    <td>Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. (wire: deploymentExpiration)</td>
+    <td>Deprecated. Use /v1/settings/deployment-retention instead. (wire: deploymentExpiration)</td>
 </tr>
 <tr>
     <td><CopyableCode code="deployment_policy" /></td>
@@ -255,7 +255,7 @@ The project information
 <tr>
     <td><CopyableCode code="framework" /></td>
     <td><code>string</code></td>
-    <td> (actix-web, angular, ash, astro, axum, blitzjs, brunch, bun, container, create-react-app, django, docusaurus, docusaurus-2, dojo, eleventy, elysia, ember, eve, express, factory-eve, fastapi, fasthtml, fastify, flask, gatsby, go, gridsome, h3, hexo, hono, hugo, hydrogen, ionic-angular, ionic-react, jekyll, koa, mastra, middleman, nestjs, nextjs, nitro, node, nuxtjs, parcel, polymer, preact, python, react-router, redwoodjs, remix, ruby, rust, saber, sanity, sanity-v2, sapper, scully, services, solidstart, solidstart-1, stencil, storybook, svelte, sveltekit, sveltekit-1, tanstack-start, tanstack-start-lovable, umijs, vite, vitepress, vue, vuepress, xmcp, zola, )</td>
+    <td> (actix-web, adonisjs, angular, ash, astro, axum, blitzjs, brunch, bun, container, create-react-app, django, docusaurus, docusaurus-2, dojo, eleventy, elysia, ember, eve, express, factory-eve, fastapi, fasthtml, fastify, flask, gatsby, go, gridsome, h3, hexo, hono, hugo, hydrogen, ionic-angular, ionic-react, jekyll, koa, mastra, middleman, nestjs, nextjs, nitro, node, nuxtjs, parcel, polymer, preact, python, react-router, redwoodjs, remix, ruby, rust, saber, sanity, sanity-v2, sapper, scully, services, solidstart, solidstart-1, stencil, storybook, svelte, sveltekit, sveltekit-1, tanstack-start, tanstack-start-lovable, umijs, vite, vitepress, vue, vuepress, xmcp, zola, )</td>
 </tr>
 <tr>
     <td><CopyableCode code="git_comments" /></td>
@@ -315,12 +315,12 @@ The project information
 <tr>
     <td><CopyableCode code="last_alias_request" /></td>
     <td><code>object</code></td>
-    <td> (wire: lastAliasRequest)</td>
+    <td>The last promote or rollback request for the project and its job status. Only populated by `GET /v9/projects/&#123;idOrName&#125;` when called with `rollbackInfo=true`; `null` in every other response, even if a request exists. (wire: lastAliasRequest)</td>
 </tr>
 <tr>
     <td><CopyableCode code="last_rollback_target" /></td>
     <td><code>string</code></td>
-    <td>(opaque JSON object) (wire: lastRollbackTarget)</td>
+    <td>Legacy mirror of `lastAliasRequest` without `type`, kept for CLI compatibility. Only populated by `GET /v9/projects/&#123;idOrName&#125;` when called with `rollbackInfo=true`; `null` in every other response. (opaque JSON object) (wire: lastRollbackTarget)</td>
 </tr>
 <tr>
     <td><CopyableCode code="latest_deployments" /></td>
@@ -345,7 +345,7 @@ The project information
 <tr>
     <td><CopyableCode code="node_version" /></td>
     <td><code>string</code></td>
-    <td> (10.x, 12.x, 14.x, 16.x, 18.x, 20.x, 22.x, 24.x, 8.10.x) (wire: nodeVersion)</td>
+    <td> (10.x, 12.x, 14.x, 16.x, 18.x, 20.x, 22.x, 24.x, 26.x, 8.10.x) (wire: nodeVersion)</td>
 </tr>
 <tr>
     <td><CopyableCode code="oidc_token_config" /></td>
@@ -369,8 +369,8 @@ The project information
 </tr>
 <tr>
     <td><CopyableCode code="password_protection" /></td>
-    <td><code>string</code></td>
-    <td>(opaque JSON object) (wire: passwordProtection)</td>
+    <td><code>object</code></td>
+    <td>Password protection settings returned without the secret password hash. (wire: passwordProtection)</td>
 </tr>
 <tr>
     <td><CopyableCode code="paused" /></td>
@@ -380,7 +380,17 @@ The project information
 <tr>
     <td><CopyableCode code="permissions" /></td>
     <td><code>object</code></td>
-    <td></td>
+    <td>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="preview_deployment_suffix" /></td>
+    <td><code>string</code></td>
+    <td> (wire: previewDeploymentSuffix)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="preview_deployments_disabled" /></td>
+    <td><code>boolean</code></td>
+    <td> (false, true) (wire: previewDeploymentsDisabled)</td>
 </tr>
 <tr>
     <td><CopyableCode code="production_deployments_fast_lane" /></td>
@@ -405,7 +415,7 @@ The project information
 <tr>
     <td><CopyableCode code="resource_config" /></td>
     <td><code>object</code></td>
-    <td> (wire: resourceConfig)</td>
+    <td>Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. (wire: resourceConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="rollback_description" /></td>
@@ -431,6 +441,11 @@ The project information
     <td><CopyableCode code="security" /></td>
     <td><code>object</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="serverless_function_region" /></td>
+    <td><code>string</code></td>
+    <td> (wire: serverlessFunctionRegion)</td>
 </tr>
 <tr>
     <td><CopyableCode code="serverless_function_zero_config_failover" /></td>
@@ -490,7 +505,7 @@ The project information
 <tr>
     <td><CopyableCode code="tier" /></td>
     <td><code>string</code></td>
-    <td> (advanced, critical, priority)</td>
+    <td> (critical, priority)</td>
 </tr>
 <tr>
     <td><CopyableCode code="tracing" /></td>
@@ -538,6 +553,11 @@ The project information
     <td> (false, true) (wire: v0Created)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="vercel_flags" /></td>
+    <td><code>object</code></td>
+    <td> (wire: vercelFlags)</td>
+</tr>
+<tr>
     <td><CopyableCode code="web_analytics" /></td>
     <td><code>object</code></td>
     <td> (wire: webAnalytics)</td>
@@ -580,11 +600,6 @@ The project information
     <td><CopyableCode code="transferred_from_account_id" /></td>
     <td><code>string</code></td>
     <td> (wire: transferredFromAccountId)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="abuse" /></td>
-    <td><code>object</code></td>
-    <td></td>
 </tr>
 <tr>
     <td><CopyableCode code="alias" /></td>
@@ -644,7 +659,7 @@ The project information
 <tr>
     <td><CopyableCode code="deployment_expiration" /></td>
     <td><code>object</code></td>
-    <td>Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. (wire: deploymentExpiration)</td>
+    <td>Deprecated. Use /v1/settings/deployment-retention instead. (wire: deploymentExpiration)</td>
 </tr>
 <tr>
     <td><CopyableCode code="dev_command" /></td>
@@ -662,9 +677,14 @@ The project information
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="expiration" /></td>
+    <td><code></code></td>
+    <td></td>
+</tr>
+<tr>
     <td><CopyableCode code="framework" /></td>
     <td><code>string</code></td>
-    <td> (actix-web, angular, ash, astro, axum, blitzjs, brunch, bun, container, create-react-app, django, docusaurus, docusaurus-2, dojo, eleventy, elysia, ember, eve, express, factory-eve, fastapi, fasthtml, fastify, flask, gatsby, go, gridsome, h3, hexo, hono, hugo, hydrogen, ionic-angular, ionic-react, jekyll, koa, mastra, middleman, nestjs, nextjs, nitro, node, nuxtjs, parcel, polymer, preact, python, react-router, redwoodjs, remix, ruby, rust, saber, sanity, sanity-v2, sapper, scully, services, solidstart, solidstart-1, stencil, storybook, svelte, sveltekit, sveltekit-1, tanstack-start, tanstack-start-lovable, umijs, vite, vitepress, vue, vuepress, xmcp, zola, )</td>
+    <td> (actix-web, adonisjs, angular, ash, astro, axum, blitzjs, brunch, bun, container, create-react-app, django, docusaurus, docusaurus-2, dojo, eleventy, elysia, ember, eve, express, factory-eve, fastapi, fasthtml, fastify, flask, gatsby, go, gridsome, h3, hexo, hono, hugo, hydrogen, ionic-angular, ionic-react, jekyll, koa, mastra, middleman, nestjs, nextjs, nitro, node, nuxtjs, parcel, polymer, preact, python, react-router, redwoodjs, remix, ruby, rust, saber, sanity, sanity-v2, sapper, scully, services, solidstart, solidstart-1, stencil, storybook, svelte, sveltekit, sveltekit-1, tanstack-start, tanstack-start-lovable, umijs, vite, vitepress, vue, vuepress, xmcp, zola, )</td>
 </tr>
 <tr>
     <td><CopyableCode code="git_comments" /></td>
@@ -719,7 +739,7 @@ The project information
 <tr>
     <td><CopyableCode code="node_version" /></td>
     <td><code>string</code></td>
-    <td> (10.x, 12.x, 14.x, 16.x, 18.x, 20.x, 22.x, 24.x, 8.10.x) (wire: nodeVersion)</td>
+    <td> (10.x, 12.x, 14.x, 16.x, 18.x, 20.x, 22.x, 24.x, 26.x, 8.10.x) (wire: nodeVersion)</td>
 </tr>
 <tr>
     <td><CopyableCode code="oidc_token_config" /></td>
@@ -749,7 +769,7 @@ The project information
 <tr>
     <td><CopyableCode code="resource_config" /></td>
     <td><code>object</code></td>
-    <td> (wire: resourceConfig)</td>
+    <td>Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. (wire: resourceConfig)</td>
 </tr>
 <tr>
     <td><CopyableCode code="rolling_release" /></td>
@@ -804,7 +824,7 @@ The project information
 <tr>
     <td><CopyableCode code="tier" /></td>
     <td><code>string</code></td>
-    <td> (advanced, critical, priority)</td>
+    <td> (critical, priority)</td>
 </tr>
 <tr>
     <td><CopyableCode code="transfer_completed_at" /></td>
@@ -855,14 +875,14 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id_or_name"><code>id_or_name</code></a></td>
-    <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td><a href="#parameter-rollback_info"><code>rollback_info</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Get the information for a specific project by passing either the project `id` or `name` in the URL.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-from"><code>from</code></a>, <a href="#parameter-git_fork_protection"><code>git_fork_protection</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-search"><code>search</code></a>, <a href="#parameter-repo"><code>repo</code></a>, <a href="#parameter-repo_id"><code>repo_id</code></a>, <a href="#parameter-repo_url"><code>repo_url</code></a>, <a href="#parameter-exclude_repos"><code>exclude_repos</code></a>, <a href="#parameter-edge_config_id"><code>edge_config_id</code></a>, <a href="#parameter-edge_config_token_id"><code>edge_config_token_id</code></a>, <a href="#parameter-deprecated"><code>deprecated</code></a>, <a href="#parameter-elastic_concurrency_enabled"><code>elastic_concurrency_enabled</code></a>, <a href="#parameter-static_ips_enabled"><code>static_ips_enabled</code></a>, <a href="#parameter-build_machine_types"><code>build_machine_types</code></a>, <a href="#parameter-build_queue_configuration"><code>build_queue_configuration</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td><a href="#parameter-from"><code>from</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a>, <a href="#parameter-git_fork_protection"><code>git_fork_protection</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-search"><code>search</code></a>, <a href="#parameter-ids"><code>ids</code></a>, <a href="#parameter-repo"><code>repo</code></a>, <a href="#parameter-repo_id"><code>repo_id</code></a>, <a href="#parameter-repo_url"><code>repo_url</code></a>, <a href="#parameter-exclude_repos"><code>exclude_repos</code></a>, <a href="#parameter-edge_config_id"><code>edge_config_id</code></a>, <a href="#parameter-edge_config_token_id"><code>edge_config_token_id</code></a>, <a href="#parameter-deprecated"><code>deprecated</code></a>, <a href="#parameter-elastic_concurrency_enabled"><code>elastic_concurrency_enabled</code></a>, <a href="#parameter-static_ips_enabled"><code>static_ips_enabled</code></a>, <a href="#parameter-build_machine_types"><code>build_machine_types</code></a>, <a href="#parameter-build_queue_configuration"><code>build_queue_configuration</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Allows to retrieve the list of projects of the authenticated user or team. The list will be paginated and the provided query parameters allow filtering the returned projects.</td>
 </tr>
 <tr>
@@ -898,7 +918,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id_or_name"><code>id_or_name</code></a>, <a href="#parameter-value"><code>value</code></a></td>
     <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.</td>
+    <td>Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. By default, also clears `avatarDarkMode` so the uploaded image is used in both themes until a later deployment detects a dark icon. An explicit colorScheme updates only that variant. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.</td>
+</tr>
+<tr>
+    <td><a href="#delete_avatar"><CopyableCode code="delete_avatar" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-id_or_name"><code>id_or_name</code></a></td>
+    <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>Remove the avatar of the project identified by `idOrName`. By default, removes both light and dark variants. An explicit colorScheme removes only that variant. The next production deploy can run auto-detection again. Does not delete the stored image.</td>
 </tr>
 <tr>
     <td><a href="#update_protection_bypass"><CopyableCode code="update_protection_bypass" /></a></td>
@@ -933,7 +960,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-deployment_id"><code>deployment_id</code></a></td>
     <td><a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint.</td>
+    <td>Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: "production"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: "production"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment.</td>
 </tr>
 <tr>
     <td><a href="#pause"><CopyableCode code="pause" /></a></td>
@@ -1030,6 +1057,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Specifies whether PRs from Git forks should require a team member's authorization before it can be deployed (wire: gitForkProtection)</td>
 </tr>
+<tr id="parameter-ids">
+    <td><CopyableCode code="ids" /></td>
+    <td><code>string</code></td>
+    <td>Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project.</td>
+</tr>
 <tr id="parameter-limit">
     <td><CopyableCode code="limit" /></td>
     <td><code>string</code></td>
@@ -1050,10 +1082,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Filter results by Repository URL. (wire: repoUrl)</td>
 </tr>
+<tr id="parameter-rollback_info">
+    <td><CopyableCode code="rollback_info" /></td>
+    <td><code>boolean</code></td>
+    <td>Include the status of the last promote or rollback request in `lastAliasRequest` (and its legacy mirror `lastRollbackTarget`). When omitted or `false`, both fields are always `null` regardless of project state. (wire: rollbackInfo)</td>
+</tr>
 <tr id="parameter-search">
     <td><CopyableCode code="search" /></td>
     <td><code>string</code></td>
     <td>Search projects by the name field</td>
+</tr>
+<tr id="parameter-since">
+    <td><CopyableCode code="since" /></td>
+    <td><code>number</code></td>
+    <td>Query only projects updated after this JavaScript timestamp.</td>
 </tr>
 <tr id="parameter-slug">
     <td><CopyableCode code="slug" /></td>
@@ -1074,6 +1116,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="team_id" /></td>
     <td><code>string</code></td>
     <td>The Team identifier to perform the request on behalf of. (wire: teamId)</td>
+</tr>
+<tr id="parameter-until">
+    <td><CopyableCode code="until" /></td>
+    <td><code>number</code></td>
+    <td>Query only projects updated before this JavaScript timestamp.</td>
 </tr>
 </tbody>
 </table>
@@ -1101,7 +1148,6 @@ passive_connect_configuration_id,
 transfer_to_account_id,
 transferred_from_account_id,
 concurrency_bucket_name,
-abuse,
 alias,
 analytics,
 applied_cve_55182_migration,
@@ -1109,6 +1155,7 @@ auto_assign_custom_domains,
 auto_assign_custom_domains_updated_by,
 auto_expose_system_envs,
 avatar,
+avatar_dark_mode,
 blobs,
 build_command,
 command_for_ignoring_build_step,
@@ -1159,6 +1206,8 @@ passport,
 password_protection,
 paused,
 permissions,
+preview_deployment_suffix,
+preview_deployments_disabled,
 production_deployments_fast_lane,
 protected_sourcemaps,
 protection_bypass,
@@ -1169,6 +1218,7 @@ rolling_release,
 root_directory,
 sandbox,
 security,
+serverless_function_region,
 serverless_function_zero_config_failover,
 services,
 skew_protection_allowed_domains,
@@ -1190,9 +1240,11 @@ updated_at,
 usage_status,
 v_0,
 v_0_created,
+vercel_flags,
 web_analytics
 FROM vercel.projects.projects
 WHERE id_or_name = '{{ id_or_name }}' -- required
+AND rollback_info = '{{ rollback_info }}'
 AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
@@ -1209,7 +1261,6 @@ name,
 account_id,
 transfer_to_account_id,
 transferred_from_account_id,
-abuse,
 alias,
 analytics,
 applied_cve_55182_migration,
@@ -1225,6 +1276,7 @@ deployment_expiration,
 dev_command,
 directory_listing,
 env,
+expiration,
 framework,
 git_comments,
 git_fork_protection,
@@ -1261,9 +1313,12 @@ updated_at,
 web_analytics
 FROM vercel.projects.projects
 WHERE from = '{{ from }}'
+AND since = '{{ since }}'
+AND until = '{{ until }}'
 AND git_fork_protection = '{{ git_fork_protection }}'
 AND limit = '{{ limit }}'
 AND search = '{{ search }}'
+AND ids = '{{ ids }}'
 AND repo = '{{ repo }}'
 AND repo_id = '{{ repo_id }}'
 AND repo_url = '{{ repo_url }}'
@@ -1300,6 +1355,7 @@ Allows to create a new project with the provided configuration. It only requires
 INSERT INTO vercel.projects.projects (
 enable_preview_feedback,
 enable_production_feedback,
+expiration,
 preview_deployments_disabled,
 preview_deployment_suffix,
 build_command,
@@ -1327,6 +1383,7 @@ slug
 SELECT 
 {{ enable_preview_feedback }},
 {{ enable_production_feedback }},
+'{{ expiration }}',
 {{ preview_deployments_disabled }},
 '{{ preview_deployment_suffix }}',
 '{{ build_command }}',
@@ -1359,7 +1416,6 @@ passive_connect_configuration_id,
 transfer_to_account_id,
 transferred_from_account_id,
 concurrency_bucket_name,
-abuse,
 alias,
 analytics,
 applied_cve_55182_migration,
@@ -1367,6 +1423,7 @@ auto_assign_custom_domains,
 auto_assign_custom_domains_updated_by,
 auto_expose_system_envs,
 avatar,
+avatar_dark_mode,
 blobs,
 build_command,
 command_for_ignoring_build_step,
@@ -1416,6 +1473,8 @@ passport,
 password_protection,
 paused,
 permissions,
+preview_deployment_suffix,
+preview_deployments_disabled,
 production_deployments_fast_lane,
 protected_sourcemaps,
 protection_bypass,
@@ -1426,6 +1485,7 @@ rolling_release,
 root_directory,
 sandbox,
 security,
+serverless_function_region,
 serverless_function_zero_config_failover,
 services,
 skew_protection_allowed_domains,
@@ -1447,6 +1507,7 @@ updated_at,
 usage_status,
 v_0,
 v_0_created,
+vercel_flags,
 web_analytics
 ;
 ```
@@ -1464,6 +1525,11 @@ web_analytics
       value: {{ enable_production_feedback }}
       description: |
         Opt-in to production toolbar on the project level
+    - name: expiration
+      description: |
+        Schedules the project for automatic deletion after the given timeframe.
+      value:
+        timeframe: "{{ timeframe }}"
     - name: preview_deployments_disabled
       value: {{ preview_deployments_disabled }}
       description: |
@@ -1471,7 +1537,7 @@ web_analytics
     - name: preview_deployment_suffix
       value: "{{ preview_deployment_suffix }}"
       description: |
-        Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.
+        Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.
     - name: build_command
       value: "{{ build_command }}"
       description: |
@@ -1494,8 +1560,8 @@ web_analytics
     - name: framework
       value: "{{ framework }}"
       description: |
-        The framework that is being used for this project. When \`null\` is used no framework is selected
-      valid_values: ['', 'container', 'blitzjs', 'nextjs', 'gatsby', 'remix', 'react-router', 'astro', 'hexo', 'eleventy', 'docusaurus-2', 'docusaurus', 'preact', 'solidstart-1', 'solidstart', 'dojo', 'ember', 'vue', 'scully', 'ionic-angular', 'angular', 'polymer', 'svelte', 'sveltekit', 'sveltekit-1', 'ionic-react', 'create-react-app', 'gridsome', 'umijs', 'sapper', 'saber', 'stencil', 'nuxtjs', 'redwoodjs', 'hugo', 'jekyll', 'brunch', 'middleman', 'zola', 'hydrogen', 'vite', 'tanstack-start', 'tanstack-start-lovable', 'vitepress', 'vuepress', 'parcel', 'fastapi', 'flask', 'fasthtml', 'django', 'ash', 'factory-eve', 'eve', 'sanity', 'sanity-v2', 'storybook', 'nitro', 'hono', 'express', 'h3', 'koa', 'nestjs', 'elysia', 'fastify', 'xmcp', 'python', 'ruby', 'rust', 'axum', 'actix-web', 'bun', 'node', 'go', 'services', 'mastra']
+        The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send \`null\`, the project uses the "Other" preset and Vercel does not detect the framework.
+      valid_values: ['', 'container', 'blitzjs', 'nextjs', 'gatsby', 'remix', 'react-router', 'astro', 'hexo', 'eleventy', 'docusaurus-2', 'docusaurus', 'preact', 'solidstart-1', 'solidstart', 'dojo', 'ember', 'vue', 'scully', 'ionic-angular', 'angular', 'polymer', 'svelte', 'sveltekit', 'sveltekit-1', 'ionic-react', 'create-react-app', 'gridsome', 'umijs', 'sapper', 'saber', 'stencil', 'nuxtjs', 'redwoodjs', 'hugo', 'jekyll', 'brunch', 'middleman', 'zola', 'hydrogen', 'vite', 'tanstack-start', 'tanstack-start-lovable', 'vitepress', 'vuepress', 'parcel', 'fastapi', 'flask', 'fasthtml', 'django', 'ash', 'factory-eve', 'eve', 'sanity', 'sanity-v2', 'storybook', 'nitro', 'hono', 'express', 'h3', 'koa', 'nestjs', 'adonisjs', 'elysia', 'fastify', 'xmcp', 'python', 'ruby', 'rust', 'axum', 'actix-web', 'bun', 'node', 'go', 'services', 'mastra']
     - name: git_repository
       description: |
         The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed
@@ -1516,7 +1582,7 @@ web_analytics
         Opts-out of the message prompting a CLI user to connect a Git repository in \`vercel link\`.
     - name: sso_protection
       description: |
-        The Vercel Auth setting for the project (historically named \"SSO Protection\")
+        The Vercel Auth setting for the project (historically named "SSO Protection")
       value:
         deploymentType: "{{ deploymentType }}"
     - name: sandbox
@@ -1570,10 +1636,16 @@ web_analytics
         buildMachineSelection: "{{ buildMachineSelection }}"
         buildMachineElasticLastUpdated: {{ buildMachineElasticLastUpdated }}
         buildMachineElasticReason: "{{ buildMachineElasticReason }}"
+        buildMachineElasticTransition:
+          at: {{ at }}
+          direction: "{{ direction }}"
+          algorithmVersion: "{{ algorithmVersion }}"
         isNSNBDisabled: {{ isNSNBDisabled }}
         buildQueue:
           configuration: "{{ configuration }}"
         enableFunctionsBeta: {{ enableFunctionsBeta }}
+        buildMachine:
+          architecture: "{{ architecture }}"
     - name: team_id
       value: "{{ team_id }}"
       description: The Team identifier to perform the request on behalf of.
@@ -1637,6 +1709,8 @@ enable_affected_projects_deployments = {{ enable_affected_projects_deployments }
 enable_external_rewrite_caching = {{ enable_external_rewrite_caching }},
 static_ips = '{{ static_ips }}',
 tracing = '{{ tracing }}',
+git_comments = '{{ git_comments }}',
+git_provider_options = '{{ git_provider_options }}',
 oidc_token_config = '{{ oidc_token_config }}',
 password_protection = '{{ password_protection }}',
 passport = '{{ passport }}',
@@ -1661,7 +1735,6 @@ passive_connect_configuration_id,
 transfer_to_account_id,
 transferred_from_account_id,
 concurrency_bucket_name,
-abuse,
 alias,
 analytics,
 applied_cve_55182_migration,
@@ -1669,6 +1742,7 @@ auto_assign_custom_domains,
 auto_assign_custom_domains_updated_by,
 auto_expose_system_envs,
 avatar,
+avatar_dark_mode,
 blobs,
 build_command,
 command_for_ignoring_build_step,
@@ -1718,6 +1792,8 @@ passport,
 password_protection,
 paused,
 permissions,
+preview_deployment_suffix,
+preview_deployments_disabled,
 production_deployments_fast_lane,
 protected_sourcemaps,
 protection_bypass,
@@ -1728,6 +1804,7 @@ rolling_release,
 root_directory,
 sandbox,
 security,
+serverless_function_region,
 serverless_function_zero_config_failover,
 services,
 skew_protection_allowed_domains,
@@ -1749,6 +1826,7 @@ updated_at,
 usage_status,
 v_0,
 v_0_created,
+vercel_flags,
 web_analytics;
 ```
 </TabItem>
@@ -1787,6 +1865,7 @@ EXEC variables use wire (API) names.
     values={[
         { label: 'get_token', value: 'get_token' },
         { label: 'upload_avatar', value: 'upload_avatar' },
+        { label: 'delete_avatar', value: 'delete_avatar' },
         { label: 'update_protection_bypass', value: 'update_protection_bypass' },
         { label: 'rollback', value: 'rollback' },
         { label: 'update_rollback_description', value: 'update_rollback_description' },
@@ -1814,7 +1893,7 @@ EXEC vercel.projects.projects.get_token
 </TabItem>
 <TabItem value="upload_avatar">
 
-Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.
+Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. By default, also clears `avatarDarkMode` so the uploaded image is used in both themes until a later deployment detects a dark icon. An explicit colorScheme updates only that variant. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.
 
 ```sql
 EXEC vercel.projects.projects.upload_avatar 
@@ -1825,6 +1904,18 @@ EXEC vercel.projects.projects.upload_avatar
 '{
 "value": "{{ value }}"
 }'
+;
+```
+</TabItem>
+<TabItem value="delete_avatar">
+
+Remove the avatar of the project identified by `idOrName`. By default, removes both light and dark variants. An explicit colorScheme removes only that variant. The next production deploy can run auto-detection again. Does not delete the stored image.
+
+```sql
+EXEC vercel.projects.projects.delete_avatar 
+@id_or_name='{{ id_or_name }}' --required, 
+@teamId='{{ teamId }}', 
+@slug='{{ slug }}'
 ;
 ```
 </TabItem>
@@ -1891,14 +1982,16 @@ EXEC vercel.projects.projects.update_microfrontends
 "isDefaultApp": {{ isDefaultApp }}, 
 "defaultRoute": "{{ defaultRoute }}", 
 "routeObservabilityToThisProject": {{ routeObservabilityToThisProject }}, 
-"doNotRouteWithMicrofrontendsRouting": {{ doNotRouteWithMicrofrontendsRouting }}
+"doNotRouteWithMicrofrontendsRouting": {{ doNotRouteWithMicrofrontendsRouting }}, 
+"doNotInheritDefaultAppManagedRules": {{ doNotInheritDefaultAppManagedRules }}, 
+"inheritStandardProtectionAsAll": {{ inheritStandardProtectionAsAll }}
 }'
 ;
 ```
 </TabItem>
 <TabItem value="promote">
 
-Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint.
+Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: "production"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: "production"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment.
 
 ```sql
 EXEC vercel.projects.projects.promote 

@@ -81,7 +81,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-domain"><code>domain</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a></td>
-    <td>Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain.</td>
+    <td>Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot.</td>
 </tr>
 </tbody>
 </table>
@@ -122,7 +122,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain.
+Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot.
 
 ```sql
 SELECT

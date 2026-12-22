@@ -75,7 +75,7 @@ The object the API responds with when requesting a Global Config backup
 <tr>
     <td><CopyableCode code="user" /></td>
     <td><code>object</code></td>
-    <td></td>
+    <td>Omitted when the caller cannot list team members.</td>
 </tr>
 </tbody>
 </table>
@@ -131,7 +131,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-edge_config_id"><code>edge_config_id</code></a>, <a href="#parameter-edge_config_backup_version_id"><code>edge_config_backup_version_id</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Retrieves a specific version of a Global Config from backup storage.</td>
+    <td>Retrieves a specific version of a Global Config from backup storage. The `user` field is only included when the caller can list team members.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -217,7 +217,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Retrieves a specific version of a Global Config from backup storage.
+Retrieves a specific version of a Global Config from backup storage. The `user` field is only included when the caller can list team members.
 
 ```sql
 SELECT

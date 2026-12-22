@@ -3,8 +3,8 @@
 // Used by `provider-dev-utils split --svc-discriminator function`. Maps the
 // first tag of each operation to a stable snake_case StackQL service name.
 // Tags that are versioned duplicates of one another (checks / checks-v2,
-// ai-gateway / api-ai-gateway) or that hold a single operation (logs,
-// static-ips) are folded into a primary service so the service surface
+// ai-gateway / api-ai-gateway) or that hold one or a few operations on
+// another service's objects (logs, static-ips, daemons) are folded into a primary service so the service surface
 // stays small and stable across upstream spec revisions.
 //
 // Signature: (pathKey, operationId, tags, { providerName, pathItem, operation })
@@ -23,11 +23,13 @@ const TAG_TO_SERVICE = {
   'checks': 'checks',
   'checks-v2': 'checks',
   'connect': 'connect',
+  'daemons': 'projects',
   'deployments': 'deployments',
   'dns': 'dns',
   'domains': 'domains',
   'domains-registrar': 'domains_registrar',
   'drains': 'drains',
+  'drives': 'drives',
   'edge-cache': 'edge_cache',
   'environment': 'environments',
   'feature-flags': 'feature_flags',
@@ -40,6 +42,8 @@ const TAG_TO_SERVICE = {
   'microfrontends': 'microfrontends',
   'networking': 'networking',
   'observability': 'observability',
+  'organizations': 'organizations',
+  'perimeters': 'perimeters',
   'projectMembers': 'project_members',
   'project-routes': 'project_routes',
   'projects': 'projects',
@@ -51,6 +55,7 @@ const TAG_TO_SERVICE = {
   'teams': 'teams',
   'user': 'user',
   'vcr': 'vcr',
+  'vercel-ci': 'ci',
   'web-analytics': 'web_analytics',
   'webhooks': 'webhooks',
 };
@@ -65,6 +70,7 @@ const OPERATION_TO_SERVICE = {
 const PATH_PREFIX_TO_SERVICE = [
   ['/domains/', 'dns'],
   ['/api-keys', 'authentication'],
+  ['/v1/api-keys', 'authentication'],
   ['/v2/observability/', 'observability'],
   ['/speed-insights/', 'web_analytics'],
   ['/web/insights/', 'web_analytics'],

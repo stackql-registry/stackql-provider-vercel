@@ -121,6 +121,11 @@ The following fields are returned by `SELECT` queries:
     <td>The name of the Shared Env Var. (example: my-api-key)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="last_edited_by_principal" /></td>
+    <td><code>object</code></td>
+    <td>The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. (wire: lastEditedByPrincipal)</td>
+</tr>
+<tr>
     <td><CopyableCode code="target" /></td>
     <td><code>array</code></td>
     <td>environments this env variable targets (example: production)</td>
@@ -228,6 +233,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="key" /></td>
     <td><code>string</code></td>
     <td>The name of the Shared Env Var. (example: my-api-key)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="last_edited_by_principal" /></td>
+    <td><code></code></td>
+    <td> (wire: lastEditedByPrincipal)</td>
 </tr>
 <tr>
     <td><CopyableCode code="security_issues" /></td>
@@ -429,6 +439,7 @@ decrypted,
 deleted_at,
 deleted_by,
 key,
+last_edited_by_principal,
 target,
 type,
 updated_at,
@@ -461,6 +472,7 @@ decrypted,
 deleted_at,
 deleted_by,
 key,
+last_edited_by_principal,
 security_issues,
 target,
 type,

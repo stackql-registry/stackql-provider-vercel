@@ -41,7 +41,7 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="get_by_slug">
 
-Public response shape for virtual model configs. Used so OpenAPI generation can avoid ElectroDB's recursive EntityItem types.
+Active and archived router configurations owned by the authenticated team.
 
 <table>
 <thead>
@@ -73,6 +73,11 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
     <td>Allow fallback from fast to standard providers on failure. (false, true) (wire: allowFallbackFromFast)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="auto_router_default_version" /></td>
+    <td><code>number</code></td>
+    <td>For the team's `auto` router: the Vercel default version the team last saved against. (wire: autoRouterDefaultVersion)</td>
+</tr>
+<tr>
     <td><CopyableCode code="base_url" /></td>
     <td><code>string</code></td>
     <td>For kind=relay: URL the gateway forwards requests to as a transparent proxy. (wire: baseUrl)</td>
@@ -91,6 +96,11 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
     <td><CopyableCode code="created_at" /></td>
     <td><code>number</code></td>
     <td>Creation timestamp (epoch ms). (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="created_by" /></td>
+    <td><code>string</code></td>
+    <td>User or app id that created this VMC. (wire: createdBy)</td>
 </tr>
 <tr>
     <td><CopyableCode code="deleted" /></td>
@@ -135,7 +145,7 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
 <tr>
     <td><CopyableCode code="models" /></td>
     <td><code>array</code></td>
-    <td>For kind=router: ordered candidates, model slugs or router references. Otherwise: fallback models.</td>
+    <td>For kind=router: ordered candidates, bare slugs/references or `&#123; slug, ...attributes &#125;`. For kind=alias: ordered fallback model slugs, optionally led by one conditional `&#123; model, when &#125;` entry, used when the primary model's answers match `when`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="observability_tags" /></td>
@@ -163,14 +173,14 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
     <td>Per-request provider timeouts in ms, keyed by provider slug for BYOK credentials. (wire: providerTimeouts)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="requires" /></td>
-    <td><code>array</code></td>
-    <td>For kind=router: capability tags a candidate must have.</td>
-</tr>
-<tr>
     <td><CopyableCode code="selector" /></td>
     <td><code>string</code></td>
-    <td>For kind=router: how to order candidates. (cost, priority, tps, ttft)</td>
+    <td>For kind=router: how to order candidates. Absent means declared order. (cost, intelligence, tps, ttft)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="selector_options" /></td>
+    <td><code>object</code></td>
+    <td>For kind=router: option slices keyed by selector name; each selector owns its slice's shape. (wire: selectorOptions)</td>
 </tr>
 <tr>
     <td><CopyableCode code="service_tier" /></td>
@@ -200,7 +210,7 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
 <tr>
     <td><CopyableCode code="updated_by" /></td>
     <td><code>string</code></td>
-    <td>User id that last updated this VMC. (wire: updatedBy)</td>
+    <td>User or app id that last updated this VMC. (wire: updatedBy)</td>
 </tr>
 <tr>
     <td><CopyableCode code="virtual_model_slug" /></td>
@@ -222,7 +232,7 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
 </TabItem>
 <TabItem value="list">
 
-Public response shape for virtual model configs. Used so OpenAPI generation can avoid ElectroDB's recursive EntityItem types.
+Active and archived router configurations owned by the authenticated team.
 
 <table>
 <thead>
@@ -254,6 +264,11 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
     <td>Allow fallback from fast to standard providers on failure. (false, true) (wire: allowFallbackFromFast)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="auto_router_default_version" /></td>
+    <td><code>number</code></td>
+    <td>For the team's `auto` router: the Vercel default version the team last saved against. (wire: autoRouterDefaultVersion)</td>
+</tr>
+<tr>
     <td><CopyableCode code="base_url" /></td>
     <td><code>string</code></td>
     <td>For kind=relay: URL the gateway forwards requests to as a transparent proxy. (wire: baseUrl)</td>
@@ -272,6 +287,11 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
     <td><CopyableCode code="created_at" /></td>
     <td><code>number</code></td>
     <td>Creation timestamp (epoch ms). (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="created_by" /></td>
+    <td><code>string</code></td>
+    <td>User or app id that created this VMC. (wire: createdBy)</td>
 </tr>
 <tr>
     <td><CopyableCode code="deleted" /></td>
@@ -316,7 +336,7 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
 <tr>
     <td><CopyableCode code="models" /></td>
     <td><code>array</code></td>
-    <td>For kind=router: ordered candidates, model slugs or router references. Otherwise: fallback models.</td>
+    <td>For kind=router: ordered candidates, bare slugs/references or `&#123; slug, ...attributes &#125;`. For kind=alias: ordered fallback model slugs, optionally led by one conditional `&#123; model, when &#125;` entry, used when the primary model's answers match `when`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="observability_tags" /></td>
@@ -344,14 +364,14 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
     <td>Per-request provider timeouts in ms, keyed by provider slug for BYOK credentials. (wire: providerTimeouts)</td>
 </tr>
 <tr>
-    <td><CopyableCode code="requires" /></td>
-    <td><code>array</code></td>
-    <td>For kind=router: capability tags a candidate must have.</td>
-</tr>
-<tr>
     <td><CopyableCode code="selector" /></td>
     <td><code>string</code></td>
-    <td>For kind=router: how to order candidates. (cost, priority, tps, ttft)</td>
+    <td>For kind=router: how to order candidates. Absent means declared order. (cost, intelligence, tps, ttft)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="selector_options" /></td>
+    <td><code>object</code></td>
+    <td>For kind=router: option slices keyed by selector name; each selector owns its slice's shape. (wire: selectorOptions)</td>
 </tr>
 <tr>
     <td><CopyableCode code="service_tier" /></td>
@@ -381,7 +401,7 @@ Public response shape for virtual model configs. Used so OpenAPI generation can 
 <tr>
     <td><CopyableCode code="updated_by" /></td>
     <td><code>string</code></td>
-    <td>User id that last updated this VMC. (wire: updatedBy)</td>
+    <td>User or app id that last updated this VMC. (wire: updatedBy)</td>
 </tr>
 <tr>
     <td><CopyableCode code="virtual_model_slug" /></td>
@@ -429,13 +449,13 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-owner_id"><code>owner_id</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>List virtual model configs. With `ownerId`, returns all of that team's VMCs. Without it, pages through VMCs across all teams (newest-first, `limit`/`cursor`).</td>
+    <td><a href="#parameter-owner_id"><code>owner_id</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-include_archived"><code>include_archived</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
+    <td>List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor` one page ordered by `virtualModelSlug`. Across teams, pages newest-first. `includeArchived=false` omits archived VMCs.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
-    <td></td>
+    <td><a href="#parameter-virtual_model_slug"><code>virtual_model_slug</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Create a virtual model config (VMC)</td>
 </tr>
@@ -449,7 +469,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
-    <td></td>
+    <td><a href="#parameter-virtual_model_slug"><code>virtual_model_slug</code></a></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
     <td>Update a virtual model config</td>
 </tr>
@@ -515,6 +535,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-include_archived">
+    <td><CopyableCode code="include_archived" /></td>
+    <td><code>string</code></td>
+    <td> (wire: includeArchived)</td>
+</tr>
 <tr id="parameter-limit">
     <td><CopyableCode code="limit" /></td>
     <td><code>integer</code></td>
@@ -577,10 +602,12 @@ instance_id,
 owner_id,
 display_name,
 allow_fallback_from_fast,
+auto_router_default_version,
 base_url,
 byok_credential_ids,
 caching,
 created_at,
+created_by,
 deleted,
 description,
 disallow_prompt_training,
@@ -595,8 +622,8 @@ provider_only,
 provider_options,
 provider_order,
 provider_timeouts,
-requires,
 selector,
+selector_options,
 service_tier,
 sort,
 speed,
@@ -616,7 +643,7 @@ AND slug = '{{ slug }}'
 </TabItem>
 <TabItem value="list">
 
-List virtual model configs. With `ownerId`, returns all of that team's VMCs. Without it, pages through VMCs across all teams (newest-first, `limit`/`cursor`).
+List virtual model configs. For a team, returns all of its VMCs, or with `limit` or `cursor` one page ordered by `virtualModelSlug`. Across teams, pages newest-first. `includeArchived=false` omits archived VMCs.
 
 ```sql
 SELECT
@@ -624,10 +651,12 @@ instance_id,
 owner_id,
 display_name,
 allow_fallback_from_fast,
+auto_router_default_version,
 base_url,
 byok_credential_ids,
 caching,
 created_at,
+created_by,
 deleted,
 description,
 disallow_prompt_training,
@@ -642,8 +671,8 @@ provider_only,
 provider_options,
 provider_order,
 provider_timeouts,
-requires,
 selector,
+selector_options,
 service_tier,
 sort,
 speed,
@@ -657,6 +686,7 @@ FROM vercel.ai_gateway.virtual_model_configs
 WHERE owner_id = '{{ owner_id }}'
 AND limit = '{{ limit }}'
 AND cursor = '{{ cursor }}'
+AND include_archived = '{{ include_archived }}'
 AND team_id = '{{ team_id }}'
 AND slug = '{{ slug }}'
 ;
@@ -680,10 +710,54 @@ Create a virtual model config (VMC)
 
 ```sql
 INSERT INTO vercel.ai_gateway.virtual_model_configs (
+virtual_model_slug,
+display_name,
+description,
+status,
+model_slug,
+models,
+provider_order,
+provider_only,
+observability_tags,
+provider_options,
+byok_credential_ids,
+inference_region,
+sort,
+has,
+caching,
+service_tier,
+provider_timeouts,
+zero_data_retention,
+hipaa_compliant,
+disallow_prompt_training,
+speed,
+allow_fallback_from_fast,
 team_id,
 slug
 )
 SELECT 
+'{{ virtual_model_slug }}' /* required */,
+'{{ display_name }}',
+'{{ description }}',
+'{{ status }}',
+'{{ model_slug }}',
+'{{ models }}',
+'{{ provider_order }}',
+'{{ provider_only }}',
+'{{ observability_tags }}',
+'{{ provider_options }}',
+'{{ byok_credential_ids }}',
+'{{ inference_region }}',
+'{{ sort }}',
+'{{ has }}',
+'{{ caching }}',
+'{{ service_tier }}',
+'{{ provider_timeouts }}',
+{{ zero_data_retention }},
+{{ hipaa_compliant }},
+{{ disallow_prompt_training }},
+'{{ speed }}',
+{{ allow_fallback_from_fast }},
 '{{ team_id }}',
 '{{ slug }}'
 RETURNING
@@ -691,10 +765,12 @@ instance_id,
 owner_id,
 display_name,
 allow_fallback_from_fast,
+auto_router_default_version,
 base_url,
 byok_credential_ids,
 caching,
 created_at,
+created_by,
 deleted,
 description,
 disallow_prompt_training,
@@ -709,8 +785,8 @@ provider_only,
 provider_options,
 provider_order,
 provider_timeouts,
-requires,
 selector,
+selector_options,
 service_tier,
 sort,
 speed,
@@ -728,6 +804,105 @@ zero_data_retention
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: virtual_model_configs
   props:
+    - name: virtual_model_slug
+      value: "{{ virtual_model_slug }}"
+      description: |
+        The slug of the virtual model. Requests name it as \`vmc/<slug>\`. \`list\` is reserved.
+    - name: display_name
+      value: "{{ display_name }}"
+      description: |
+        The name shown in the UI.
+    - name: description
+      value: "{{ description }}"
+    - name: status
+      value: "{{ status }}"
+      description: |
+        The lifecycle status: \`draft\`, \`active\`, or \`archived\`. Any value other than \`active\` stops it serving requests. Defaults to \`active\`.
+    - name: model_slug
+      value: "{{ model_slug }}"
+      description: |
+        The model that the virtual model resolves to: a catalog model such as \`openai/gpt-4o-mini\`, or one of your team's private models as \`private/<slug>\`. Required on create.
+    - name: models
+      value: "{{ models }}"
+      description: |
+        The ordered fallback models, optionally led by one conditional \`{ model, when }\` entry.
+    - name: provider_order
+      value:
+        - "{{ provider_order }}"
+      description: |
+        The providers to try, in order.
+    - name: provider_only
+      value:
+        - "{{ provider_only }}"
+      description: |
+        Restrict routing to these providers.
+    - name: observability_tags
+      value:
+        - "{{ observability_tags }}"
+      description: |
+        Observability tags attached to requests through this virtual model.
+    - name: provider_options
+      value: "{{ provider_options }}"
+      description: |
+        Provider-specific options, keyed by provider slug. The slug of one of your team's private providers is also valid.
+    - name: byok_credential_ids
+      value:
+        - "{{ byok_credential_ids }}"
+      description: |
+        The BYOK credentials that this virtual model can use.
+    - name: inference_region
+      description: |
+        The region that requests are pinned to.
+      value:
+        scope: "{{ scope }}"
+        geoRegion: "{{ geoRegion }}"
+        providers: "{{ providers }}"
+    - name: sort
+      value: "{{ sort }}"
+      description: |
+        Rank eligible providers by an attribute. \`@default\` ignores the value from the inference request.
+      valid_values: ['@default', 'cost', 'ttft', 'tps', 'price', 'latency', 'throughput']
+    - name: has
+      value:
+        - "{{ has }}"
+      description: |
+        Limit providers to those with these features.
+    - name: caching
+      value: "{{ caching }}"
+      description: |
+        Use caching if available. \`@default\` ignores the value from the inference request.
+      valid_values: ['@default', 'auto']
+    - name: service_tier
+      value: "{{ service_tier }}"
+      description: |
+        The service tier for providers that support it. \`@default\` ignores the value from the inference request.
+      valid_values: ['@default', 'flex', 'priority', 'fast']
+    - name: provider_timeouts
+      value: "{{ provider_timeouts }}"
+      description: |
+        Provider timeouts in milliseconds. \`@default\` ignores the value from the inference request.
+      valid_values: ['@default']
+    - name: zero_data_retention
+      value: {{ zero_data_retention }}
+      description: |
+        Only use providers with zero data retention.
+    - name: hipaa_compliant
+      value: {{ hipaa_compliant }}
+      description: |
+        Only use HIPAA-compliant providers.
+    - name: disallow_prompt_training
+      value: {{ disallow_prompt_training }}
+      description: |
+        Only use providers that do not train on prompts.
+    - name: speed
+      value: "{{ speed }}"
+      description: |
+        Only use the fastest providers, with short timeouts.
+      valid_values: ['fast']
+    - name: allow_fallback_from_fast
+      value: {{ allow_fallback_from_fast }}
+      description: |
+        Allow fallback from fast to standard providers on failure.
     - name: team_id
       value: "{{ team_id }}"
       description: The Team identifier to perform the request on behalf of.
@@ -758,7 +933,28 @@ Update a virtual model config by path slug
 ```sql
 UPDATE vercel.ai_gateway.virtual_model_configs
 SET 
--- No updatable properties
+display_name = '{{ display_name }}',
+description = '{{ description }}',
+status = '{{ status }}',
+model_slug = '{{ model_slug }}',
+models = '{{ models }}',
+provider_order = '{{ provider_order }}',
+provider_only = '{{ provider_only }}',
+observability_tags = '{{ observability_tags }}',
+deleted = {{ deleted }},
+provider_options = '{{ provider_options }}',
+byok_credential_ids = '{{ byok_credential_ids }}',
+inference_region = '{{ inference_region }}',
+sort = '{{ sort }}',
+has = '{{ has }}',
+caching = '{{ caching }}',
+service_tier = '{{ service_tier }}',
+provider_timeouts = '{{ provider_timeouts }}',
+zero_data_retention = {{ zero_data_retention }},
+hipaa_compliant = {{ hipaa_compliant }},
+disallow_prompt_training = {{ disallow_prompt_training }},
+speed = '{{ speed }}',
+allow_fallback_from_fast = {{ allow_fallback_from_fast }}
 WHERE 
 vmc_slug = '{{ vmc_slug }}' --required
 AND team_id = '{{ team_id}}'
@@ -768,10 +964,12 @@ instance_id,
 owner_id,
 display_name,
 allow_fallback_from_fast,
+auto_router_default_version,
 base_url,
 byok_credential_ids,
 caching,
 created_at,
+created_by,
 deleted,
 description,
 disallow_prompt_training,
@@ -786,8 +984,8 @@ provider_only,
 provider_options,
 provider_order,
 provider_timeouts,
-requires,
 selector,
+selector_options,
 service_tier,
 sort,
 speed,
@@ -806,19 +1004,44 @@ Update a virtual model config
 ```sql
 UPDATE vercel.ai_gateway.virtual_model_configs
 SET 
--- No updatable properties
+virtual_model_slug = '{{ virtual_model_slug }}',
+display_name = '{{ display_name }}',
+description = '{{ description }}',
+status = '{{ status }}',
+model_slug = '{{ model_slug }}',
+models = '{{ models }}',
+provider_order = '{{ provider_order }}',
+provider_only = '{{ provider_only }}',
+observability_tags = '{{ observability_tags }}',
+deleted = {{ deleted }},
+provider_options = '{{ provider_options }}',
+byok_credential_ids = '{{ byok_credential_ids }}',
+inference_region = '{{ inference_region }}',
+sort = '{{ sort }}',
+has = '{{ has }}',
+caching = '{{ caching }}',
+service_tier = '{{ service_tier }}',
+provider_timeouts = '{{ provider_timeouts }}',
+zero_data_retention = {{ zero_data_retention }},
+hipaa_compliant = {{ hipaa_compliant }},
+disallow_prompt_training = {{ disallow_prompt_training }},
+speed = '{{ speed }}',
+allow_fallback_from_fast = {{ allow_fallback_from_fast }}
 WHERE 
-team_id = '{{ team_id}}'
+virtual_model_slug = '{{ virtual_model_slug }}' --required
+AND team_id = '{{ team_id}}'
 AND slug = '{{ slug}}'
 RETURNING
 instance_id,
 owner_id,
 display_name,
 allow_fallback_from_fast,
+auto_router_default_version,
 base_url,
 byok_credential_ids,
 caching,
 created_at,
+created_by,
 deleted,
 description,
 disallow_prompt_training,
@@ -833,8 +1056,8 @@ provider_only,
 provider_options,
 provider_order,
 provider_timeouts,
-requires,
 selector,
+selector_options,
 service_tier,
 sort,
 speed,

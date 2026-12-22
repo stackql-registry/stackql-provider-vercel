@@ -68,6 +68,11 @@ This object contains information related to a Snapshot of a Vercel Sandbox sessi
     <td>The unique identifier of the session from which the snapshot was created. (example: sbx_123a6c5209bc3778245d011443644c8d27dc2c50) (wire: sourceSessionId)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="architecture" /></td>
+    <td><code>string</code></td>
+    <td>CPU architecture required to restore the snapshot. (amd64, arm64)</td>
+</tr>
+<tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>number</code></td>
     <td>The time when the snapshot was created, in milliseconds since the epoch. (wire: createdAt)</td>
@@ -111,6 +116,11 @@ This object contains information related to a Snapshot of a Vercel Sandbox sessi
     <td><CopyableCode code="updated_at" /></td>
     <td><code>number</code></td>
     <td>The last time the snapshot was updated, in milliseconds since the epoch. (wire: updatedAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="workload_type" /></td>
+    <td><code>string</code></td>
+    <td>The workload type of this snapshot. (sandbox, v0) (wire: workloadType)</td>
 </tr>
 </tbody>
 </table>
@@ -144,6 +154,11 @@ This object contains information related to a Snapshot of a Vercel Sandbox sessi
     <td>The unique identifier of the session from which the snapshot was created. (example: sbx_123a6c5209bc3778245d011443644c8d27dc2c50) (wire: sourceSessionId)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="architecture" /></td>
+    <td><code>string</code></td>
+    <td>CPU architecture required to restore the snapshot. (amd64, arm64)</td>
+</tr>
+<tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>number</code></td>
     <td>The time when the snapshot was created, in milliseconds since the epoch. (wire: createdAt)</td>
@@ -187,6 +202,11 @@ This object contains information related to a Snapshot of a Vercel Sandbox sessi
     <td><CopyableCode code="updated_at" /></td>
     <td><code>number</code></td>
     <td>The last time the snapshot was updated, in milliseconds since the epoch. (wire: updatedAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="workload_type" /></td>
+    <td><code>string</code></td>
+    <td>The workload type of this snapshot. (sandbox, v0) (wire: workloadType)</td>
 </tr>
 </tbody>
 </table>
@@ -330,6 +350,7 @@ SELECT
 id,
 parent_id,
 source_session_id,
+architecture,
 created_at,
 creation_method,
 expires_at,
@@ -338,7 +359,8 @@ region,
 regions,
 size_bytes,
 status,
-updated_at
+updated_at,
+workload_type
 FROM vercel.sandboxes.snapshots
 WHERE snapshot_id = '{{ snapshot_id }}' -- required
 AND team_id = '{{ team_id }}'
@@ -355,6 +377,7 @@ SELECT
 id,
 parent_id,
 source_session_id,
+architecture,
 created_at,
 creation_method,
 expires_at,
@@ -363,7 +386,8 @@ region,
 regions,
 size_bytes,
 status,
-updated_at
+updated_at,
+workload_type
 FROM vercel.sandboxes.snapshots
 WHERE project = '{{ project }}'
 AND name = '{{ name }}'

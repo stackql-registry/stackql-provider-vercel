@@ -76,6 +76,21 @@ The following fields are returned by `SELECT` queries:
     <td>The ID of the product the resource is derived from (wire: productId)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="credential_types" /></td>
+    <td><code>array</code></td>
+    <td>The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens (wire: credentialTypes)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="credential_types_source" /></td>
+    <td><code>string</code></td>
+    <td>Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own. (global, integration, resource) (wire: credentialTypesSource)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="custom_claims" /></td>
+    <td><code>object</code></td>
+    <td>The roles and claim rules Vercel resolves into the resource tokens it mints for this resource (wire: customClaims)</td>
+</tr>
+<tr>
     <td><CopyableCode code="metadata" /></td>
     <td><code>object</code></td>
     <td>The configured metadata for the resource as defined by its product's Metadata Schema</td>
@@ -277,6 +292,9 @@ name,
 billing_plan_id,
 internal_id,
 product_id,
+credential_types,
+credential_types_source,
+custom_claims,
 metadata,
 notification,
 protocol_settings,
@@ -332,7 +350,9 @@ metadata = '{{ metadata }}',
 billing_plan = '{{ billing_plan }}',
 notification = '{{ notification }}',
 extras = '{{ extras }}',
-secrets = '{{ secrets }}'
+secrets = '{{ secrets }}',
+custom_claims = '{{ custom_claims }}',
+credential_types = '{{ credential_types }}'
 WHERE 
 integration_configuration_id = '{{ integration_configuration_id }}' --required
 AND resource_id = '{{ resource_id }}' --required
@@ -366,7 +386,8 @@ metadata = '{{ metadata }}',
 billing_plan = '{{ billing_plan }}',
 notification = '{{ notification }}',
 extras = '{{ extras }}',
-secrets = '{{ secrets }}'
+secrets = '{{ secrets }}',
+custom_claims = '{{ custom_claims }}'
 WHERE 
 integration_configuration_id = '{{ integration_configuration_id }}' --required
 AND resource_id = '{{ resource_id }}' --required
@@ -441,7 +462,8 @@ EXEC vercel.marketplace.resources.update_secrets_by_id
 @@json=
 '{
 "secrets": "{{ secrets }}", 
-"partial": {{ partial }}
+"partial": {{ partial }}, 
+"removeSecrets": "{{ removeSecrets }}"
 }'
 ;
 ```

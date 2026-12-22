@@ -80,6 +80,11 @@ The following fields are returned by `SELECT` queries:
     <td> (false, true)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="disabled_reason" /></td>
+    <td><code>string</code></td>
+    <td> (wire: disabledReason)</td>
+</tr>
+<tr>
     <td><CopyableCode code="effective_date" /></td>
     <td><code>string</code></td>
     <td> (wire: effectiveDate)</td>
@@ -235,6 +240,7 @@ cost,
 description,
 details,
 disabled,
+disabled_reason,
 effective_date,
 highlighted_details,
 initial_charge,

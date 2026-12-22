@@ -73,9 +73,19 @@ This object contains information related to a Vercel NamedSandbox.
     <td>The Connect network id for the target Secure Compute private network. (wire: networkId)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="architecture" /></td>
+    <td><code>string</code></td>
+    <td>CPU architecture of the sandbox. This value does not change. (amd64, arm64)</td>
+</tr>
+<tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>number</code></td>
     <td>The time when the named sandbox was created, in milliseconds since the epoch. (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="credentials" /></td>
+    <td><code>object</code></td>
+    <td>The Vercel managed credentials the sandbox has configured. Absent when it has none.</td>
 </tr>
 <tr>
     <td><CopyableCode code="cwd" /></td>
@@ -88,6 +98,11 @@ This object contains information related to a Vercel NamedSandbox.
     <td>The time at which the currently running sandbox will time out, in milliseconds since the epoch. Only present while a session is running. (wire: expiresAt)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="expiry_notification_lead_time" /></td>
+    <td><code>number</code></td>
+    <td>How long before a session expires, in milliseconds, the `sandbox.session.expiring` webhook is sent. It affects only that webhook. When a deadline is closer than the lead time, the webhook is sent right away: at the start of a session whose timeout is shorter, and after each extension that leaves the deadline within the lead time. (wire: expiryNotificationLeadTime)</td>
+</tr>
+<tr>
     <td><CopyableCode code="failover_regions" /></td>
     <td><code>array</code></td>
     <td>The regions the sandbox fails over to. Empty when it does not fail over. (wire: failoverRegions)</td>
@@ -95,7 +110,7 @@ This object contains information related to a Vercel NamedSandbox.
 <tr>
     <td><CopyableCode code="image" /></td>
     <td><code>string</code></td>
-    <td>Digest-pinned reference of the container image the sandbox was created from, when it was created from an image ("&#123;repository&#125;@&#123;manifestDigest&#125;"). (example: my-repo@sha256:2c4e8f9a1b3d5e7f091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708)</td>
+    <td>Owner-qualified, digest-pinned reference of the container image the sandbox was created from ("&#123;team&#125;/&#123;project&#125;/&#123;repository&#125;@&#123;manifestDigest&#125;"). (example: my-team/my-project/my-repo@sha256:2c4e8f9a1b3d5e7f091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708)</td>
 </tr>
 <tr>
     <td><CopyableCode code="keep_last_snapshots" /></td>
@@ -186,6 +201,11 @@ This object contains information related to a Vercel NamedSandbox.
     <td><CopyableCode code="vcpus" /></td>
     <td><code>number</code></td>
     <td>Number of virtual CPUs allocated.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="workload_type" /></td>
+    <td><code>string</code></td>
+    <td>The workload type of this sandbox. (sandbox, v0) (wire: workloadType)</td>
 </tr>
 </tbody>
 </table>
@@ -224,9 +244,19 @@ This object contains information related to a Vercel NamedSandbox.
     <td>The Connect network id for the target Secure Compute private network. (wire: networkId)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="architecture" /></td>
+    <td><code>string</code></td>
+    <td>CPU architecture of the sandbox. This value does not change. (amd64, arm64)</td>
+</tr>
+<tr>
     <td><CopyableCode code="created_at" /></td>
     <td><code>number</code></td>
     <td>The time when the named sandbox was created, in milliseconds since the epoch. (wire: createdAt)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="credentials" /></td>
+    <td><code>object</code></td>
+    <td>The Vercel managed credentials the sandbox has configured. Absent when it has none.</td>
 </tr>
 <tr>
     <td><CopyableCode code="cwd" /></td>
@@ -239,6 +269,11 @@ This object contains information related to a Vercel NamedSandbox.
     <td>The time at which the currently running sandbox will time out, in milliseconds since the epoch. Only present while a session is running. (wire: expiresAt)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="expiry_notification_lead_time" /></td>
+    <td><code>number</code></td>
+    <td>How long before a session expires, in milliseconds, the `sandbox.session.expiring` webhook is sent. It affects only that webhook. When a deadline is closer than the lead time, the webhook is sent right away: at the start of a session whose timeout is shorter, and after each extension that leaves the deadline within the lead time. (wire: expiryNotificationLeadTime)</td>
+</tr>
+<tr>
     <td><CopyableCode code="failover_regions" /></td>
     <td><code>array</code></td>
     <td>The regions the sandbox fails over to. Empty when it does not fail over. (wire: failoverRegions)</td>
@@ -246,7 +281,7 @@ This object contains information related to a Vercel NamedSandbox.
 <tr>
     <td><CopyableCode code="image" /></td>
     <td><code>string</code></td>
-    <td>Digest-pinned reference of the container image the sandbox was created from, when it was created from an image ("&#123;repository&#125;@&#123;manifestDigest&#125;"). (example: my-repo@sha256:2c4e8f9a1b3d5e7f091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708)</td>
+    <td>Owner-qualified, digest-pinned reference of the container image the sandbox was created from ("&#123;team&#125;/&#123;project&#125;/&#123;repository&#125;@&#123;manifestDigest&#125;"). (example: my-team/my-project/my-repo@sha256:2c4e8f9a1b3d5e7f091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708)</td>
 </tr>
 <tr>
     <td><CopyableCode code="keep_last_snapshots" /></td>
@@ -338,6 +373,11 @@ This object contains information related to a Vercel NamedSandbox.
     <td><code>number</code></td>
     <td>Number of virtual CPUs allocated.</td>
 </tr>
+<tr>
+    <td><CopyableCode code="workload_type" /></td>
+    <td><code>string</code></td>
+    <td>The workload type of this sandbox. (sandbox, v0) (wire: workloadType)</td>
+</tr>
 </tbody>
 </table>
 </TabItem>
@@ -363,14 +403,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-resume"><code>resume</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Retrieves a named sandbox by name, including its current sandbox and routes. If the sandbox is stopped and resume is true, a new sandbox will be created from the most recent snapshot.</td>
+    <td>Retrieves a named sandbox by name, including its current sandbox and routes. If the sandbox is stopped and resume is true, a new sandbox will be created from the most recent snapshot. Returns 404 if the named sandbox or its configuration no longer exists.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-project"><code>project</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-sort_by"><code>sort_by</code></a>, <a href="#parameter-name_prefix"><code>name_prefix</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-sort_order"><code>sort_order</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-tags"><code>tags</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be sorted by creation time or name, and optionally filtered by name prefix or status.</td>
+    <td>Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be sorted by creation time or name, and optionally filtered by name prefix or status. Overdue sessions for running and stopping sandboxes are recovered before returning the page, so an entry may no longer match its queried status after recovery.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -391,7 +431,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-delete_orphan_snapshots"><code>delete_orphan_snapshots</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata.</td>
+    <td>Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.</td>
 </tr>
 <tr>
     <td><a href="#create_v2"><CopyableCode code="create_v2" /></a></td>
@@ -405,7 +445,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source.</td>
+    <td>Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.</td>
 </tr>
 <tr>
     <td><a href="#create_v3"><CopyableCode code="create_v3" /></a></td>
@@ -419,7 +459,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td><a href="#parameter-projectId"><code>projectId</code></a>, <a href="#parameter-teamId"><code>teamId</code></a>, <a href="#parameter-slug"><code>slug</code></a></td>
-    <td>Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).</td>
+    <td>Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).</td>
 </tr>
 </tbody>
 </table>
@@ -465,7 +505,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-project">
     <td><CopyableCode code="project" /></td>
     <td><code>string</code></td>
-    <td>The unique identifier or name of the project to list named sandboxes for.</td>
+    <td>The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project.</td>
 </tr>
 <tr id="parameter-projectId">
     <td><CopyableCode code="projectId" /></td>
@@ -505,7 +545,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-tags">
     <td><CopyableCode code="tags" /></td>
     <td><code></code></td>
-    <td>Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time.</td>
+    <td>Filter sandboxes by tag. Format: "key:value". Only one tag filter is supported at a time.</td>
 </tr>
 <tr id="parameter-teamId">
     <td><CopyableCode code="teamId" /></td>
@@ -531,7 +571,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Retrieves a named sandbox by name, including its current sandbox and routes. If the sandbox is stopped and resume is true, a new sandbox will be created from the most recent snapshot.
+Retrieves a named sandbox by name, including its current sandbox and routes. If the sandbox is stopped and resume is true, a new sandbox will be created from the most recent snapshot. Returns 404 if the named sandbox or its configuration no longer exists.
 
 ```sql
 SELECT
@@ -539,9 +579,12 @@ name,
 current_session_id,
 current_snapshot_id,
 network_id,
+architecture,
 created_at,
+credentials,
 cwd,
 expires_at,
+expiry_notification_lead_time,
 failover_regions,
 image,
 keep_last_snapshots,
@@ -561,7 +604,8 @@ total_duration_ms,
 total_egress_bytes,
 total_ingress_bytes,
 updated_at,
-vcpus
+vcpus,
+workload_type
 FROM vercel.sandboxes.sandboxes
 WHERE name = '{{ name }}' -- required
 AND project_id = '{{ project_id }}'
@@ -573,7 +617,7 @@ AND slug = '{{ slug }}'
 </TabItem>
 <TabItem value="list">
 
-Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be sorted by creation time or name, and optionally filtered by name prefix or status.
+Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be sorted by creation time or name, and optionally filtered by name prefix or status. Overdue sessions for running and stopping sandboxes are recovered before returning the page, so an entry may no longer match its queried status after recovery.
 
 ```sql
 SELECT
@@ -581,9 +625,12 @@ name,
 current_session_id,
 current_snapshot_id,
 network_id,
+architecture,
 created_at,
+credentials,
 cwd,
 expires_at,
+expiry_notification_lead_time,
 failover_regions,
 image,
 keep_last_snapshots,
@@ -603,7 +650,8 @@ total_duration_ms,
 total_egress_bytes,
 total_ingress_bytes,
 updated_at,
-vcpus
+vcpus,
+workload_type
 FROM vercel.sandboxes.sandboxes
 WHERE project = '{{ project }}'
 AND limit = '{{ limit }}'
@@ -637,8 +685,10 @@ Creates a named sandbox environment. Named sandboxes have a unique name within a
 ```sql
 INSERT INTO vercel.sandboxes.sandboxes (
 network_policy,
+architecture,
 resources,
 source,
+credentials,
 project_id,
 ports,
 image,
@@ -651,6 +701,7 @@ network_id,
 name,
 persistent,
 snapshot_expiration,
+expiry_notification_lead_time,
 keep_last_snapshots,
 tags,
 team_id,
@@ -658,8 +709,10 @@ slug
 )
 SELECT 
 '{{ network_policy }}',
+'{{ architecture }}',
 '{{ resources }}',
 '{{ source }}',
+'{{ credentials }}',
 '{{ project_id }}',
 '{{ ports }}',
 '{{ image }}',
@@ -672,6 +725,7 @@ SELECT
 '{{ name }}',
 {{ persistent }},
 {{ snapshot_expiration }},
+{{ expiry_notification_lead_time }},
 '{{ keep_last_snapshots }}',
 '{{ tags }}',
 '{{ team_id }}',
@@ -690,7 +744,9 @@ session
   props:
     - name: network_policy
       description: |
-        Network access policy for the sandbox.\n    Controls which external hosts the sandbox can communicate with.\n    Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules.
+        Network access policy for the sandbox.
+        Controls which external hosts the sandbox can communicate with.
+        Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules.
       value:
         mode: "{{ mode }}"
         allowedDomains:
@@ -728,6 +784,9 @@ session
             - "{{ allow }}"
           deny:
             - "{{ deny }}"
+    - name: architecture
+      value: "{{ architecture }}"
+      valid_values: ['amd64', 'arm64']
     - name: resources
       description: |
         Resources to define the VM
@@ -745,10 +804,16 @@ session
         depth: {{ depth }}
         revision: "{{ revision }}"
         snapshotId: "{{ snapshotId }}"
+    - name: credentials
+      description: |
+        Managed credentials to provision for the sandbox.
+      value:
+        npm: "{{ npm }}"
+        aiGateway: "{{ aiGateway }}"
     - name: project_id
       value: "{{ project_id }}"
       description: |
-        The target project slug or ID in which the sandbox will be assigned to.
+        The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.
     - name: ports
       value:
         - {{ ports }}
@@ -799,6 +864,10 @@ session
       value: {{ snapshot_expiration }}
       description: |
         Default snapshot expiration time in milliseconds. Defaults to 7 days. Set to 0 to disable expiration. When set, this value is used as the default expiration for all snapshots created for this sandbox.
+    - name: expiry_notification_lead_time
+      value: {{ expiry_notification_lead_time }}
+      description: |
+        How long before a session expires, in milliseconds, the \`sandbox.session.expiring\` webhook is sent. It affects only that webhook. When a deadline is closer than the lead time, the webhook is sent right away: at the start of a session whose timeout is shorter, and after each extension that leaves the deadline within the lead time. Defaults to 1 minute. Takes effect from the next session.
     - name: keep_last_snapshots
       value: "{{ keep_last_snapshots }}"
       description: |
@@ -841,6 +910,7 @@ runtime = '{{ runtime }}',
 timeout = {{ timeout }},
 persistent = {{ persistent }},
 snapshot_expiration = {{ snapshot_expiration }},
+expiry_notification_lead_time = {{ expiry_notification_lead_time }},
 keep_last_snapshots = '{{ keep_last_snapshots }}',
 network_policy = '{{ network_policy }}',
 region = '{{ region }}',
@@ -877,7 +947,7 @@ session;
 >
 <TabItem value="delete">
 
-Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata.
+Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
 
 ```sql
 DELETE FROM vercel.sandboxes.sandboxes
@@ -917,8 +987,10 @@ EXEC vercel.sandboxes.sandboxes.create_v2
 '{
 "networkPolicy": "{{ networkPolicy }}", 
 "runtime": "{{ runtime }}", 
+"architecture": "{{ architecture }}", 
 "resources": "{{ resources }}", 
 "source": "{{ source }}", 
+"credentials": "{{ credentials }}", 
 "projectId": "{{ projectId }}", 
 "ports": "{{ ports }}", 
 "image": "{{ image }}", 
@@ -931,6 +1003,7 @@ EXEC vercel.sandboxes.sandboxes.create_v2
 "name": "{{ name }}", 
 "persistent": {{ persistent }}, 
 "snapshotExpiration": {{ snapshotExpiration }}, 
+"expiryNotificationLeadTime": {{ expiryNotificationLeadTime }}, 
 "keepLastSnapshots": "{{ keepLastSnapshots }}", 
 "tags": "{{ tags }}"
 }'
@@ -939,7 +1012,7 @@ EXEC vercel.sandboxes.sandboxes.create_v2
 </TabItem>
 <TabItem value="fork_v2">
 
-Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source.
+Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.
 
 ```sql
 EXEC vercel.sandboxes.sandboxes.fork_v2 
@@ -962,6 +1035,7 @@ EXEC vercel.sandboxes.sandboxes.fork_v2
 "name": "{{ name }}", 
 "persistent": {{ persistent }}, 
 "snapshotExpiration": {{ snapshotExpiration }}, 
+"expiryNotificationLeadTime": {{ expiryNotificationLeadTime }}, 
 "keepLastSnapshots": "{{ keepLastSnapshots }}", 
 "tags": "{{ tags }}"
 }'
@@ -979,8 +1053,10 @@ EXEC vercel.sandboxes.sandboxes.create_v3
 @@json=
 '{
 "networkPolicy": "{{ networkPolicy }}", 
+"architecture": "{{ architecture }}", 
 "resources": "{{ resources }}", 
 "source": "{{ source }}", 
+"credentials": "{{ credentials }}", 
 "projectId": "{{ projectId }}", 
 "ports": "{{ ports }}", 
 "image": "{{ image }}", 
@@ -993,6 +1069,7 @@ EXEC vercel.sandboxes.sandboxes.create_v3
 "name": "{{ name }}", 
 "persistent": {{ persistent }}, 
 "snapshotExpiration": {{ snapshotExpiration }}, 
+"expiryNotificationLeadTime": {{ expiryNotificationLeadTime }}, 
 "keepLastSnapshots": "{{ keepLastSnapshots }}", 
 "tags": "{{ tags }}"
 }'
@@ -1001,7 +1078,7 @@ EXEC vercel.sandboxes.sandboxes.create_v3
 </TabItem>
 <TabItem value="fork">
 
-Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
+Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
 
 ```sql
 EXEC vercel.sandboxes.sandboxes.fork 
@@ -1024,6 +1101,7 @@ EXEC vercel.sandboxes.sandboxes.fork
 "name": "{{ name }}", 
 "persistent": {{ persistent }}, 
 "snapshotExpiration": {{ snapshotExpiration }}, 
+"expiryNotificationLeadTime": {{ expiryNotificationLeadTime }}, 
 "keepLastSnapshots": "{{ keepLastSnapshots }}", 
 "tags": "{{ tags }}"
 }'
