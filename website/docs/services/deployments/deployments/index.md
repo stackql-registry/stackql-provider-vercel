@@ -41,7 +41,7 @@ The following fields are returned by `SELECT` queries:
 >
 <TabItem value="get">
 
-Returns a reduced view of the deployment with public information only. Private fields are omitted when the requester is not the deployment owner.&lt;br /&gt;Returns the reduced deployment view for anonymous (`vcn_`) callers. Pool-team details are withheld.
+Returns a reduced view of the deployment with public information only. Private fields are omitted when the requester is not the deployment owner.<br />Returns the reduced deployment view for anonymous (`vcn_`) callers. Pool-team details are withheld.
 
 <table>
 <thead>

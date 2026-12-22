@@ -179,21 +179,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-integration_configuration_id"><code>integration_configuration_id</code></a>, <a href="#parameter-invoice_id"><code>invoice_id</code></a></td>
     <td></td>
-    <td>Get Invoice details and status for a given invoice ID.&lt;br /&gt; &lt;br /&gt; See &#91;Billing Events with Webhooks documentation&#93;(https:​//vercel.com/docs/integrations/create-integration/marketplace-api#working-with-billing-events-through-webhooks) on how to receive invoice events. This endpoint is used to retrieve the invoice details.</td>
+    <td>Get Invoice details and status for a given invoice ID.<br /> <br /> See &#91;Billing Events with Webhooks documentation&#93;(https:​//vercel.com/docs/integrations/create-integration/marketplace-api#working-with-billing-events-through-webhooks) on how to receive invoice events. This endpoint is used to retrieve the invoice details.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-integration_configuration_id"><code>integration_configuration_id</code></a>, <a href="#parameter-invoice_date"><code>invoice_date</code></a>, <a href="#parameter-period"><code>period</code></a>, <a href="#parameter-items"><code>items</code></a></td>
     <td></td>
-    <td>This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.&lt;br /&gt; &lt;br /&gt; There are several limitations to the invoice submission:&lt;br /&gt; &lt;br /&gt; 1. A resource can only be billed once per the billing period and the billing plan.&lt;br /&gt; 2. The billing plan used to bill the resource must have been active for this resource during the billing period.&lt;br /&gt; 3. The billing plan used must be a subscription plan.&lt;br /&gt; 4. The interim usage data must be sent hourly for all types of subscriptions. See &#91;Send subscription billing and usage data&#93;(#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.&lt;br /&gt; 5. If provided, `externalId` must be unique for the installation.&lt;br /&gt;</td>
+    <td>This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.<br /> <br /> There are several limitations to the invoice submission:<br /> <br /> 1. A resource can only be billed once per the billing period and the billing plan.<br /> 2. The billing plan used to bill the resource must have been active for this resource during the billing period.<br /> 3. The billing plan used must be a subscription plan.<br /> 4. The interim usage data must be sent hourly for all types of subscriptions. See &#91;Send subscription billing and usage data&#93;(#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.<br /> 5. If provided, `externalId` must be unique for the installation.<br /></td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-integration_configuration_id"><code>integration_configuration_id</code></a>, <a href="#parameter-invoice_id"><code>invoice_id</code></a>, <a href="#parameter-action"><code>action</code></a>, <a href="#parameter-reason"><code>reason</code></a>, <a href="#parameter-total"><code>total</code></a></td>
     <td></td>
-    <td>This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the &#91;Submit Invoice API&#93;(#submit-invoice-api).&lt;br /&gt; &lt;br /&gt; We recommend identifying the invoice by the Vercel invoice ID returned when it was submitted, rather than by your own external invoice ID. The Vercel invoice ID keeps identifying the invoice if the installation changes later, for example when it is transferred to another team, while an external invoice ID can stop resolving.</td>
+    <td>This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the &#91;Submit Invoice API&#93;(#submit-invoice-api).<br /> <br /> We recommend identifying the invoice by the Vercel invoice ID returned when it was submitted, rather than by your own external invoice ID. The Vercel invoice ID keeps identifying the invoice if the installation changes later, for example when it is transferred to another team, while an external invoice ID can stop resolving.</td>
 </tr>
 </tbody>
 </table>
@@ -234,7 +234,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get Invoice details and status for a given invoice ID.&lt;br /&gt; &lt;br /&gt; See &#91;Billing Events with Webhooks documentation&#93;(https:​//vercel.com/docs/integrations/create-integration/marketplace-api#working-with-billing-events-through-webhooks) on how to receive invoice events. This endpoint is used to retrieve the invoice details.
+Get Invoice details and status for a given invoice ID.<br /> <br /> See &#91;Billing Events with Webhooks documentation&#93;(https:​//vercel.com/docs/integrations/create-integration/marketplace-api#working-with-billing-events-through-webhooks) on how to receive invoice events. This endpoint is used to retrieve the invoice details.
 
 ```sql
 SELECT
@@ -279,7 +279,7 @@ AND invoice_id = '{{ invoice_id }}' -- required
 >
 <TabItem value="create">
 
-This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.&lt;br /&gt; &lt;br /&gt; There are several limitations to the invoice submission:&lt;br /&gt; &lt;br /&gt; 1. A resource can only be billed once per the billing period and the billing plan.&lt;br /&gt; 2. The billing plan used to bill the resource must have been active for this resource during the billing period.&lt;br /&gt; 3. The billing plan used must be a subscription plan.&lt;br /&gt; 4. The interim usage data must be sent hourly for all types of subscriptions. See &#91;Send subscription billing and usage data&#93;(#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.&lt;br /&gt; 5. If provided, `externalId` must be unique for the installation.&lt;br /&gt;
+This endpoint allows the partner to submit an invoice to Vercel. The invoice is created in Vercel's billing system and sent to the customer. Depending on the type of billing plan, the invoice can be sent at a time of signup, at the start of the billing period, or at the end of the billing period.<br /> <br /> There are several limitations to the invoice submission:<br /> <br /> 1. A resource can only be billed once per the billing period and the billing plan.<br /> 2. The billing plan used to bill the resource must have been active for this resource during the billing period.<br /> 3. The billing plan used must be a subscription plan.<br /> 4. The interim usage data must be sent hourly for all types of subscriptions. See &#91;Send subscription billing and usage data&#93;(#send-subscription-billing-and-usage-data) API on how to send interim billing and usage data.<br /> 5. If provided, `externalId` must be unique for the installation.<br />
 
 ```sql
 INSERT INTO vercel.marketplace.invoices (
@@ -387,7 +387,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="update">
 
-This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the &#91;Submit Invoice API&#93;(#submit-invoice-api).&lt;br /&gt; &lt;br /&gt; We recommend identifying the invoice by the Vercel invoice ID returned when it was submitted, rather than by your own external invoice ID. The Vercel invoice ID keeps identifying the invoice if the installation changes later, for example when it is transferred to another team, while an external invoice ID can stop resolving.
+This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the &#91;Submit Invoice API&#93;(#submit-invoice-api).<br /> <br /> We recommend identifying the invoice by the Vercel invoice ID returned when it was submitted, rather than by your own external invoice ID. The Vercel invoice ID keeps identifying the invoice if the installation changes later, for example when it is transferred to another team, while an external invoice ID can stop resolving.
 
 ```sql
 EXEC vercel.marketplace.invoices.update 
